@@ -204,7 +204,13 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    srv = ThreadingHTTPServer(('127.0.0.1', PORT), H)
+    class Srv(ThreadingHTTPServer):
+        daemon_threads = True
+        def handle_error(self, request, client_address):  # 폰이 연결을 끊은 것은 남기지 않아요(내용도 없음)
+            import sys as _s
+            if isinstance(_s.exc_info()[1], (ConnectionError, TimeoutError)): return
+            super().handle_error(request, client_address)
+    srv = Srv(('127.0.0.1', PORT), H)
     srv.daemon_threads = True
     print(f'trip-ai-relay on 127.0.0.1:{PORT}', flush=True)
     try:
