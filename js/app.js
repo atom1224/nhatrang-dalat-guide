@@ -3,6 +3,7 @@ import { icon } from './icons.js';
 import * as store from './store.js';
 import { openBundle } from './crypto.js';
 import { esc, toast, sheet, closeOverlays, overlayOpen } from './ui.js';
+import { stopMaps } from './map.js';
 import { contour } from './art.js';
 import { renderNow } from './views/now.js';
 import { renderDays, renderPlace } from './views/days.js';
@@ -63,6 +64,7 @@ export function greet() {
 // ---------- 라우터 ----------
 function route() {
   closeOverlays();
+  stopMaps();
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [tab = '', a, b] = parts;
   document.querySelectorAll('.tabs a').forEach((el) => {
@@ -73,7 +75,7 @@ function route() {
   v.classList.remove('fade'); void v.offsetWidth; v.classList.add('fade');
   try {
     if (tab === '') renderNow(v);
-    else if (tab === 'days') renderDays(v, a);
+    else if (tab === 'days') renderDays(v, a, b);
     else if (tab === 'place') renderPlace(v, a);
     else if (tab === 'tools') renderTools(v, a, b);
     else if (tab === 'book') renderBook(v, a, b);

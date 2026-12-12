@@ -7,6 +7,62 @@ import { dayArt, routeMap } from '../art.js';
 import { app, roleInfo, askRole } from '../app.js';
 import { toolBtn, wireTools, memo, memoText, stampFx, checkProgress } from './common.js';
 import { boardingPass, seatsHtml } from './book.js';
+import { loadGeo, dayPlan } from '../geo.js';
+import { sketchSvg, dist, km, carTime } from '../map.js';
+
+// ---------- 위치: 정차 근처면 그 순간으로, 버스에선 다음까지 ----------
+const GEO = { fix: null, at: 0, busy: false, geo: null };
+
+function askFix(v) {
+  if (GEO.busy || !store.get('geoOk') || !('geolocation' in navigator)) return;
+  if (Date.now() - GEO.at < 55000) return;
+  GEO.busy = true;
+  Promise.all([loadGeo().catch(() => null), navigator.permissions ? navigator.permissions.query({ name: 'geolocation' }).then((p) => p.state).catch(() => 'prompt') : Promise.resolve('prompt')]).then(([g, st]) => {
+    GEO.geo = g;
+    if (st !== 'granted') { GEO.busy = false; return; }
+    navigator.geolocation.getCurrentPosition((pos) => {
+      GEO.busy = false; GEO.at = Date.now();
+      GEO.fix = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy, alt: pos.coords.altitude };
+      if (location.hash.replace(/^#\/?/, '') === '' && !document.querySelector('.sheet,.show')) renderNow(v);
+    }, () => { GEO.busy = false; GEO.at = Date.now(); }, { enableHighAccuracy: true, maximumAge: 60000, timeout: 15000 });
+  });
+}
+// 위치로 본 지금: { idx(순간), here(정차), next 문장, road 진행 }
+function geoState(day, list) {
+  const g = GEO.geo, f = GEO.fix;
+  if (!g || !f || day < 2 || day > 4) return null;
+  if (!(f.lat > 8 && f.lat < 24 && f.lon > 102 && f.lon < 110.5)) return null; // 베트남 밖
+  const plan = dayPlan(g, day);
+  const cand = plan.stops.filter((s) => s.pt && !s.hotel && !s.road);
+  let best = null, bd = 1e12;
+  cand.forEach((s) => { const d = dist(f, s.pt); if (d < bd) { bd = d; best = s; } });
+  const out = { plan };
+  if (best && bd <= (best.pt.r || 300) + Math.min(f.acc || 0, 150)) {
+    out.here = best;
+    out.idx = list.findIndex((m) => m.place === best.id);
+    return out;
+  }
+  // 긴 이동 구간 위인지(나트랑↔달랏)
+  const long = plan.lines.find((l) => l.agency);
+  if (long) {
+    let bi = 0, bdd = 1e12;
+    long.coords.forEach((c, i) => { const d = dist(f, { lon: c[0], lat: c[1] }); if (d < bdd) { bdd = d; bi = i; } });
+    if (bdd < 3000) {
+      let tot = 0, done = 0;
+      for (let i = 1; i < long.coords.length; i++) { const d = dist({ lon: long.coords[i - 1][0], lat: long.coords[i - 1][1] }, { lon: long.coords[i][0], lat: long.coords[i][1] }); tot += d; if (i <= bi) done += d; }
+      out.road = { p: done / tot, left: tot - done, alt: f.alt };
+    }
+  }
+  const nx = plan.next && plan.next.pt ? plan.next : null;
+  if (nx) {
+    const dd = dist(f, nx.pt);
+    const L = nx.prev;
+    let eta = '';
+    if (L && !L.agency) { const full = dist(L.from.pt, nx.pt) || 1; eta = ` · 차로 ${carTime(Math.min(1, dd / full) * L.s)}쯤`; }
+    out.nextLine = `다음: ${nx.name} · 직선 ${km(dd)}${eta}`;
+  }
+  return out;
+}
 
 const tzOf = (iso) => (iso.endsWith('+07:00') ? 'Asia/Ho_Chi_Minh' : 'Asia/Seoul');
 // ---------- 순간 엔진 ----------
@@ -23,7 +79,7 @@ export function bandRank(t = now()) {
   if (x < 1230) return 4;     // ~20:30 저녁
   return 5;                   // 밤
 }
-export function momentIndex(day, t = now()) {
+export function momentIndex(day, t = now(), geoIdx = -1) {
   const list = TRIP.moments[day] || [];
   let atIdx = 0;
   list.forEach((m, i) => { if (m.at && new Date(m.at) <= t) atIdx = i; });
@@ -35,10 +91,14 @@ export function momentIndex(day, t = now()) {
   if (typeof p === 'string') p = { id: p, r: -1 };
   const mi = p ? list.findIndex((m) => m.id === p.id) : -1;
   // 같은 때에 손으로 고른 건 존중하고, 때가 지나면 그 때의 첫 순간으로 옮겨요.
-  let idx = mi >= 0 && p.r >= nowR ? mi : Math.max(auto, mi);
+  const manual = mi >= 0 && p.r >= nowR;
+  let idx = manual ? mi : Math.max(auto, mi);
+  // 위치가 시간대보다 우선, 손으로 고른 것이 둘보다 우선
+  const byGeo = !manual && geoIdx >= 0 && geoIdx !== idx;
+  if (!manual && geoIdx >= 0) idx = geoIdx;
   idx = Math.min(Math.max(idx, 0), list.length - 1);
-  const byBand = idx === bandIdx && bandIdx > 0 && bandIdx > atIdx && mi < bandIdx;
-  return { idx, auto, list, byBand };
+  const byBand = !byGeo && idx === bandIdx && bandIdx > 0 && bandIdx > atIdx && mi < bandIdx;
+  return { idx, auto, list, byBand, byGeo };
 }
 function setProg(day, id) { const p = store.get('prog', {}); p[day] = { id, r: bandRank() }; store.set('prog', p); }
 
@@ -81,7 +141,9 @@ export function wxCard(key, el, dateISO) {
 export function renderNow(v) {
   const t = now();
   const day = dayIndex(t);
-  const { idx, auto, list, byBand } = momentIndex(day, t);
+  const gs0 = geoState(day, TRIP.moments[day] || []);
+  const { idx, auto, list, byBand, byGeo } = momentIndex(day, t, gs0?.idx ?? -1);
+  const gs = gs0;
   const m = list[idx];
   const next = list[idx + 1];
   const dInfo = TRIP.days.find((d) => d.n === day);
@@ -114,6 +176,8 @@ export function renderNow(v) {
     <section class="nowcard city-${city}" aria-live="polite">
       <div class="row"><span class="latin grow">지금 · ${idx + 1} / ${list.length}${m.at ? ` · ${hhmm(m.at, tzOf(m.at))}` : m.band ? ` · ${m.band} 무렵` : ''}</span></div>
       <h2>${esc(m.title)}</h2>
+      ${byGeo && gs?.here ? `<p class="bandnote">${icon('pin')} 여기 계신 것 같아요 · ${esc(gs.here.name)}</p>` : ''}
+      ${m.id === 'd3-bus' || m.id === 'd4-busdown' ? roadBar(gs) : ''}
       ${byBand ? `<p class="bandnote">${esc(m.band)} 무렵이라 이 순간을 보여 드려요 · 순서는 가이드 일정에 따라 다를 수 있어요</p>` : ''}
       <p class="line">${esc(m.line)}</p>
       ${personal ? `<p class="personal">${esc(personalPrefix(r))}${esc(personal)}</p>` : ''}
@@ -121,6 +185,7 @@ export function renderNow(v) {
       ${m.hotel ? hotelInline(m.hotel) : ''}
       ${memoInline}
       ${timeLine}
+      ${gs?.nextLine && !gs.here ? `<div class="left">${icon('bus')} ${esc(gs.nextLine)}</div>` : ''}
       ${tools[0] ? `<div class="primary-tool">${toolBtn(tools[0], 'incard')}</div>` : ''}
       <button class="prog" id="progBtn" aria-label="오늘의 순간 목록 열기">${list.map((_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}"></i>`).join('')}<span class="proglabel">전체 ${icon('down')}</span></button>
       <div class="btns">
@@ -158,6 +223,16 @@ export function renderNow(v) {
   if (pk) pk.onclick = () => { const s = document.createElement('div'); pk.insertAdjacentHTML('afterend', `<div class="card fade peekbody"><p>${esc(next.line)}</p>${(next.tools || []).length ? `<div class="toolrow">${next.tools.slice(0, 4).map((x) => toolBtn(x)).join('')}</div>` : ''}</div>`); pk.remove(); };
   const rr = v.querySelector('#roleBtn'); if (rr) rr.onclick = () => askRole(true);
   v.querySelectorAll('[data-wx]').forEach((el) => wxCard(el.dataset.wx, el, el.dataset.date));
+  const tm = v.querySelector('#tmap');
+  if (tm) loadGeo().then((g) => {
+    const plan = dayPlan(g, day);
+    const pins = plan.stops.filter((s) => s.pt && !s.win).map((s) => ({ lat: s.pt.lat, lon: s.pt.lon, n: s.n || '' }));
+    const lines = day === 2 ? plan.lines : plan.lines.filter((l) => !l.agency);
+    tm.innerHTML = sketchSvg(pins, lines).replace('약도 · 지도를 불러오지 못했어요', '');
+    const n = plan.stops.filter((s) => !s.hotel && !s.win && !s.road && s.n).length;
+    const tt = v.querySelector('#tmapT'); if (tt) tt.textContent = `오늘 ${n}곳 · 지도 보기`;
+  }).catch(() => {});
+  if (day >= 2 && day <= 4) askFix(v);
 
   // 1분마다 시계와 자동 순간 갱신
   clearInterval(renderNow.timer);
@@ -240,7 +315,9 @@ function today(d) {
       <div class="row top">${icon('bed')}<div class="grow"><b>${esc(ph?.name || st?.name || '')}</b>${room ? ` <span class="chip pine tnum">${esc(room)}</span>` : ''}<div class="sub">${ph?.name ? esc(ph.address || '') : esc(st?.cand || '')}${!ph?.name && st?.key ? ' · 확정서를 받으면 채워져요' : ''}</div></div></div>
     </div>
     ${d.n <= 4 ? `<div class="wx"><div class="card city-${d.city === 'pine' ? 'pine' : 'sea'}" data-wx="${wxKey}" data-date="${dateISO}"></div><a class="card linkcard" href="#/tools/wear">${icon('shirt')}<b>오늘 뭐 입지</b><span class="sub">${esc(TRIP.wear[d.n - 1].title)}</span></a></div>` : ''}
-    <div class="btns"><a class="btn" href="#/days/${d.n}">${icon('calendar')} 오늘 일정 전체</a></div>`;
+    ${d.n >= 2 && d.n <= 4 ? `<a class="card linkcard todaymap" href="#/days/${d.n}/map"><div id="tmap" class="tmap"></div><div class="row"><b class="grow" id="tmapT">오늘 지도</b>${icon('right')}</div><span class="sub">핀 순서 · 도로 선 · 차로 몇 분 · 내 위치</span></a>
+      ${!store.get('geoAsked') ? `<p class="sub">${icon('nav')} 지도에서 <b>내 위치</b>를 한 번 켜 두면, 이 화면이 장소에 도착한 걸 알아채요.</p>` : ''}` : ''}
+    <div class="btns"><a class="btn" href="#/days/${d.n}/list">${icon('calendar')} 오늘 일정표</a></div>`;
 }
 
 function afterTrip() {
@@ -251,4 +328,12 @@ function afterTrip() {
     <div class="grid2"><a class="card linkcard" href="#/tools/stamps">${icon('grid')}<b>도장 ${n}개</b><span class="sub">다녀온 곳</span></a><a class="card linkcard" href="#/tools/stamps">${icon('camera')}<b>미션 ${mm} / 9</b><span class="sub">가족 포토 미션</span></a></div>
     <h2>우리가 지나온 길</h2>${routeMap(0)}
     <div class="note calm" style="margin-top:12px"><b>보험 청구</b> — 여행 중 병원에 갔거나 도난을 당했다면 영수증·진단서·경찰 확인서를 모아 보험사에 청구해요. 청구권은 3년이 지나면 소멸돼요.</div>`;
+}
+
+// 달랏 가는 길·내려오는 길: 진행 막대 + 대략의 해발(GPS가 줄 때만)
+function roadBar(gs) {
+  const r = gs?.road;
+  if (!r) return `<p class="sub" style="opacity:.9">지도에서 내 위치를 켜 두면 여기 진행 막대와 대략의 해발이 떠요.</p>`;
+  return `<div class="roadbar"><div class="fl-track"><i style="width:${Math.round(r.p * 100)}%"></i></div>
+    <div class="fl-meta"><span>${Math.round(r.p * 100)}% 왔어요</span><span>남은 길 약 ${km(r.left)}</span>${r.alt != null ? `<span>지금 해발 약 ${Math.round(r.alt / 10) * 10}m(대략)</span>` : ''}</div></div>`;
 }

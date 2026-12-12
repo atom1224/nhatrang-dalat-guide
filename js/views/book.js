@@ -38,6 +38,7 @@ const PAGES = [
   ['shop', '쇼핑과 반입 규정', '쇼핑센터 · 면세 한도', 'bag'],
   ['money', '돈과 팁', '지갑 계획 · 팁', 'wallet'],
   ['know', '알아두기', '통신 · 전기 · 물 · 길', 'info'],
+  ['history', '3분 역사', '참파 → 예르생 → 마지막 황제', 'landmark'],
   ['info', '우리 여행 정보', '가족 · 호텔 · 가이드', 'users'],
   ['install', '홈 화면에 추가', '인터넷 없이 열기', 'download'],
   ['credits', '사진 · 출처', '크레딧', 'camera'],
@@ -45,7 +46,7 @@ const PAGES = [
 ];
 
 export function renderBook(v, sub, sub2) {
-  const page = { prep, flight, weather, food, shop, money, know, info, card, install, credits }[sub];
+  const page = { prep, flight, weather, food, shop, money, know, info, card, install, credits, history }[sub];
   if (page) { v.innerHTML = `<a class="back" href="#/book">${icon('left')} 가이드북</a><div id="pg"></div>`; page(v.querySelector('#pg'), sub2); wireTools(v); return; }
   v.innerHTML = `<h1>가이드북</h1><p class="lead">읽을거리예요. 여행 중에 필요한 건 "지금"과 "도구"에 먼저 나와요.</p>
     <div class="menu">${PAGES.map(([k, t, s, ic]) => `<a href="#/book/${k}"><span class="ic">${icon(ic)}</span><span class="grow"><b>${t}</b><span class="sub">${s}</span></span>${icon('right')}</a>`).join('')}</div>`;
@@ -146,6 +147,17 @@ function money(v) {
     <p class="sub">팁은 의무가 아니지만 관광지에선 기대하는 편이에요. 상품에 정해진 것(가이드 경비, 마사지 팁)은 꼭 챙겨요.</p>`;
 }
 
+// 이 여행을 꿰는 이야기: 세로 연표, 마디마다 우리가 가는 장소로
+async function history(v) {
+  v.innerHTML = '<h1>3분 역사</h1><p class="sub">불러오는 중…</p>';
+  const H = await import('../../data/guide.js').then((m) => m.HISTORY).catch(() => null);
+  if (!H) { v.innerHTML = '<h1>3분 역사</h1><p>지금은 열 수 없어요.</p>'; return; }
+  v.innerHTML = `<h1>3분 역사</h1>
+    <p class="lead">참파 왕국에서 마지막 황제까지. 우리가 가는 곳이 한 줄로 이어져요.</p>
+    <ol class="htl">${H.timeline.map((x) => `<li><span class="hy">${esc(x.year)}</span><div class="hb"><b>${esc(x.t)}</b><p>${esc(x.p)}</p>${(x.places || []).filter((id) => TRIP.places[id]).map((id) => `<a class="chip" href="#/place/${id}">${icon('pin')} ${esc(TRIP.places[id].name)}</a>`).join(' ')}</div></li>`).join('')}</ol>
+    <details class="acc"><summary>출처 ${H.sources.length}곳 ${icon('down', 'chev')}</summary><div class="in"><ol class="srcs">${H.sources.map((s) => `<li>${s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</li>`).join('')}</ol></div></details>`;
+}
+
 function know(v) {
   v.innerHTML = `<h1>알아두기</h1>${SAFETY.know.map((k) => `<section class="card"><div class="row">${icon(k.ic)}<h3 class="grow">${esc(k.t)}</h3></div>${k.p.map((x) => `<p style="margin:8px 0 0">${esc(x)}</p>`).join('')}</section>`).join('')}`;
 }
@@ -215,6 +227,7 @@ async function credits(v) {
     <h2>사진 (Wikimedia Commons)</h2>
     <div class="card" style="padding:4px 18px">${cr.map((c) => `<div class="spendrow" style="padding:10px 0;border-top:1px solid var(--line)"><b>${esc(c.title)}</b><div class="sub">${esc(c.author)} · <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a> · <a href="${esc(c.source)}" target="_blank" rel="noopener">원본</a></div></div>`).join('')}</div>
     <h2>아이콘 · 글꼴</h2><p>아이콘: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC 라이선스). 글꼴: <a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> (SIL OFL 1.1). 날씨: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). 환율: open.er-api.com.</p>
+    <h2>지도</h2><p>지도 데이터: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), 타일 <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a> 기본 지도에서 필요한 범위만 잘라 실었어요. 그리기: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3), PMTiles (BSD-3), 글꼴 Noto Sans (OFL). 차로 걸리는 시간: <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> 공개 서버로 12/12에 계산한 값이에요.</p>
     <h2>내용 출처</h2><p>여행 일정은 참좋은여행 상품 페이지와 여행사 확정 안내를 기준으로 했어요. 항목별 출처는 저장소의 SOURCES.md에 있어요.</p>
     <p class="sub">여행자가 직접 만든 비공식 가이드예요. 추적·광고·분석 도구를 쓰지 않아요.</p>`;
 }

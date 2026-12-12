@@ -1,5 +1,5 @@
 // 오프라인 사전 캐시. index.html 과 data/* 는 네트워크 우선(실패하면 캐시).
-const VERSION = '9f765dcefd';
+const VERSION = 'c2b181e359';
 const CACHE = 'ndg-' + VERSION;
 const FONT = 'ndg-font';
 const FILES = [
@@ -11,8 +11,10 @@ const FILES = [
   'js/app.js',
   'js/art.js',
   'js/crypto.js',
+  'js/geo.js',
   'js/icons.js',
   'js/idb.js',
+  'js/map.js',
   'js/store.js',
   'js/time.js',
   'js/ui.js',
@@ -23,6 +25,8 @@ const FILES = [
   'js/views/sos.js',
   'js/views/tools.js',
   'data/eticket.enc.json',
+  'data/geo.json',
+  'data/guide.js',
   'data/private.enc.json',
   'data/safety.js',
   'data/trip.js',
@@ -46,7 +50,28 @@ const FILES = [
   'assets/photos/nhatrang-beach.jpg',
   'assets/photos/ponagar.jpg',
   'assets/photos/truclam.jpg',
-  'assets/photos/xuanhuong.jpg'
+  'assets/photos/xuanhuong.jpg',
+  'vendor/map/glyphs/empty.pbf',
+  'vendor/map/glyphs/NotoSansItalic/0-255.pbf',
+  'vendor/map/glyphs/NotoSansItalic/256-511.pbf',
+  'vendor/map/glyphs/NotoSansItalic/768-1023.pbf',
+  'vendor/map/glyphs/NotoSansItalic/7680-7935.pbf',
+  'vendor/map/glyphs/NotoSansItalic/8192-8447.pbf',
+  'vendor/map/glyphs/NotoSansMedium/0-255.pbf',
+  'vendor/map/glyphs/NotoSansMedium/256-511.pbf',
+  'vendor/map/glyphs/NotoSansMedium/768-1023.pbf',
+  'vendor/map/glyphs/NotoSansMedium/7680-7935.pbf',
+  'vendor/map/glyphs/NotoSansMedium/8192-8447.pbf',
+  'vendor/map/glyphs/NotoSansRegular/0-255.pbf',
+  'vendor/map/glyphs/NotoSansRegular/256-511.pbf',
+  'vendor/map/glyphs/NotoSansRegular/768-1023.pbf',
+  'vendor/map/glyphs/NotoSansRegular/7680-7935.pbf',
+  'vendor/map/glyphs/NotoSansRegular/8192-8447.pbf',
+  'vendor/map/style.json',
+  'vendor/map/trip.pmtiles',
+  'vendor/maplibre-gl.css',
+  'vendor/maplibre-gl.js',
+  'vendor/pmtiles.js'
 ];
 
 self.addEventListener('install', (e) => {

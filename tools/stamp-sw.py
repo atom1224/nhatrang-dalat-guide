@@ -2,7 +2,7 @@
 import os, re, hashlib, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 files = ['./', 'index.html', 'manifest.webmanifest']
-for d in ['css', 'js', 'data', 'assets']:
+for d in ['css', 'js', 'data', 'assets', 'vendor']:
     for p in sorted((root / d).rglob('*')):
         if p.is_file() and p.name != 'og.png':
             files.append(p.relative_to(root).as_posix())

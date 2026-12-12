@@ -61,3 +61,231 @@
 
 ## 사진
 Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/credits.json`.
+
+## 장소 가이드 (설계 v3, 2026-12-12 조사)
+장소마다 서로 다른 출처를 맞춰 보고, 출처마다 다른 숫자는 범위와 이유를 화면에 적었어요. 확인 못 한 것은 비웠어요.
+
+### 롱선사 (`longson`)
+- Chùa Long Sơn (Nha Trang) · 위키백과 베트남어판 — https://vi.wikipedia.org/wiki/Chùa_Long_Sơn_(Nha_Trang)
+- Long Sơn Temple · Wikipedia — https://en.wikipedia.org/wiki/Long_S%C6%A1n_Temple
+- Viếng ngôi chùa nổi tiếng nhất Nha Trang · Zing News — https://lifestyle.zingnews.vn/vieng-ngoi-chua-noi-tieng-nhat-nha-trang-post494143.html
+- Chùa Long Sơn 여행 가이드 · Vietnam Airlines — https://www.vietnamairlines.com/us/vi/plan-book/travel/travel-guide/long-son-pagoda
+- Street vendors hassle foreign tourists visiting Nha Trang pagoda · Tuổi Trẻ News (2026-08-04) — https://news.tuoitre.vn/street-vendors-hassle-foreign-tourists-visiting-nha-trang-pagoda-103260804113548461.htm
+- Explore Nha Trang's iconic 24-meter white Buddha at Long Son Pagoda · Vietnam National Authority of Tourism — https://vietnamtourism.vn/en/index.php/news/items/18571
+- Long Son Pagoda · AAA TripCanvas — https://www.aaa.com/tripcanvas/attraction/long-son-pagoda-chua-long-son-VA21329
+- Chùa Long Sơn · OpenStreetMap way 196896036 — https://www.openstreetmap.org/way/196896036
+
+### 나트랑 대성당 (`cathedral-nt`)
+- Nhà thờ chính tòa Nha Trang · 위키백과 베트남어판 — https://vi.wikipedia.org/wiki/Nhà_thờ_chính_tòa_Nha_Trang
+- Cathedral Parish (Nui Church) · 칸호아성 디지털 관광(dulichso.khanhhoa.gov.vn) — https://dulichso.khanhhoa.gov.vn/en/article/cathedral-parish-nui-church-7ee
+- Nhà thờ đá tại Nha Trang · VnExpress — https://vnexpress.net/nha-tho-da-tai-nha-trang-2911924.html
+- Nhà thờ Chính tòa Nha Trang · OpenStreetMap way 162818208 — https://www.openstreetmap.org/way/162818208
+
+### 포나가르 참 사원 (`ponagar`)
+- Tháp Bà Ponagar - di sản ngàn năm được vinh danh di tích quốc gia đặc biệt · Nhân Dân — https://nhandan.vn/thap-ba-ponagar-di-san-ngan-nam-duoc-vinh-danh-di-tich-quoc-gia-dac-biet-post857184.html
+- Cham tower reveals 1,000-year-old architectural and spiritual legacy · VietNamNet (2025-07-14) — https://vietnamnet.vn/en/cham-tower-reveals-1-000-year-old-architectural-and-spiritual-legacy-2421484.html
+- Po Nagar · Wikipedia — https://en.wikipedia.org/wiki/Po_Nagar
+- Kinh nghiệm tham quan Tháp Bà Ponagar · VinWonders — https://vinwonders.com/vi/wonderpedia/news/dat-tui-kinh-nghiem-tham-quan-thap-ba-ponagar-nha-trang-moi-nhat-2024/
+- Thiên Y A Na · Wikipedia — https://en.wikipedia.org/wiki/Thi%C3%AAn_Y_A_Na
+- Tháp Po Nagar · OpenStreetMap way 146780347 — https://www.openstreetmap.org/way/146780347
+
+### 전통 전신마사지 90분 (`massage`)
+- Vietnam massage guide · Jackfruit Adventure — https://jackfruitadventure.com/vietnam-massage/
+- Are there times when I shouldn't have massage? · University of Minnesota Taking Charge — https://takingcharge.csh.umn.edu/explore-healing-practices/massage-therapy/are-there-times-when-i-shouldnt-have-massage
+
+### 아이리조트 머드 온천 (`mud`)
+- I-Resort Nha Trang · 칸호아성 디지털 관광(dulichso.khanhhoa.gov.vn) — https://dulichso.khanhhoa.gov.vn/article/i-resort-nha-trang-7ca
+- Suối nước nóng I-Resort Nha Trang · mia.vn — https://mia.vn/cam-nang-du-lich/suoi-nuoc-nong-i-resort-nha-trang-trai-nghiem-nghi-duong-tam-bun-va-lam-dep-tuyet-voi-580
+- Trải nghiệm tắm bùn tại I-Resort Nha Trang · Mytour — https://mytour.vn/vi/blog/bai-viet/trai-nghiem-trai-nghiem-tam-bun-tai-i-resort-nha-trang.html
+- I Resort Nha Trang Mud Bath Experience · AAA TripCanvas — https://www.aaa.com/tripcanvas/thing-to-do/i-resort-nha-trang-mud-bath-experience-74457P89
+- Best Mud Bath in Nha Trang · Vietnam National Authority of Tourism — https://www.vietnam.travel/things-to-do/best-mud-bath-nha-trang
+- i-Resort · OpenStreetMap way 397966700 — https://www.openstreetmap.org/way/397966700
+
+### 나트랑→달랏 산길 (칸레 고개) (`bus-up`)
+- Đèo Khánh Lê · Wikipedia tiếng Việt — https://vi.wikipedia.org/wiki/%C4%90%C3%A8o_Kh%C3%A1nh_L%C3%AA
+- Khám phá cung đường đèo quanh co kết nối Nha Trang - Đà Lạt · Báo Lào Cai — https://baolaocai.vn/kham-pha-cung-duong-deo-quanh-co-ket-noi-nha-trang-da-lat-post368030.html
+- Đèo Khánh Lê node 9398263784 · OpenStreetMap — https://www.openstreetmap.org/node/9398263784
+- Đèo Khánh Lê đã thông xe hạn chế (27/12/2025) · Báo Lâm Đồng — https://baolamdong.vn/deo-khanh-le-da-thong-xe-han-che-413739.html
+- Quốc lộ 27C (tin 2026: dừng xe xử lý sạt lở, mặt đường hư hỏng) · Tuổi Trẻ — https://tuoitre.vn/quoc-lo-27c.html
+- Da Lat · Wikipedia (English) — https://en.wikipedia.org/wiki/Da_Lat
+- Vì sao đường Nha Trang – Đà Lạt phải làm muộn? (eo Hòn Giao 1.650m) · Báo Pháp Luật — https://baophapluat.vn/vi-sao-duong-nha-trang-da-lat-phai-lam-muon-post152588.html
+
+### 쑤언흐엉 호수 (`xuanhuong`)
+- Xuân Hương Lake · Wikipedia (English) — https://en.wikipedia.org/wiki/Xu%C3%A2n_H%C6%B0%C6%A1ng_Lake
+- Hồ Xuân Hương (hồ nước) · Wikipedia tiếng Việt — https://vi.wikipedia.org/wiki/H%E1%BB%93_Xu%C3%A2n_H%C6%B0%C6%A1ng_(h%E1%BB%93_n%C6%B0%E1%BB%9Bc)
+- Lâm Đồng: Bổ sung, chỉnh sửa hồ sơ khoa học di tích danh thắng hồ Xuân Hương · Báo Văn Hóa — https://baovanhoa.vn/van-hoa/lam-dong-bo-sung-chinh-sua-ho-so-khoa-hoc-di-tich-danh-thang-ho-xuan-huong-200580.html
+- Nét duyên các hồ ở Đà Lạt · VietNamNet — https://vietnamnet.vn/net-duyen-cac-ho-o-da-lat-34049.html
+- Hồ Xuân Hương relation 2390139 · OpenStreetMap — https://www.openstreetmap.org/relation/2390139
+
+### 다딴라 폭포 & 알파인 코스터 (`datanla`)
+- Thác Đatanla · Wikipedia tiếng Việt — https://vi.wikipedia.org/wiki/Th%C3%A1c_%C4%90atanla
+- 다딴라 폭포 · 한국어 위키백과 — https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%94%B4%EB%9D%BC_%ED%8F%AD%ED%8F%AC
+- Datanla Alpine Coaster in Da Lat (탑승 조건·건강 제한) · Traveloka — https://traveloka.com/en-vn/activities/vietnam/product/datanla-alpine-coaster-in-da-lat-2001020533470
+- Datanla Waterfall Tickets: Alpine Coaster 1 (1200 m) / 3 (2400 m) · Traveloka — https://traveloka.com/en-id/activities/vietnam/product/datanla-waterfall-tickets-alpine-coaster-zipline-high-rope-course-6759814007635
+- Datanla Alpine Coaster and Waterfall Da Lat Review (2025-11) · Adam & Celine — https://adamandceline.com/datanla-alpine-coaster-and-waterfall-da-lat-review/
+- Datanla Alpine Coaster, Dalat · Ummi Goes Where — https://ummigoeswhere.com/datanla-alpine-coaster-dalat/
+- Datanla New Alpine Coaster and Datanla Waterfall Review · Chapters of Escapism — https://chaptersofescapism.com/datanla-new-alpine-coaster-and-datanla-waterfall-review/
+- Review Datanla New Alpine Coaster · Đặng Vi Vu — https://www.dangvivu.com/en/posts/review-xe-truot-thac-datanla-new-alpine-dalat
+- Trải nghiệm hồn lửa tại thác Datanla · Mytour — https://mytour.vn/vi/blog/bai-viet/trai-nghiem-hon-lua-tai-thac-datanla-diem-den-mao-hiem-o-da-lat.html
+- Thác Datanla node 4502225092 · OpenStreetMap — https://www.openstreetmap.org/node/4502225092
+- Datanla New Alpine Coaster Experience · Booking.com — https://www.booking.com/attractions/vn/prssawgdaupm-datanla-new-alpine-coaster-experience.en-gb.html
+
+### 랑비앙산 (레이더 언덕) (`langbiang`)
+- Núi Langbiang · Wikipedia tiếng Việt — https://vi.wikipedia.org/wiki/N%C3%BAi_Langbiang
+- Đồi Radar node 2090212777 (ele 1929) · OpenStreetMap — https://www.openstreetmap.org/node/2090212777
+- Núi Lang Biang node 2688028631 (ele 2167) · OpenStreetMap — https://www.openstreetmap.org/node/2688028631
+- Khám phá Langbiang - Khu Dự trữ Sinh quyển đầu tiên tại Tây Nguyên · VietnamPlus — https://www.vietnamplus.vn/kham-pha-langbiang-khu-du-tru-sinh-quyen-dau-tien-tai-tay-nguyen-post743501.vnp
+- Kể chuyện Lang Biang · Báo Đại Đoàn Kết — https://daidoanket.vn/ke-chuyen-lang-biang-10026547.html
+- Langbiang, nóc nhà của Đà Lạt (2013) · VnExpress — https://vnexpress.net/langbiang-noc-nha-cua-da-lat-2909318.html
+- Lang Biang Mountain near Da Lat: legend, hike or jeep, fees · vietnamtourism.com — https://www.vietnamtourism.com/en/lang-biang-mountain-near-da-lat-the-legend-hike-or-jeep-fees
+- Da Lat (기후표) · Wikipedia (English) — https://en.wikipedia.org/wiki/Da_Lat
+
+### 천국의 계단 + 카페쓰어다 (`stairs`)
+- Vietnamese iced coffee · Wikipedia (English) — https://en.wikipedia.org/wiki/Vietnamese_iced_coffee
+- A taste of Vietnam: The story behind its beloved coffee culture · Vietnam National Authority of Tourism — https://vietnam.travel/node/1930
+- Spilling the Beans: How Much Caffeine is Too Much? · U.S. FDA — https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much
+- Vì sao cà phê Việt Nam lại đi cùng sữa đặc? (2026-08-24) · Tuổi Trẻ — https://tuoitre.vn/ca-phe-trung.html
+- 나트랑 달랏 관광여행(9) 달랏의 천국의 계단을 올라보다 · Daum 카페 후기 — https://m.cafe.daum.net/poemforyou/9VSX/6951?listURI=/poemforyou/9VSX
+- Ngắm hoa đèn... tại Coffee Thung Lũng Đèn Đà Lạt · MIA.vn — https://mia.vn/cam-nang-du-lich/ngam-hoa-den-no-vang-uom-lang-man-tai-coffee-thung-lung-den-da-lat-1433
+- Cafe Sunny Farm Đà Lạt (Nấc thang lên thiên đường) · Tatinta — https://tatinta.com/zh/diem-den/cafe-sunny-farm-da-lat/2830
+- [대구출발] 나트랑+달랏 5일 (달랏 야시장+야경+천국의계단) · 참좋은여행 — https://www.verygoodtour.com/Product/PackageDetail?ProCode=APP5567-251226TW
+
+### 달랏 기차역 (`station`)
+- Ga Đà Lạt · Wikipedia 베트남어 — https://vi.wikipedia.org/wiki/Ga_%C4%90%C3%A0_L%E1%BA%A1t
+- Độc đáo kiến trúc Ga Đà Lạt · Nhân Dân — https://nhandan.vn/doc-dao-kien-truc-ga-da-lat-post968689.html
+- Nhà ga xe lửa cổ nhất Đông Dương ở Đà Lạt · VnExpress (2018) — https://vnexpress.net/nha-ga-xe-lua-co-nhat-dong-duong-o-da-lat-3824481.html
+- Ga hỏa xa Đà Lạt: Kiệt tác độc đáo nhất Đông Dương · Tuổi Trẻ/PLO — https://tuoitre.vn/plo/ga-hoa-xa-da-lat-kiet-tac-doc-dao-nhat-dong-duong-post1058.html
+- Mở tàu đêm Đà Lạt - Trại Mát · VnExpress (2024-04-12) — https://vnexpress.net/mo-tau-dem-da-lat-trai-mat-4733423.html
+- Ra mắt đoàn tàu La Reine · Tuổi Trẻ (2024-12) — https://tuoitre.vn/duong-sat-ra-mat-doan-tau-lay-cam-hung-tu-kien-truc-cung-nam-phuong-hoang-hau-20241224182244247.htm
+- Ga xe lửa Đà Lạt · VinWonders (2025-07) — https://vinwonders.com/vi/bai-viet-du-lich/ga-xe-lua-da-lat/
+- Ga Đà Lạt · OpenStreetMap relation 17877171 — https://www.openstreetmap.org/relation/17877171
+
+### 린프억 사원 (`linhphuoc`)
+- Chùa Linh Phước · Wikipedia 베트남어 — https://vi.wikipedia.org/wiki/Ch%C3%B9a_Linh_Ph%C6%B0%E1%BB%9Bc
+- Linh Phước Temple · Wikipedia 영어 — https://en.wikipedia.org/wiki/Linh_Ph%C6%B0%E1%BB%9Bc_Temple
+- Chùa Linh Phước - Đà Lạt xác lập Kỷ lục thế giới · Báo Văn Hóa (2017-12-25) — https://baovanhoa.vn/di-san/chua-linh-phuoc-da-lat-xac-lap-ky-luc-the-gioi-45356.html
+- Ngôi chùa độc đáo được xây từ mảnh sành phế liệu · Báo Văn Hóa (2022-10-17) — https://baovanhoa.vn/du-lich/ngoi-chua-doc-dao-duoc-xay-tu-manh-sanh-phe-lieu-hut-du-khach-86740.html
+- Linh Phuoc, the pagoda of records · VietNamNet — https://vietnamnet.vn/en/linh-phuoc-the-pagoda-of-records-E166161.html
+- Chùa mảnh chai - Linh Phước · Tuổi Trẻ (2013-12-04) — https://tuoitre.vn/chua-manh-chai---linh-phuoc-583186.htm
+- Chùa Linh Phước · vietnamtourism.com — https://www.vietnamtourism.com/vi/chua-linh-phuoc-ngoi-chua-kham-sanh-da-lat-lich-su-tham-quan
+- Linh Phuoc · OpenStreetMap way 522159670 — https://www.openstreetmap.org/way/522159670
+
+### 달랏 대성당 (`cathedral-dl`)
+- Nhà thờ chính tòa Đà Lạt · Wikipedia 베트남어 — https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_L%E1%BA%A1t
+- St. Nicholas Cathedral, Da Lat · Wikipedia 영어 — https://en.wikipedia.org/wiki/St._Nicholas_Cathedral,_Da_Lat
+- Da Lat's Chicken Church showcases French architecture · VietNamNet (2025-04-22) — https://vietnamnet.vn/en/da-lat-s-chicken-church-showcases-french-architecture-from-the-1930s-2393617.html
+- Dalat Cathedral · localvietnam.com — https://localvietnam.com/lam-dong/dalat/dalat-cathedral/
+- Nhà thờ Con gà · MoMo — https://www.momo.vn/du-lich-di-lai/diem-den/da-lat/nha-tho-con-ga-75
+- Nhà Thờ Chính Toà Thánh Nicola Bari · GCatholic — https://gcatholic.org/churches/asia/1902.htm
+- Nhà thờ Chánh tòa · OpenStreetMap way 452519411 — https://www.openstreetmap.org/way/452519411
+
+### 달랏 야시장 (`market`)
+- Chợ đêm Đà Lạt · Vietnam Airlines 여행 가이드 — https://www.vietnamairlines.com/vn/vi/useful-information/travel-guide/cho-dem-da-lat
+- Review chợ đêm Đà Lạt · mia.vn — https://mia.vn/cam-nang-du-lich/review-cho-dem-da-lat-18843
+- Chợ đêm Đà Lạt: Những bất cập khiến du khách nản lòng · VietNamNet (2018-03-16) — https://vietnamnet.vn/cho-dem-da-lat-nhung-bat-cap-khien-du-khach-nan-long-436073.html
+- Đà Lạt triệt phá nhóm móc túi của du khách · Báo Lâm Đồng (2023) — https://baolamdong.vn/da-lat-triet-pha-nhom-moc-tui-cua-du-khach-281696.html
+- Những món ngon khiến du khách nhớ mãi khi du lịch Đà Lạt · Báo Lâm Đồng (2026-03-13) — https://baolamdong.vn/nhung-mon-ngon-khien-du-khach-nho-mai-khi-du-lich-da-lat-429973.html
+- Bánh tráng nướng Đà Lạt · Vietnam Airlines 여행 가이드 — https://www.vietnamairlines.com/vn/vi/useful-information/travel-guide/banh-trang-nuong-da-lat
+- Bánh tráng nướng - món ăn chơi phố núi Đà Lạt · VietNamNet (2016-04-13) — https://vietnamnet.vn/banh-trang-nuong-mong-tang-mon-an-choi-pho-nui-da-lat-299210.html
+- Chợ đêm Đà Lạt · OpenStreetMap way 407704132 — https://www.openstreetmap.org/way/407704132
+
+### 죽림선원 + 달랏 케이블카 (`truclam`)
+- Thiền viện Trúc Lâm (Đà Lạt) · Wikipedia 베트남어판 — https://vi.wikipedia.org/wiki/Thi%E1%BB%81n_vi%E1%BB%87n_Tr%C3%BAc_L%C3%A2m_(%C4%90%C3%A0_L%E1%BA%A1t)
+- Trúc Lâm Monastery of Da Lat · Wikipedia 영어판 — https://en.wikipedia.org/wiki/Tr%C3%BAc_L%C3%A2m_Monastery_of_Da_Lat
+- Phút tĩnh tâm ở Thiền viện Trúc Lâm Đà Lạt · VnExpress (2013) — https://vnexpress.net/phut-tinh-tam-o-thien-vien-truc-lam-da-lat-2888731.html
+- Hồi hộp... cáp treo · Thanh Niên (2010, 케이블카 2,267m·2003.2.1 운행) — https://thanhnien.vn/hoi-hop-cap-treo-185359004.htm
+- TCD4 Dalat (Doppelmayr) · remontees-mecaniques.net 케이블카 기술 DB — https://www.remontees-mecaniques.net/bdd/reportage-2222.html
+- Đường phố Đà Lạt - Ba Tháng Tư · 럼동성 인민위원회 사이트 — https://lamdong.gov.vn/sites/duongpho/tpdalat/SitePages/ba-thang-tu.aspx
+- Thiền viện Trúc Lâm Đà Lạt: lịch sử, điểm tham quan · vietnamtourism.com (관람 규칙·운행시간, 단독 출처라 참고만) — https://www.vietnamtourism.com/vi/thien-vien-truc-lam-da-lat-lich-su-diem-tham-quan-va-cach
+- OpenStreetMap Nominatim · Thiền Viện Trúc Lâm(way 1356287796), Cáp Treo Đà Lạt(node 357447237) — https://www.openstreetmap.org/way/1356287796
+
+### 바오다이 별장(제3궁) (`baodai`)
+- Dinh III · Wikipedia 베트남어판 — https://vi.wikipedia.org/wiki/Dinh_III
+- Biệt điện mùa hè của vua Bảo Đại ở Đà Lạt · Pháp Luật TP.HCM / Tuổi Trẻ (2015) — https://tuoitre.vn/plo/biet-dien-mua-he-cua-vua-bao-dai-o-da-lat-post318549.html
+- Lâm Đồng: Khám phá kiến trúc độc đáo Biệt điện vua Bảo Đại ở Đà Lạt · Báo Văn hóa (2022) — https://baovanhoa.vn/doi-song-van-hoa/lam-dong-kham-pha-kien-truc-doc-dao-biet-dien-vua-bao-dai-o-da-lat-51700.html
+- Dinh III · Wikipedia 영어판 — https://en.wikipedia.org/wiki/Dinh_III
+- Dinh 3 Đà Lạt · mia.vn (신발 덮개·관람 시간, 여행 사이트) — https://mia.vn/cam-nang-du-lich/dinh-3-da-lat-biet-dien-vua-bao-dai-kham-pha-kien-truc-co-dien-phap-tai-da-lat-1385
+- OpenStreetMap node 5274759821 · Dinh III Bảo Đại — https://www.openstreetmap.org/node/5274759821
+
+### 크레이지 하우스(항응아 별장) (`crazy`)
+- Biệt thự Hằng Nga · Wikipedia 베트남어판 — https://vi.wikipedia.org/wiki/Bi%E1%BB%87t_th%E1%BB%B1_H%E1%BA%B1ng_Nga
+- Hằng Nga Guesthouse · Wikipedia 영어판 — https://en.wikipedia.org/wiki/H%E1%BA%B1ng_Nga_Guesthouse
+- Da Lat's bizarre Crazy House still draws crowds decades later · VietNamNet — https://vietnamnet.vn/en/da-lat-s-bizarre-crazy-house-still-draws-crowds-decades-later-2548773.html
+- Công nhận 'Nhà điên' tại Đà Lạt · VnExpress (2008.2.13) — https://vnexpress.net/cong-nhan-nha-dien-tai-da-lat-2100046.html
+- OpenStreetMap relation 20657435 · Crazy House — https://www.openstreetmap.org/relation/20657435
+
+### 달랏 → 나트랑 (칸레 고개 내리막) (`bus-down`)
+- Đèo Khánh Lê và những vết núi chảy ám ảnh · VTC News (2026.1) — https://vtcnews.vn/deo-khanh-le-va-nhung-vet-nui-chay-am-anh-sau-tham-kich-6-nguoi-chet-ar996661.html
+- Tai nạn nghiêm trọng tại Quốc lộ 27C, 6 người tử vong · Nhân Dân (2025.11.17) — https://nhandan.vn/ocop/tai-nan-nghiem-trong-tai-quoc-lo-27c-6-nguoi-tu-vong-16-nguoi-bi-thuong-post923603.html
+- Quốc lộ 27C 태그 페이지(2026.8~11 통제·정비 기사) · Tuổi Trẻ — https://tuoitre.vn/quoc-lo-27c.html
+
+### 쇼핑 3곳 물건 가이드: 침향 · 커피 · 잡화 (`shop`)
+- 여행자 휴대품 면세범위 · 관세청 — https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2842
+- 여행자 휴대품 면세 · 찾기쉬운 생활법령정보(법제처) — https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html
+- 건강기능식품·의약품 6병 면세 · Taxwatch (2023) — https://www.taxwatch.co.kr/article/tax/2023/04/03/0006
+- Agarwood personal effects exemption (Res. Conf. 13.7) · CITES PC27 Doc. 25 — https://cites.org/sites/default/files/documents/E-PC27-25.pdf
+- Trầm hương có công dụng như thế nào · Pharmacity — https://www.pharmacity.vn/tram-huong.htm
+- Mở hướng phát triển cho Làng nghề trầm hương Vạn Thắng · Báo Mới — https://baomoi.com/mo-huong-phat-trien-cho-lang-nghe-tram-huong-van-thang-c55665968.epi
+- Cà phê Arabica Lâm Đồng · Nhân Dân (2026.3.12) — https://nhandan.vn/ca-phe-arabica-lam-dong-post947826.html
+- Lâm Đồng 커피 면적 327,000ha·45.02% · Báo Lâm Đồng (2025.12.26) — https://baolamdong.vn/print/413460.html
+- Về xứ sở cà phê Cầu Đất · Báo Lâm Đồng (2017) — https://baolamdong.vn/ve-xu-so-ca-phe-cau-dat-276326.html
+- Cau Dat, home to Indochina's first tea plantation · SGGP — https://en.sggp.org.vn/cau-dat-home-to-indochinas-first-tea-plantation-post125865.html
+- Mặt tối của cà phê chồn · VnExpress (2025.5.15) — https://vnexpress.net/mat-toi-cua-ca-phe-chon-4885923.html
+- 휴대 금지 농축산물 안내 · 농림축산식품부 — https://www.mafra.go.kr/bbs/home/792/578526/artclView.do
+
+### MOC (목식당) (`moc`)
+- 나트랑 Hải sản Mộc quán · vietnamguide.co.kr — https://vietnamguide.co.kr/place/나트랑-hai-san-moc-quan-nha-trang/
+- 나트랑 목식당 후기 · trvlogue — https://www.trvlogue.com/ko/nha-trang-moc-seafood-review
+- 나트랑 씨푸드 맛집 · VinWonders(한국어) — https://vinwonders.com/ko/wonderpedia/news/나트랑-씨푸드-맛집-nhatrang/
+
+### 깜라인 국제공항 (국제선 T2) (`cxr`)
+- Ga Quốc tế (way 854478990) · OpenStreetMap — https://www.openstreetmap.org/way/854478990
+- New terminal inaugurated at Cam Ranh Int'l Airport · VietnamPlus — https://en.vietnamplus.vn/new-terminal-inaugurated-at-cam-ranh-intl-airport/133789.vnp
+- Cam Ranh Airport's new international terminal · Airport Technology — https://www.airport-technology.com/projects/cam-ranh-airports-new-international-terminal/
+- Cam Ranh International Airport (Q25226) · Wikidata — https://www.wikidata.org/wiki/Q25226
+
+### 청주국제공항 (`cjj`)
+- 청주국제공항 (way 377997683) · OpenStreetMap — https://www.openstreetmap.org/way/377997683
+- Cheongju International Airport (Q483675) · Wikidata — https://www.wikidata.org/wiki/Q483675
+- 청주국제공항 · 한국민족문화대백과사전 — https://encykorea.aks.ac.kr/Article/E0056715
+- 청주공항 개항 27년만에 연간이용객 400만명 돌파 · KPI뉴스 — https://www.kpinews.kr/newsView/1065566268775652
+- Cheongju International Airport · Wikipedia — https://en.wikipedia.org/wiki/Cheongju_International_Airport
+
+### 3분 역사
+- Tháp Bà Ponagar - di tích quốc gia đặc biệt · Nhân Dân — https://nhandan.vn/thap-ba-ponagar-di-san-ngan-nam-duoc-vinh-danh-di-tich-quoc-gia-dac-biet-post857184.html
+- Po Nagar · Wikipedia — https://en.wikipedia.org/wiki/Po_Nagar
+- Ngày cuối cùng ở triều đình nhà Nguyễn · Sài Gòn Giải Phóng — https://www.sggp.org.vn/ngay-cuoi-cung-o-trieu-dinh-nha-nguyen-post288991.html
+- Abdication of Bảo Đại · Wikipedia — https://en.wikipedia.org/wiki/Abdication_of_B%E1%BA%A3o_%C4%90%E1%BA%A1i
+- 130th anniversary of Dr. Yersin's visit in Nha Trang (29/7/1891) · Báo Khánh Hòa — https://news.baokhanhhoa.vn/culture/202107/130th-anniversary-of-dr-ayersins-visit-in-nha-trang-july-29-1891-july-29-2021-a-doctor-worshipped-by-local-people-8223651
+- Alexandre Yersin legacy showcased in Nha Trang museum · VietNamNet — https://vietnamnet.vn/en/alexandre-yersin-legacy-showcased-in-nha-trang-museum-542126.html
+- Alexandre Yersin, explorateur d'Indochine et de la biologie · Institut Pasteur — https://www.pasteur.fr/fr/institut-pasteur/notre-histoire/alexandre-yersin-explorateur-indochine-biologie
+- Đà Lạt trăm năm trạm điều dưỡng trên cao nguyên · Doanh nhân Plus — https://doanhnhanplus.vn/da-lat-tram-nam-tram-dieu-duong-tren-cao-nguyen-601371.html
+- Doctor Alexandre Yersin (1863–1943) – The person who discovered Da Lat · yersin.edu.vn — https://yersin.edu.vn/en/?p=1931
+- Đà Lạt thời ông bà anh... · VTC News — https://vtcnews.vn/da-lat-thoi-ong-ba-anh-luc-chua-co-cac-diem-check-in-xin-so-trong-nhu-the-nao-ar662138.html
+- Da Lat · Wikipedia — https://en.wikipedia.org/wiki/Da_Lat
+- Xuân Hương Lake · Wikipedia — https://en.wikipedia.org/wiki/Xu%C3%A2n_H%C6%B0%C6%A1ng_Lake
+- Hồ Xuân Hương · mia.vn — https://mia.vn/cam-nang-du-lich/ho-xuan-huong-diem-den-chua-bao-gio-cu-cua-thanh-pho-mong-mo-1329
+- Christ the King Cathedral, Nha Trang · Wikipedia — https://en.wikipedia.org/wiki/Christ_the_King_Cathedral,_Nha_Trang
+- Cathedral Parish (Núi Church) · 칸호아성 디지털 관광 — https://dulichso.khanhhoa.gov.vn/en/article/cathedral-parish-nui-church-7ee
+- St. Nicholas Cathedral, Da Lat · Wikipedia — https://en.wikipedia.org/wiki/St._Nicholas_Cathedral,_Da_Lat
+- Dalat Cathedral · Lonely Planet — https://www.lonelyplanet.com/points-of-interest/dalat-cathedral/442632
+- Da Lat station · Wikipedia — https://en.wikipedia.org/wiki/Da_Lat_station
+- Ga hỏa xa Đà Lạt · Pháp Luật TP.HCM — https://plo.vn/ga-hoa-xa-da-lat-kiet-tac-doc-dao-nhat-dong-duong-post1058.html
+- Dinh III · Wikipedia — https://en.wikipedia.org/wiki/Dinh_III
+- Biệt điện mùa hè của vua Bảo Đại ở Đà Lạt · Pháp Luật TP.HCM — https://plo.vn/biet-dien-mua-he-cua-vua-bao-dai-o-da-lat-post318549.html
+- Vị vua cuối cùng của triều Nguyễn chính thức thoái vị · Báo Văn Hóa — https://baovanhoa.vn/chinh-tri/vi-vua-cuoi-cung-cua-trieu-nguyen-chinh-thuc-thoai-vi-260786.html
+- Hằng Nga Guesthouse · Wikipedia — https://en.wikipedia.org/wiki/Hang_Nga_guesthouse
+- Hang Nga Guesthouse (Crazy House) · Local Vietnam — https://localvietnam.com/lam-dong/dalat/hang-nga-guesthouse-dalat-crazy-house/
+- Trúc Lâm Monastery of Da Lat · Wikipedia — https://en.wikipedia.org/wiki/Truc_Lam_Temple
+- Thiền viện Trúc Lâm Đà Lạt · mia.vn — https://mia.vn/cam-nang-du-lich/thien-vien-truc-lam-da-lat-20040
+- Long Sơn Temple · Wikipedia — https://en.wikipedia.org/wiki/Long_S%C6%A1n_Temple
+- Chùa Long Sơn Nha Trang · VinWonders — https://vinwonders.com/vi/wonderpedia/news/chua-long-son-nha-trang/
+- Linh Phước Temple · Wikipedia — https://en.wikipedia.org/wiki/Linh_Ph%C6%B0%E1%BB%9Bc_Temple
+- Chùa Linh Phước · vietnamtourism.com — https://www.vietnamtourism.com/vi/chua-linh-phuoc-ngoi-chua-kham-sanh-da-lat-lich-su-tham-quan
+- Explore Nha Trang's 24-meter white Buddha at Long Son · Vietnam Tourism — https://vietnamtourism.vn/en/index.php/news/items/18571
+- Chùa Long Sơn · The Temple Trail — https://thetempletrail.com/chua-long-son/
+
+## 지도
+- 바탕 지도: Protomaps 기본 지도(build 2026-12-11, © OpenStreetMap contributors, ODbL)에서 나트랑·달랏·27C 도로 범위만 잘라 vendor/map/trip.pmtiles 에 실었어요.
+- 구간 거리·시간·경로 선: OSRM 공개 서버(router.project-osrm.org), 2026-12-12 계산. `python tools/build-geo.py`
+- 좌표: OpenStreetMap(Nominatim)·위키데이터·공식 주소를 맞춰 봤어요. 장소별 메모는 tools/geo-points.json 과 조사 기록에.
