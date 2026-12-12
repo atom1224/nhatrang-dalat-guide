@@ -84,7 +84,6 @@ export function renderNow(v) {
       <h2>${esc(m.title)}</h2>
       <p class="line">${esc(m.line)}</p>
       ${personal ? `<p class="personal">${esc(personalPrefix(r))}${esc(personal)}</p>` : ''}
-      ${crowdLine(m)}
       ${memoInline}
       ${timeLine}
       ${tools[0] ? `<div class="primary-tool">${toolBtn(tools[0], 'incard')}</div>` : ''}
@@ -128,16 +127,6 @@ export function renderNow(v) {
   renderNow.timer = setInterval(() => { if (location.hash.replace(/^#\/?/, '') === '' && !document.querySelector('.sheet,.show')) renderNow(v); }, 60000);
 }
 
-// 붐비는 순간: 폰이 없는 가족과 짝 정하기(개인정보 묶음에 carry 표시가 있을 때만)
-function crowdLine(m) {
-  if (!m.crowd) return '';
-  const c = (app.priv?.family || []).find((f) => f.carry);
-  if (!c) return '';
-  const nm = c.label || c.name;
-  const last = nm.charCodeAt(nm.length - 1) - 0xAC00;
-  const jo = last >= 0 && last < 11172 && last % 28 ? '과' : '와';
-  return `<p class="personal">${icon('users')} 사람이 많아요. ${esc(nm)}${jo} 짝을 정해요.</p>`;
-}
 function personalPrefix(r) { return r.role === '엄마' ? '엄마, ' : r.role === '아빠' ? '아빠, ' : ''; }
 function helloLine(r, day) {
   const who = r.label;

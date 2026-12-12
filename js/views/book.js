@@ -30,9 +30,9 @@ const PAGES = [
   ['money', '돈과 팁', '지갑 계획 · 팁', 'wallet'],
   ['know', '알아두기', '통신 · 전기 · 물 · 길', 'info'],
   ['info', '우리 여행 정보', '가족 · 호텔 · 가이드', 'users'],
-  ['card', '지니고 다니는 연락처 카드', '인쇄해서 주머니에', 'ticket'],
   ['install', '홈 화면에 추가', '인터넷 없이 열기', 'download'],
   ['credits', '사진 · 출처', '크레딧', 'camera'],
+  ['card', '연락처 카드 (선택)', '필요하면 인쇄해서 지니고 다녀요', 'ticket'],
 ];
 
 export function renderBook(v, sub, sub2) {
@@ -52,7 +52,6 @@ function wireChecks(el, redraw) {
 function prep(v, seg = 'todo') {
   const draw = () => {
     const todo = [...TRIP.todo];
-    if (app.priv?.family?.some((f) => f.carry)) todo.splice(2, 0, { id: 't-card', t: '연락처 카드 인쇄하기', sub: '명함 크기로 4명분. 오려서 주머니·목걸이 지갑에.', go: '#/book/card', goT: '카드 보기' });
     const done = todo.filter((x) => store.isOn(x.id)).length;
     v.innerHTML = `<h1>준비</h1>
       <nav class="seg"><a href="#/book/prep" ${seg !== 'pack' ? 'aria-current="page"' : ''}>할 일</a><a href="#/book/prep/pack" ${seg === 'pack' ? 'aria-current="page"' : ''}>짐 싸기</a></nav>
@@ -177,8 +176,8 @@ function card(v) {
     <ul>${g?.phone ? `<li><b>Guide · ${esc(g.name || '')}</b> ${esc(g.phone)}</li>` : ''}${phones.filter((x) => x !== f).map((x) => `<li><b>${esc(x.label)}</b> ${esc(x.phone)}</li>`).join('')}</ul>
     <p class="pc-hotel">Hotel: ${esc(ht?.name || 'Best Western (Nha Trang)')}${hd?.name ? ` / ${esc(hd.name)}` : ''}</p>
   </div>`;
-  v.innerHTML = `<div class="noprint"><h1>지니고 다니는 연락처 카드</h1>
-    <p class="lead">명함 크기 카드예요. 인쇄해서 오린 뒤 주머니나 목걸이 지갑에 넣어요. 4명분이 들어 있어요.</p>
+  v.innerHTML = `<div class="noprint"><h1>연락처 카드 (선택)</h1>
+    <p class="lead">명함 크기 카드예요. 필요하면 인쇄해서 오린 뒤 지갑에 넣어요. 가족 수만큼 들어 있어요.</p>
     <div class="btns"><button class="btn primary" onclick="print()">${icon('download')} 인쇄하기</button></div>
     <p class="sub">호텔이 정확히 정해지면 이 카드에도 자동으로 들어가요. 그 전에 인쇄하면 "Best Western"만 나와요.</p></div>
     <div class="pcards">${fam.map(one).join('') || '<p>잠금을 풀면 보여요.</p>'}</div>`;
