@@ -66,8 +66,8 @@ export const TRIP = {
   ],
 
   stays: {
-    nt: { name: '나트랑 5성 호텔', cand: '베스트웨스턴 또는 멜리아 빈펄 엠파이어 또는 동급', key: 'nhatrang' },
-    dl: { name: '달랏 5성 호텔', cand: '베스트웨스턴 프리미어 임페리얼 또는 멀펄 또는 동급', key: 'dalat' },
+    nt: { name: '나트랑 5성 호텔', cand: '상품 안내의 후보 호텔 중 한 곳', key: 'nhatrang' },
+    dl: { name: '달랏 5성 호텔', cand: '상품 안내의 후보 호텔 중 한 곳', key: 'dalat' },
     plane: { name: '기내박', cand: '밤 비행기에서 자요' },
     home: { name: '집', cand: '' },
   },
@@ -165,7 +165,7 @@ export const TRIP = {
     'cathedral-dl': { kind: '관광', name: '달랏 대성당', vi: 'Nhà thờ Con Gà', city: 'pine', photo: 'dalat-cathedral', walk: 1, dress: '어깨·무릎 가리기', incl: '포함', one: '종탑 꼭대기에 수탉이 있어 "닭 성당"이라 불려요. 내려서 둘러봐요.', q: 'Da Lat Cathedral' },
     jeyuk: { kind: '식사', name: '저녁 · 코레아나 · 제육볶음', city: 'pine', one: '한식 저녁이에요.', incl: '포함' },
     market: {
-      kind: '관광', name: '달랏 야시장', vi: 'Chợ đêm Đà Lạt', city: 'pine', photo: 'dalat-market', walk: 2, dress: '따뜻한 겉옷', incl: '반짠느엉 + 맥주 또는 커피 1잔 제공', q: 'Chợ đêm Đà Lạt',
+      kind: '관광', name: '달랏 야시장', vi: 'Chợ đêm Đà Lạt', city: 'pine', photo: 'dalat-market', walk: 2, dress: '따뜻한 겉옷', incl: '반짱느엉 + 맥주 또는 음료 1잔 제공', q: 'Chợ đêm Đà Lạt',
       one: '반짱느엉(라이스페이퍼 피자)을 먹고 시장을 구경해요.',
       body: ['달랏 시장 주변 계단과 거리에 저녁마다 서는 시장이에요. 길거리 음식, 니트·점퍼, 기념품을 팔아요.', '반짱느엉(bánh tráng nướng)은 숯불에 라이스페이퍼를 굽고 달걀·파·소시지·건새우를 얹은 간식이에요.'],
       tips: ['사기 전에 값부터 물어요. "Bao nhiêu tiền?(바오 니에우 띠엔)"', '사람이 많아요. 가방은 앞으로 메고 폰은 손에 꽉.', '흩어지기 전에 만날 곳과 시각을 정해 메모지에 적고 가족 카톡에 공유해요.'],
@@ -304,7 +304,7 @@ export const TRIP = {
       { id: 'd3-linhphuoc', band: '오후', title: '린프억 사원', line: '맥주병 조각으로 만든 용. 본당은 신발을 벗어요.', place: 'linhphuoc', tools: ['place:linhphuoc'] },
       { id: 'd3-cathedral', band: '오후', title: '달랏 대성당', line: '분홍빛 성당과 꼭대기 수탉 풍향계. 미사 중이면 조용히 둘러봐요.', place: 'cathedral-dl', tools: ['place:cathedral-dl'] },
       { id: 'd3-dinner', band: '저녁', title: '저녁 · 코레아나 · 제육볶음', line: '한식 저녁이에요. 다음은 야시장, 흩어지기 전에 만날 곳을 정해요.', place: 'jeyuk', tools: ['memo:lostmeet'] },
-      { id: 'd3-market', band: '저녁', title: '달랏 야시장', line: '반짠느엉과 맥주 또는 커피 1잔이 나와요. 흩어지기 전에 만날 곳·시각을 정해 가족 카톡에 공유!', place: 'market',
+      { id: 'd3-market', band: '저녁', title: '달랏 야시장', line: '반짱느엉과 맥주 또는 음료 1잔이 나와요. 흩어지기 전에 만날 곳·시각을 정해 가족 카톡에 공유!', place: 'market',
         tools: ['memo:meet', 'fx', 'talk:shop'], tips: ['값부터 묻고 사요.', '가방은 앞으로.'] },
       { id: 'd3-hotel', band: '밤', hotel: 'dalat', title: '달랏 호텔', line: '방 번호를 적어요. 내일은 호텔에 돌아오지 않으니 자기 전에 손가방을 따로 싸요.',
         tools: ['memo:room', 'memo:wifi', 'check:bag4'], tips: ['달랏은 서늘해서 에어컨이 없는 객실도 있어요. 추우면 이불을 더 달라고 해요.'] },

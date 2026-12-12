@@ -322,3 +322,69 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - `assets/food/banhcan.jpg` — Bánh căn in phan rang, vietnam.jpg · Saigon Time · CC0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_in_phan_rang,_vietnam.jpg
 - `assets/food/dau.jpg` — Dâu tây trồng tại Đà Lạt (Việt Nam).jpg · Goodmorninghpvn · Public domain · https://commons.wikimedia.org/wiki/File:D%C3%A2u_t%C3%A2y_tr%E1%BB%93ng_t%E1%BA%A1i_%C4%90%C3%A0_L%E1%BA%A1t_(Vi%E1%BB%87t_Nam).jpg
 - `assets/food/kalguksu.jpg` — Korean.noodle-Kalguksu-01.jpg · jslander · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Korean.noodle-Kalguksu-01.jpg
+
+## 식당 후기 (2026-12-13 조사 · 네이버 블로그, 사실만 요약 · 사진은 가져오지 않음)
+
+- 상품 페이지(참좋은여행 상품 안내 다시 확인): "반짱느엉 + 맥주 or 음료 1인 1잔", "분짜 + 반세오 정식", "목식당 씨푸드 … 4인 1테이블", "2025년 미슐랭 선정 레스토랑 목식당"
+- 앱 표시: 확정서에 적힌 메뉴 / 후기 기준(N곳) · 그날 메뉴는 달라질 수 있어요 / 보통 이래요. 한 곳에만 나온 내용은 "~라는 후기도 있어요"로만 적어요.
+
+### 퍼 틴 (`pho`) — 8곳: 하노이 브랜드, 소고기를 볶아 파를 얹는 퍼 따이 란, 라임·고추 먼저, 마늘 절임·양념장, 2층·패키지 손님, 패키지 = 쌀국수 + 짜조(2곳)
+- https://m.blog.naver.com/rhkskron/224298213729
+- https://m.blog.naver.com/hyunddo2/223937610631
+- https://m.blog.naver.com/pooding_21/224506446507
+- https://m.blog.naver.com/tolyyoon/224222412122
+- https://m.blog.naver.com/lee321321/224044083405
+- https://m.blog.naver.com/hys0104/224303678023
+- https://m.blog.naver.com/staypositive_haley/224050259670
+- https://m.blog.naver.com/hongrunrun/223708845769
+
+### 엇히엠 (`dinner-nt`) — 8곳: 베트남 가정식, 패키지 단체, 모닝글로리(4)·반쎄오(4~5)·분짜(3)·쌀국수(2), 음료 별도(2)
+- https://m.blog.naver.com/ppukimom/223690667685
+- https://m.blog.naver.com/gulpok1/223281467798
+- https://m.blog.naver.com/shizheng/223123706955
+- https://m.blog.naver.com/yjlim1213/223819402282
+- https://m.blog.naver.com/xxuan_-/223494333165
+- https://m.blog.naver.com/bddha/223701169068
+- https://m.blog.naver.com/p_lus930/223776938012
+- https://m.blog.naver.com/gmlwjd715/223370634028
+
+### 푸동 하우스 (`banhxeo`) — 5곳: 정원 빌라 식당, 분짜 + 반쎄오 정식, 볶음밥·모닝글로리(2)
+- https://m.blog.naver.com/janebak416/223683308053
+- https://m.blog.naver.com/giyupda/224198541611
+- https://m.blog.naver.com/susu0326/223791632914
+- https://m.blog.naver.com/kokos927/224249196792
+- https://m.blog.naver.com/lyj6701/223740354398
+
+### 코레아나 (`jeyuk`) — 3곳: 한식 패키지, 반찬 + 메인 + 국물(동태탕), 술 별도
+- https://m.blog.naver.com/leees220/223739064321
+- https://m.blog.naver.com/kijum22/223138145368
+- https://m.blog.naver.com/yhojory/223616537534
+
+### 맘스키친 (`nakji`) — 4곳: 3층 건물(1~2층 식당, 3층 카페), 단체, 낙지볶음 4인 1접시(1곳)
+- https://m.blog.naver.com/zlapzlap12/223058789245
+- https://m.blog.naver.com/heewon1032/223726441331
+- https://m.blog.naver.com/suzie38317/224085207885
+- https://m.blog.naver.com/yhojory/223616537534
+
+### MOC 목 해산물 식당 나트랑점 (`moc`) — 5곳: 다낭 본점 미쉐린, 1층 트인 자리·2층 에어컨, 기본 땅콩(4), 맛조개 모닝글로리(4), 가리비 파기름 구이(3), 마늘 볶음밥, 해산물 스프링롤
+- https://m.blog.naver.com/soyunfold/224513383821
+- https://m.blog.naver.com/jh___6/224502310026
+- https://m.blog.naver.com/never_nangbi/224510552519
+- https://m.blog.naver.com/free4278/224512121081
+- https://m.blog.naver.com/inin4002/224507286713
+
+### 나트랑 호텔 아침 (`breakfast`) — 4곳: 수영장 옆 식당, 즉석 쌀국수 코너(국수 날마다 바뀜), 빵·과일·달걀, 생과일 주스, 김밥
+- https://m.blog.naver.com/846actor/224398644523
+- https://m.blog.naver.com/sdh6535/224290927346
+- https://m.blog.naver.com/bo1289/223679086515
+- https://m.blog.naver.com/optimistic_egoist/224179273461
+
+### 달랏 호텔 아침 (`breakfast`) — 3곳: 지하 1층, 6시~6시 반부터 10시, 쌀국수 코너, 달걀 코너(프라이·오믈렛), 크루아상, 달랏 우유·베트남 커피, 열대 과일(용과·롱안 등)
+- https://m.blog.naver.com/jung1031_/224483190834
+- https://m.blog.naver.com/ciacol/224265447504
+- https://m.blog.naver.com/heehee0616-/224376640848
+
+### 서이령칼국수 (`kalguksu`) — 3곳: 자가제면, 닭칼국수(맑은·얼큰), 셀프 김치, 키오스크(1곳)
+- https://m.blog.naver.com/pocarrot/224422904449
+- https://m.blog.naver.com/hill0916/224387403323
+- https://m.blog.naver.com/seven2439/224368816783

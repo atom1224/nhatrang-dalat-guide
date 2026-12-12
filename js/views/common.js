@@ -100,9 +100,13 @@ export function findPhrase(id) {
   for (const c of TRIP.phrases) { const p = c.items.find((x) => x.id === id); if (p) return p; }
   return FOOD_SAY.find((x) => x.id === id) || null;
 }
-export function showPhrase(p) {
+// 누르면 큰 화면을 열고 그 자리에서 한 번 읽어 줘요(같은 탭 안에서 play). "읽어 주기"는 다시 듣기.
+export function showPhrase(p, { play = true } = {}) {
   const f = showBig(p.vi, `${esc(p.ko)}<br><span class="sub">${esc(p.pr)}</span>`, `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>`);
-  voiceButton(f.el.querySelector('[data-say]'), { id: p.id, text: p.vi });
+  const btn = f.el.querySelector('[data-say]');
+  voiceButton(btn, { id: p.id, text: p.vi });
+  const ua = navigator.userActivation;
+  if (play && btn && (!ua || ua.isActive)) btn.click();
   return f;
 }
 // 상대에게 내미는 화면: 베트남어를 화면 폭·높이에 맞춰 가능한 한 크게, 뜻은 아래 작게.
@@ -123,7 +127,7 @@ export function openPhraseSet(key) {
   s.el.addEventListener('click', (e) => { const b = e.target.closest('[data-phr]'); if (b) showPhrase(findPhrase(b.dataset.phr)); });
 }
 export function phraseRow(p) {
-  return `<button class="phr" data-phr="${p.id}"><span class="grow"><span class="vi" lang="vi">${esc(p.vi)}</span><span class="ko">${esc(p.ko)}</span><span class="pr">${esc(p.pr)}</span></span>${icon('right')}</button>`;
+  return `<button class="phr" data-phr="${p.id}"><span class="grow"><span class="vi" lang="vi">${esc(p.vi)}</span><span class="ko">${esc(p.ko)}</span><span class="pr">${esc(p.pr)}</span></span>${icon('speaker')}</button>`;
 }
 
 // ---------- 서류함 · QR ----------

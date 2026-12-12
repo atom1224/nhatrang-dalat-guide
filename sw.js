@@ -1,5 +1,5 @@
 // 오프라인 사전 캐시. index.html 과 data/* 는 네트워크 우선(실패하면 캐시).
-const VERSION = '078234afa9';
+const VERSION = '517a9e32f6';
 const CACHE = 'ndg-' + VERSION;
 const FONT = 'ndg-font';
 const FILES = [
@@ -41,6 +41,8 @@ const FILES = [
   'assets/food/banhxeo2.jpg',
   'assets/food/btn.jpg',
   'assets/food/btn2.jpg',
+  'assets/food/buncha.jpg',
+  'assets/food/buncha2.jpg',
   'assets/food/caphe.jpg',
   'assets/food/caphe2.jpg',
   'assets/food/chagio.jpg',
@@ -130,6 +132,8 @@ const FILES = [
   'audio/say/exchange.mp3',
   'audio/say/far.mp3',
   'audio/say/fever.mp3',
+  'audio/say/friedegg.mp3',
+  'audio/say/fruithow.mp3',
   'audio/say/gate.mp3',
   'audio/say/goaddr.mp3',
   'audio/say/good.mp3',
@@ -169,7 +173,9 @@ const FILES = [
   'audio/say/nospicy.mp3',
   'audio/say/notordered.mp3',
   'audio/say/notthere.mp3',
+  'audio/say/omelet.mp3',
   'audio/say/onemore.mp3',
+  'audio/say/onepho.mp3',
   'audio/say/passport.mp3',
   'audio/say/pharmacy.mp3',
   'audio/say/phochin.mp3',
