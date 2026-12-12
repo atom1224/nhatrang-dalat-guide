@@ -4,6 +4,7 @@ import { icon } from '../icons.js';
 import * as store from '../store.js';
 import { esc, sheet, showFull, toast, mapLink, telHref, shareText, fmt, onClick, fitText } from '../ui.js';
 import { allFiles, putFile, getFile, delFile, shrink } from '../idb.js';
+import { pickPhoto } from './ask.js';
 
 // ---------- 메모 ----------
 export const MEMO = {
@@ -167,6 +168,7 @@ export function toolLabel(code) {
   if (k === 'link') return [arg.split('|')[1] || '열기', 'ext'];
   if (k === 'tel') return [arg.split('|')[1] || '전화', 'phone'];
   if (k === 'book') return [({ flight: '항공·공항', prep: '준비', money: '돈과 팁', shop: '쇼핑·반입 규정', food: '음식', install: '홈 화면에 추가', info: '우리 여행 정보' })[arg] || '가이드북', 'book'];
+  if (k === 'ask') return [({ menu: '메뉴판 찍어 읽기', photo: '이거 뭐예요? 사진으로', front: '프런트에 부탁하기', say: '직접 말하기' })[arg] || '물어보기', arg === 'menu' || arg === 'photo' ? 'camera' : 'chat'];
   if (k === 'talk') { const p = TRIP.phrases.find((c) => c.key === arg); if (p) return [`${p.cat} 카드`, 'chat']; const ph = findPhrase(arg); return [ph ? `"${ph.ko}"` : '회화', 'chat']; }
   return [code, 'right'];
 }
@@ -187,6 +189,7 @@ export function runTool(code, rerender) {
   if (k === 'spend') return (location.hash = '#/tools/spend');
   if (k === 'stamps') return (location.hash = '#/tools/stamps');
   if (k === 'lost') return (location.hash = '#/sos/lost');
+  if (k === 'ask') { if (arg === 'menu' || arg === 'photo') return pickPhoto(); return (location.hash = '#/tools/ask/' + (arg || '')); }
   if (k === 'sos') return (location.hash = '#/sos');
   if (k === 'memo') return openMemo(arg, rerender);
   if (k === 'check') return openCheck(arg);

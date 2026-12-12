@@ -7,6 +7,7 @@ import { allFiles, putFile, delFile, shrink } from '../idb.js';
 import { MEMO, memoCard, wireTools, phraseRow, showPhrase, findPhrase, stampFx, showQR } from './common.js';
 import { wxCard } from './now.js';
 import { openBundle } from '../crypto.js';
+import { renderAsk, aiReady } from './ask.js';
 
 // 가족 e-ticket: 비밀번호로 잠긴 별도 파일(data/eticket.enc.json)을 필요할 때만 풀어요.
 let etCache = null;
@@ -30,10 +31,12 @@ const TILES = [
   ['stamps', '도장판', '다녀온 곳 · 포토 미션', 'grid'],
 ];
 
-export function renderTools(v, sub) {
+export function renderTools(v, sub, sub2) {
+  if (sub === 'ask') { v.innerHTML = `<a class="back" href="#/tools">${icon('left')} 도구</a>`; const box = document.createElement('div'); v.appendChild(box); renderAsk(box, sub2 || ''); return; }
   const fn = { fx, talk, memo: memoView, docs, wear, spend, stamps }[sub];
   if (fn) { v.innerHTML = `<a class="back" href="#/tools">${icon('left')} 도구</a>`; const box = document.createElement('div'); v.appendChild(box); fn(box); return; }
   v.innerHTML = `<h1>도구</h1><p class="lead">여행 중에 손에 쥐고 쓰는 것들이에요.</p>
+    ${aiReady() ? `<a class="askentry" href="#/tools/ask"><span class="ic">${icon('chat')}</span><span class="grow"><b>물어보기</b><span class="sub">사진 찍어 묻기 · 말로 부탁하기 · 궁금한 것</span></span>${icon('right')}</a>` : ''}
     <div class="tiles">${TILES.map(([k, t, s, ic]) => `<a class="tilebtn" href="#/tools/${k}"><span class="ic">${icon(ic)}</span><b>${t}</b><span class="sub">${s}</span></a>`).join('')}</div>`;
 }
 
@@ -99,12 +102,15 @@ function fx(v) {
 
 // ---------- 회화 ----------
 function talk(v) {
-  v.innerHTML = `<h1>보여 주기 회화</h1><p class="lead">누르면 베트남어가 화면 가득 나와요. 그대로 보여 주세요.</p>
-    ${TRIP.phrases.map((c) => `<h2>${esc(c.cat)}</h2><div class="card" style="padding:0;overflow:hidden">${c.items.map(phraseRow).join('')}</div>`).join('')}
+  v.innerHTML = `<h1>보여 주기 회화</h1><p class="lead">누르면 베트남어가 화면 가득 나와요. 그대로 보여 주세요. 인터넷 없이 돼요.</p>
+    <div class="askchips catjump">${TRIP.phrases.map((c) => `<a class="askchip" href="#ph-${c.key}" data-jump="${c.key}">${esc(c.cat)}</a>`).join('')}</div>
+    ${TRIP.phrases.map((c) => `<h2 id="ph-${c.key}">${esc(c.cat)}</h2><div class="card" style="padding:0;overflow:hidden">${c.items.map(phraseRow).join('')}</div>`).join('')}
+    ${aiReady() ? `<a class="askbig" href="#/tools/ask/say"><span class="ic">${icon('mic')}</span><span class="grow"><b>찾는 말이 없나요? 직접 말하기</b><span>한국어로 말하면 베트남어로 보여 줘요</span></span>${icon('right')}</a>` : ''}
     <h2>직접 번역하기</h2>
     <form id="pp" class="stack"><label class="field"><span>한국어로 쓰기</span><input name="q" placeholder="예: 이 근처에 약국 있어요?"></label><button class="btn block">${icon('ext')} 파파고에서 베트남어로</button></form>
     <p class="sub">인터넷이 필요해요.</p>`;
   wireTools(v);
+  v.querySelectorAll('[data-jump]').forEach((a) => a.onclick = (e) => { e.preventDefault(); v.querySelector('#ph-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   v.querySelector('#pp').onsubmit = (e) => { e.preventDefault(); const q = e.target.q.value.trim(); window.open(`https://papago.naver.com/?sk=ko&tk=vi&st=${encodeURIComponent(q)}`, '_blank', 'noopener'); };
 }
 

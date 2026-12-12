@@ -9,6 +9,7 @@ import { toolBtn, wireTools, memo, memoText, stampFx, checkProgress } from './co
 import { boardingPass, seatsHtml } from './book.js';
 import { loadGeo, dayPlan } from '../geo.js';
 import { sketchSvg, dist, km, legMin, minText } from '../map.js';
+import { aiToolFor } from './ask.js';
 
 // ---------- 위치: 정차 근처면 그 순간으로, 버스에선 다음까지 ----------
 const GEO = { fix: null, at: 0, busy: false, geo: null };
@@ -165,7 +166,8 @@ export function renderNow(v) {
 
   const hello = r.role ? helloLine(r, day) : '';
   const meet = meetBand(t, day);
-  const tools = (m.tools || []).slice(0, 4);
+  const aiT = aiToolFor(m);
+  const tools = aiT ? [(m.tools || [])[0], aiT, ...(m.tools || []).slice(1)].filter(Boolean).slice(0, 5) : (m.tools || []).slice(0, 4);
   const personal = (r.parent && m.parent) ? m.parent : (r.kid && m.kid) ? m.kid : null;
   const memoInline = (m.tools || []).filter((x) => x.startsWith('memo:')).map((x) => x.slice(5)).filter((k) => memoText(k)).map((k) => `<div class="memo-inline">${icon('clipboard')} ${esc(memoText(k))}</div>`).join('');
   let timeLine = '';

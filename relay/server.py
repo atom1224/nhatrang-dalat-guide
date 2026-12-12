@@ -137,17 +137,23 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         t0 = time.time()
+        # 본문을 먼저 다 읽어요(안 읽고 거절하면 남은 바이트가 다음 요청으로 읽혀 연결이 꼬여요).
+        try:
+            n = int(self.headers.get('Content-Length') or 0)
+        except ValueError:
+            n = -1
+        if n <= 0 or n > MAX_BODY:
+            self.close_connection = True
+            return self.reply(413, {'error': 'too_big'}, t0, 'size')
+        raw = self.rfile.read(n)
         if self.path != '/v1/chat':
             return self.reply(404, {'error': 'not_found'}, t0, 'path')
         if self.headers.get('Origin', '') not in ORIGINS:
             return self.reply(403, {'error': 'origin'}, t0, 'origin')
         if not hmac.compare_digest(self.headers.get('x-trip-token', ''), TOKEN):
             return self.reply(401, {'error': 'token'}, t0, 'token')
-        n = int(self.headers.get('Content-Length') or 0)
-        if n <= 0 or n > MAX_BODY:
-            return self.reply(413, {'error': 'too_big'}, t0, 'size')
         try:
-            body = clean_body(self.rfile.read(n))
+            body = clean_body(raw)
         except (ValueError, TypeError, json.JSONDecodeError):
             return self.reply(400, {'error': 'bad_request'}, t0, 'body')
         if not allow_rate():

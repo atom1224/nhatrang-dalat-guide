@@ -8,6 +8,7 @@ import { photo, loadCredits, toolBtn, wireTools, showBig } from './common.js';
 import * as store from '../store.js';
 import { loadGeo, loadGuide, dayPlan } from '../geo.js';
 import { makeMap, sketchSvg, BOX, legMin, LEG_NOTE, minText, km, dist } from '../map.js';
+import { aiReady } from './ask.js';
 
 const KIND = { 관광: 'sea', 체험: 'pine', 식사: 'move', 이동: 'move', 쇼핑: '', 차창: '' };
 const pname = (p) => (p.name === '집 출발' && app.priv ? `${homeLabel()} 출발` : p.name);
@@ -243,7 +244,7 @@ export async function renderPlace(v, id) {
     cur = k; store.set('ptab', k);
     v.querySelectorAll('[data-pt]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === k)));
     if (mapCtl) { mapCtl.destroy(); mapCtl = null; }
-    box.innerHTML = k === 'glance' ? tabGlance(p, G) + (has.walk ? '' : walkExtras(p, G)) + (has.story ? '' : srcList(G)) : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
+    box.innerHTML = k === 'glance' ? tabGlance(p, G) + (has.walk ? '' : walkExtras(p, G)) + (has.story ? '' : srcList(G)) + (aiReady() && !id.startsWith('cxr') && !id.startsWith('cjj') ? `<a class="btn block askplace" href="#/tools/ask/p-${id}">${icon('chat')} 이 장소에 대해 물어보기</a>` : '') : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
     wireTools(box);
     if (k === 'map') mountPlaceMap(box, id, g, plan, me, p, G).then((c) => { mapCtl = c; });
     // 탭을 누르면 탭 줄이 위에 붙은 채 그 탭의 첫 카드가 바로 아래에 오게

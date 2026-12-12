@@ -1,5 +1,5 @@
 // 오프라인 사전 캐시. index.html 과 data/* 는 네트워크 우선(실패하면 캐시).
-const VERSION = '888a48b081';
+const VERSION = 'f852375dea';
 const CACHE = 'ndg-' + VERSION;
 const FONT = 'ndg-font';
 const FILES = [
@@ -18,6 +18,7 @@ const FILES = [
   'js/store.js',
   'js/time.js',
   'js/ui.js',
+  'js/views/ask.js',
   'js/views/book.js',
   'js/views/common.js',
   'js/views/days.js',
