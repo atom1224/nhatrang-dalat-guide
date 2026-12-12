@@ -1,7 +1,7 @@
 import { TRIP } from '../../data/trip.js';
 import { icon } from '../icons.js';
 import * as store from '../store.js';
-import { esc, fmt, toast, sheet } from '../ui.js';
+import { esc, fmt, toast, sheet, onClick } from '../ui.js';
 import { now, dayIndex } from '../time.js';
 import { allFiles, putFile, delFile, shrink } from '../idb.js';
 import { MEMO, memoCard, wireTools, phraseRow, showPhrase, findPhrase, stampFx, showQR } from './common.js';
@@ -69,7 +69,7 @@ function fx(v) {
     <div class="bills">${TRIP.bills.map((b) => `<div class="bill"><span class="sw" style="background:${b.color}"><b class="tnum">${fmt(b.v)}</b></span><span class="grow"><b>${b.name}동</b> <span class="sub">${b.tone} · 약 ${fmt(Math.round(b.v / r.vndKrw / 100) * 100)}원</span>${b.warn ? `<span class="warnline">${icon('alert')} ${b.warn}</span>` : ''}</span></div>`).join('')}</div>
     <div class="note warn"><strong>2만 동(파랑)과 50만 동(청록)이 제일 헷갈려요.</strong> 낼 때마다 0의 개수를 세요. 50만 동은 약 ${fmt(Math.round(500000 / r.vndKrw / 1000) * 1000)}원이에요.</div>`;
   draw();
-  v.addEventListener('click', (e) => {
+  onClick(v, 'fx', (e) => {
     const n = e.target.closest('[data-n]'); const c = e.target.closest('[data-chip]');
     if (c) { k = c.dataset.chip; draw(); return; }
     if (!n) return;
@@ -127,7 +127,7 @@ async function docs(v) {
     }
     toast('넣었어요'); docs(v);
   });
-  v.addEventListener('click', async (e) => {
+  onClick(v, 'docs', async (e) => {
     const d = e.target.closest('[data-del]');
     if (d) { if (confirm('이 사진을 지울까요?')) { await delFile(d.dataset.del); docs(v); } return; }
     const w = e.target.closest('[data-view]');
@@ -138,7 +138,7 @@ async function docs(v) {
       el.querySelector('[data-x]').onclick = () => el.remove();
       document.body.appendChild(el);
     }
-  }, { once: false });
+  });
 }
 
 // ---------- 오늘 뭐 입지 ----------

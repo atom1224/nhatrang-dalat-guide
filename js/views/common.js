@@ -2,7 +2,7 @@
 import { TRIP } from '../../data/trip.js';
 import { icon } from '../icons.js';
 import * as store from '../store.js';
-import { esc, sheet, showFull, toast, mapLink, telHref, shareText, fmt } from '../ui.js';
+import { esc, sheet, showFull, toast, mapLink, telHref, shareText, fmt, onClick } from '../ui.js';
 import { allFiles, putFile, getFile, delFile, shrink } from '../idb.js';
 
 // ---------- 메모 ----------
@@ -187,7 +187,8 @@ export function runTool(code, rerender) {
   }
 }
 export function wireTools(root, rerender) {
-  root.addEventListener('click', (e) => {
+  onClick(root, 'tools', (e) => {
+    if (e.__wt) return; e.__wt = true;
     const t = e.target.closest('[data-tool]'); if (t) { e.preventDefault(); runTool(t.dataset.tool, rerender); return; }
     const m = e.target.closest('[data-memo]'); if (m) { openMemo(m.dataset.memo, rerender); return; }
     const p = e.target.closest('[data-phr]'); if (p) { showPhrase(findPhrase(p.dataset.phr)); }

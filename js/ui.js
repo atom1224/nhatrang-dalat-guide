@@ -62,3 +62,11 @@ export async function shareText(text, title = '') {
 }
 
 export function pending(text = '확정서를 받으면 채워져요') { return `<span class="pending">${esc(text)}</span>`; }
+
+// 같은 요소에 다시 그릴 때 클릭 처리기가 쌓이지 않게 하나만 둡니다.
+export function onClick(root, key, fn) {
+  root.__h = root.__h || {};
+  if (root.__h[key]) root.removeEventListener('click', root.__h[key]);
+  root.__h[key] = fn;
+  root.addEventListener('click', fn);
+}

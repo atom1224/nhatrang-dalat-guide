@@ -2,7 +2,7 @@ import { TRIP } from '../../data/trip.js';
 import { SAFETY } from '../../data/safety.js';
 import { icon } from '../icons.js';
 import * as store from '../store.js';
-import { esc, pending, telHref, toast, fmt } from '../ui.js';
+import { esc, pending, telHref, toast, fmt, onClick } from '../ui.js';
 import { twoWeather } from '../art.js';
 import { app, askRole, roleInfo } from '../app.js';
 import { wireTools, loadCredits } from './common.js';
@@ -46,7 +46,7 @@ function checkRow(id, t, sub, extra = '', ban = false) {
   return `<div class="check ${store.isOn(id) ? 'on' : ''} ${ban ? 'ban' : ''}"><button class="check-tap" data-c="${id}"><span class="box">${ban ? icon('x') : icon('check')}</span><span class="ct"><b>${esc(t)}</b>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span></button>${extra}</div>`;
 }
 function wireChecks(el, redraw) {
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { store.toggle(b.dataset.c); redraw(); } });
+  onClick(el, 'checks', (e) => { const b = e.target.closest('[data-c]'); if (b) { store.toggle(b.dataset.c); redraw(); } });
 }
 
 function prep(v, seg = 'todo') {
