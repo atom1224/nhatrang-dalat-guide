@@ -6,10 +6,11 @@ export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const fmt = (n, d = 0) => Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 export const pad = (n) => String(n).padStart(2, '0');
 
-export function toast(msg, onClick, ms = 3200) {
-  document.querySelectorAll('.toast').forEach((t) => t.remove());
+export function toast(msg, onClick, ms = 3200, keep = false) {
+  document.querySelectorAll('.toast:not(.keep)').forEach((t) => t.remove());
+  if (keep) document.querySelectorAll('.toast.keep').forEach((t) => t.remove());
   const t = document.createElement('button');
-  t.className = 'toast fade';
+  t.className = 'toast fade' + (keep ? ' keep' : '');
   t.textContent = msg;
   t.onclick = () => { t.remove(); onClick && onClick(); };
   document.body.appendChild(t);

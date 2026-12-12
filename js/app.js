@@ -2,7 +2,7 @@ import { TRIP } from '../data/trip.js';
 import { icon } from './icons.js';
 import * as store from './store.js';
 import { openBundle } from './crypto.js';
-import { esc, toast, sheet, closeOverlays } from './ui.js';
+import { esc, toast, sheet, closeOverlays, overlayOpen } from './ui.js';
 import { contour } from './art.js';
 import { renderNow } from './views/now.js';
 import { renderDays, renderPlace } from './views/days.js';
@@ -165,19 +165,37 @@ export function askRole(force = false) {
 }
 
 // ---------- 서비스 워커 ----------
+// 새 판은 묻지 않고 올려요: 앱을 막 열었을 때(아무것도 누르기 전) 바로, 쓰는 중이면
+// 알림만 남겨 두고 다음에 앱으로 돌아올 때(덮개·입력이 없을 때) 올려요. 새로고침은 한 번만.
 function sw() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  const t0 = Date.now(), FRESH = 8000, GUARD = 'ndg.swreload';
+  let touched = false, reloaded = false, upd = null;
+  const hadCtl = !!navigator.serviceWorker.controller;
+  const mark = () => { touched = true; };
+  ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, mark, { capture: true, once: true }));
+  const recent = () => { const v = Number(sessionStorage.getItem(GUARD) || 0); return Date.now() - v < 30000; };
+  const busy = () => { const a = document.activeElement; return overlayOpen() || (a && (a.matches('input,textarea,select') || a.isContentEditable)); };
+  const apply = (w) => { if (recent()) return false; try { sessionStorage.setItem(GUARD, String(Date.now())); } catch {} w.postMessage('skip'); return true; };
+  const offer = (w) => {
+    if (!touched && Date.now() - t0 < FRESH && apply(w)) return;
+    if (upd && document.body.contains(upd)) return;
+    upd = toast('새 내용이 있어요 · 눌러서 새로고침', () => { try { sessionStorage.removeItem(GUARD); } catch {} w.postMessage('skip'); }, 0, true);
+  };
   navigator.serviceWorker.register('sw.js').then((reg) => {
-    const ask = (w) => toast('새 내용이 있어요 · 눌러서 새로고침', () => w.postMessage('skip'));
-    if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+    if (reg.waiting && hadCtl) offer(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const w = reg.installing;
-      w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); });
+      w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (reg.waiting && navigator.serviceWorker.controller && !busy()) apply(reg.waiting);
+      else reg.update().catch(() => {});
     });
     setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
   }).catch(() => {});
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl && !reloaded) { reloaded = true; location.reload(); } });
 }
 
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__bip = e; });
