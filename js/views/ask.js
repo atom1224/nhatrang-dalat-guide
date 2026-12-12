@@ -483,6 +483,7 @@ function renderPhotoResult(box, r, url) {
 // 지금 화면의 그 순간 도구: 식당 → 메뉴판, 시장·쇼핑 → 사진, 호텔 → 프런트
 export function aiToolFor(m) {
   if (!aiReady() || !m) return null;
+  if (/\+09:00$/.test(m.at || '')) return null; // 한국에 있을 때(청주 저녁 등)는 안 띄워요
   const p = TRIP.places[m.place];
   if (p?.kind === '식사') return 'ask:menu';
   if (p?.kind === '쇼핑' || m.place === 'market' || /쇼핑|시장|마트/.test(m.title)) return 'ask:photo';
