@@ -140,11 +140,11 @@ export function wxCard(key, el, dateISO) {
 }
 
 // ---------- 화면 ----------
-// 식사 순간이면 "오늘 나오는 음식", 같은 때의 다음 순간이 식사면 "곧 먹을 음식"
-function mealNow(m, next) {
+// 식사 순간이면 "오늘 나오는 음식", 같은 때(점심·저녁) 뒤쪽에 식사가 있으면 "곧 먹을 음식"
+function mealNow(m, rest) {
   if (m.place && mealOf(m.place)) return mealBlock(m.place);
-  if (next?.place && mealOf(next.place) && next.band && next.band === m.band) return mealBlock(next.place, { label: '곧 먹을 음식' });
-  return '';
+  const meal = m.band && rest.find((x, i) => x.band === m.band && x.place && mealOf(x.place) && rest.slice(0, i).every((y) => y.band === m.band));
+  return meal ? mealBlock(meal.place, { label: '곧 먹을 음식' }) : '';
 }
 export function renderNow(v) {
   const t = now();
@@ -214,7 +214,7 @@ export function renderNow(v) {
   else extra = today(dInfo);
 
   v.innerHTML = `${testing ? `<div class="note sea">시험 모드 · ${esc(new URLSearchParams(location.search).get('now'))}</div>` : ''}
-    ${head}${hello}${meet}${card}${mealNow(m, next)}${toolRow}${tips}${nextCard}${past}${extra}`;
+    ${head}${hello}${meet}${card}${mealNow(m, list.slice(idx + 1))}${toolRow}${tips}${nextCard}${past}${extra}`;
 
   wireTools(v, () => renderNow(v));
   const nb = v.querySelector('#nextBtn');

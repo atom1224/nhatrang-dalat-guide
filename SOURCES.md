@@ -298,13 +298,12 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - 새 회화 13개: AI 되번역으로 뜻 확인(어색하다는 의견이 나온 문장은 제안 문장으로 바꿈). 소리는 edge-tts vi-VN-HoaiMyNeural(일부 NamMinh·Google 번역 TTS).
 
 ### 음식 사진 (Wikimedia Commons, 하나씩 열어 확인. 앱에는 "예시 사진 · 실제와 다를 수 있어요"로 표시)
-
 - `assets/food/pho.jpg` — Tô phở bò tái ở Q1 (phở 24) ng27th4n2024 (1).jpg · Phương Huy · CC0 · https://commons.wikimedia.org/wiki/File:T%C3%B4_ph%E1%BB%9F_b%C3%B2_t%C3%A1i_%E1%BB%9F_Q1_(ph%E1%BB%9F_24)_ng27th4n2024_(1).jpg
 - `assets/food/pho2.jpg` — Tô phở bò tái chín, ng14th7n2019 (1).jpg · Phương Huy · CC0 · https://commons.wikimedia.org/wiki/File:T%C3%B4_ph%E1%BB%9F_b%C3%B2_t%C3%A1i_ch%C3%ADn,_ng14th7n2019_(1).jpg
 - `assets/food/pho-herbs.jpg` — Pho 79 rau thom.jpg · RightCowLeftCoast · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Pho_79_rau_thom.jpg
 - `assets/food/quay.jpg` — Youtiao.jpg · Popo le Chien · CC0 · https://commons.wikimedia.org/wiki/File:Youtiao.jpg
 - `assets/food/banhxeo.jpg` — Bánh xèo with pork sausage and shrimp served with various garnishes.jpg · Ser Amantio di Nicolao · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_pork_sausage_and_shrimp_served_with_various_garnishes.jpg
-- `assets/food/banhxeo2.jpg` — Bánh xèo nhân Mực, Nha Trang.jpg · ASM~viwiki · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_nh%C3%A2n_M%E1%BB%B1c,_Nha_Trang.jpg
+- `assets/food/banhxeo2.jpg` — Bánh xèo with nước mắm.jpg · Vivian D Nguyen · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg
 - `assets/food/nuoccham.jpg` — Nước mắm ớt 20201127.jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_%E1%BB%9Bt_20201127.jpg
 - `assets/food/btn.jpg` — Banh trang nuong dalat.jpg · Blueconcorde · CC0 · https://commons.wikimedia.org/wiki/File:Banh_trang_nuong_dalat.jpg
 - `assets/food/btn2.jpg` — Bánh tráng nướng TP. Hồ Chí Minh - street food in Ho Chi Minh City, Vietnam.jpg · Light Write · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_tr%C3%A1ng_n%C6%B0%E1%BB%9Bng_TP._H%E1%BB%93_Ch%C3%AD_Minh_-_street_food_in_Ho_Chi_Minh_City,_Vietnam.jpg
@@ -314,7 +313,7 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - `assets/food/tombo.jpg` — Grilled Garlic butter prawns with spicy prawn heads.jpg · Dixitkedar · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Grilled_Garlic_butter_prawns_with_spicy_prawn_heads.jpg
 - `assets/food/chagio.jpg` — Chả giò SG (nem rán giòn) ở quán bún riêu Bà Ti ng26th7n2023 (1).jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_gi%C3%B2_SG_(nem_r%C3%A1n_gi%C3%B2n)_%E1%BB%9F_qu%C3%A1n_b%C3%BAn_ri%C3%AAu_B%C3%A0_Ti_ng26th7n2023_(1).jpg
 - `assets/food/raumuong.jpg` — Nghêu hấp sn 2012 (3).JPG · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:Ngh%C3%AAu_h%E1%BA%A5p_sn_2012_(3).JPG
-- `assets/food/raumuong2.jpg` — Rau muống xào tỏi, tháng 4 năm 2018.jpg · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi,_th%C3%A1ng_4_n%C4%83m_2018.jpg
+- `assets/food/raumuong2.jpg` — Rau muống xào tỏi (tháng 9 năm 2018) (4).jpg · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi_(th%C3%A1ng_9_n%C4%83m_2018)_(4).jpg
 - `assets/food/sodiep.jpg` — Sò điệp nướng với đậu phộng (1).jpg · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:S%C3%B2_%C4%91i%E1%BB%87p_n%C6%B0%E1%BB%9Bng_v%E1%BB%9Bi_%C4%91%E1%BA%ADu_ph%E1%BB%99ng_(1).jpg
 - `assets/food/comchien.jpg` — Seafood Fried Rice.jpg · ProjectManhattan · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Seafood_Fried_Rice.jpg
 - `assets/food/caphe.jpg` — Cà phê sữa đá.jpg · 하나두리 · CC BY 2.0 kr · https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1.jpg
@@ -322,6 +321,31 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - `assets/food/banhcan.jpg` — Bánh căn in phan rang, vietnam.jpg · Saigon Time · CC0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_in_phan_rang,_vietnam.jpg
 - `assets/food/dau.jpg` — Dâu tây trồng tại Đà Lạt (Việt Nam).jpg · Goodmorninghpvn · Public domain · https://commons.wikimedia.org/wiki/File:D%C3%A2u_t%C3%A2y_tr%E1%BB%93ng_t%E1%BA%A1i_%C4%90%C3%A0_L%E1%BA%A1t_(Vi%E1%BB%87t_Nam).jpg
 - `assets/food/kalguksu.jpg` — Korean.noodle-Kalguksu-01.jpg · jslander · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Korean.noodle-Kalguksu-01.jpg
+- `assets/food/buncha.jpg` — Bún chả Thụy Khuê.jpg · Viethavvh · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_Th%E1%BB%A5y_Khu%C3%AA.jpg
+- `assets/food/buncha2.jpg` — Bun-cha-hanoi.jpg · Valentin Orange · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Bun-cha-hanoi.jpg
+- `assets/food/chao.jpg` — Cháo, Da Nang, Vietnam.jpg · Christopher Crouzet · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ch%C3%A1o,_Da_Nang,_Vietnam.jpg
+- `assets/food/bia.jpg` — Bia Saigon Special beer.jpg · Riza Nugraha  from Utrecht, The Netherlands · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Bia_Saigon_Special_beer.jpg
+- `assets/food/suadau.jpg` — A cup of hot soy milk (3076343897).jpg · Josefine Stenudd from Gothenburg, Sweden · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:A_cup_of_hot_soy_milk_(3076343897).jpg
+- `assets/food/buffet.jpg` — Novotel Nairobi Westlands breakfast buffet.jpg · Sdkb · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Novotel_Nairobi_Westlands_breakfast_buffet.jpg
+- `assets/food/egg.jpg` — Secret Cliff Resort, Phuket, Thailand- breakfast bar 26 December 2021 02.jpg · Sharon Hahn Darlin · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Secret_Cliff_Resort,_Phuket,_Thailand-_breakfast_bar_26_December_2021_02.jpg
+- `assets/food/bfpho.jpg` — Pho and Eggs in Ho Chi Minh city.jpg · Jael from Ho Chi Minh City · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Pho_and_Eggs_in_Ho_Chi_Minh_city.jpg
+- `assets/food/bread.jpg` — Bánh mì Việt ngày 08 tháng 12 năm 2020 (1).jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_Vi%E1%BB%87t_ng%C3%A0y_08_th%C3%A1ng_12_n%C4%83m_2020_(1).jpg
+- `assets/food/yogurt.jpg` — Yogurt fruit bowl.jpg · Jumbocombo0811 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Yogurt_fruit_bowl.jpg
+- `assets/food/phin.jpg` — Cà phê sữa nóng ở quán Hoa sim tím tại Bình Tân.jpg · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_n%C3%B3ng_%E1%BB%9F_qu%C3%A1n_Hoa_sim_t%C3%ADm_t%E1%BA%A1i_B%C3%ACnh_T%C3%A2n.jpg
+- `assets/food/f-thanhlong.jpg` — Dragon Fruit cut by Shyamal.jpg · Shyamal Kumar Chaudhary · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Dragon_Fruit_cut_by_Shyamal.jpg
+- `assets/food/f-chanhday.jpg` — Half a passionfruit with spoon.jpg · Victoria Rachitzky from Sao Paulo agora, Brasil · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Half_a_passionfruit_with_spoon.jpg
+- `assets/food/f-xoai.jpg` — Mangos - single and halved.jpg · Ivar Leidus · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg
+- `assets/food/f-dudu.jpg` — Halved papayas.jpg · Jburgos · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Halved_papayas.jpg
+- `assets/food/f-duahau.jpg` — Slices of watermelon.jpg · Funmoring46 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Slices_of_watermelon.jpg
+- `assets/food/f-nhan.jpg` — Longan Fruit.jpg · Sannidhishetty · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Longan_Fruit.jpg
+- `assets/food/f-chomchom.jpg` — Rambutan fruit, half peeled.jpg · Frank Schulenburg · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Rambutan_fruit,_half_peeled.jpg
+- `assets/food/banhmi.jpg` — Bánh mì thịt nguội.jpg · Minh Nguyen · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_ngu%E1%BB%99i.jpg
+- `assets/food/nemnuong.jpg` — Mẹt nem nướng Nha Trang.jpg · Letruongan1122 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:M%E1%BA%B9t_nem_n%C6%B0%E1%BB%9Bng_Nha_Trang.jpg
+- `assets/food/bunchaca.jpg` — Bun cha ca nha trang.jpg · Nguyen Thi Quynh Tram · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Bun_cha_ca_nha_trang.jpg
+- `assets/food/goicuon.jpg` — Gỏi cuốn.jpg · Tran Hai Duong · CC0 · https://commons.wikimedia.org/wiki/File:G%E1%BB%8Fi_cu%E1%BB%91n.jpg
+- `assets/food/bapnuong.jpg` — Bắp nướng kiểu Việt Nam ở Đà Lạt năm 2011.jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%E1%BA%AFp_n%C6%B0%E1%BB%9Bng_ki%E1%BB%83u_Vi%E1%BB%87t_Nam_%E1%BB%9F_%C4%90%C3%A0_L%E1%BA%A1t_n%C4%83m_2011.jpg
+- `assets/food/nuocmia.jpg` — Sugarcanejuice.jpg · Food Trails · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg
+- `assets/food/sinhto.jpg` — Fresh-mango-smoothie 01.jpg · Vivekpat30 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Fresh-mango-smoothie_01.jpg
 
 ## 식당 후기 (2026-12-13 조사 · 네이버 블로그, 사실만 요약 · 사진은 가져오지 않음)
 

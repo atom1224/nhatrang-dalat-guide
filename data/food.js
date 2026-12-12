@@ -47,11 +47,11 @@ export const FOOD_PHOTOS = {
  },
  "banhxeo2": {
   "file": "banhxeo2.jpg",
-  "title": "Bánh xèo nhân Mực, Nha Trang.jpg",
-  "author": "ASM~viwiki",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_nh%C3%A2n_M%E1%BB%B1c,_Nha_Trang.jpg"
+  "title": "Bánh xèo with nước mắm.jpg",
+  "author": "Vivian D Nguyen",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg"
  },
  "nuoccham": {
   "file": "nuoccham.jpg",
@@ -127,11 +127,11 @@ export const FOOD_PHOTOS = {
  },
  "raumuong2": {
   "file": "raumuong2.jpg",
-  "title": "Rau muống xào tỏi, tháng 4 năm 2018.jpg",
+  "title": "Rau muống xào tỏi (tháng 9 năm 2018) (4).jpg",
   "author": "Phương Huy",
   "license": "Public domain",
   "licenseUrl": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi,_th%C3%A1ng_4_n%C4%83m_2018.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi_(th%C3%A1ng_9_n%C4%83m_2018)_(4).jpg"
  },
  "sodiep": {
   "file": "sodiep.jpg",
@@ -204,6 +204,190 @@ export const FOOD_PHOTOS = {
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Bun-cha-hanoi.jpg"
+ },
+ "chao": {
+  "file": "chao.jpg",
+  "title": "Cháo, Da Nang, Vietnam.jpg",
+  "author": "Christopher Crouzet",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A1o,_Da_Nang,_Vietnam.jpg"
+ },
+ "bia": {
+  "file": "bia.jpg",
+  "title": "Bia Saigon Special beer.jpg",
+  "author": "Riza Nugraha  from Utrecht, The Netherlands",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bia_Saigon_Special_beer.jpg"
+ },
+ "suadau": {
+  "file": "suadau.jpg",
+  "title": "A cup of hot soy milk (3076343897).jpg",
+  "author": "Josefine Stenudd from Gothenburg, Sweden",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_cup_of_hot_soy_milk_(3076343897).jpg"
+ },
+ "buffet": {
+  "file": "buffet.jpg",
+  "title": "Novotel Nairobi Westlands breakfast buffet.jpg",
+  "author": "Sdkb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Novotel_Nairobi_Westlands_breakfast_buffet.jpg"
+ },
+ "egg": {
+  "file": "egg.jpg",
+  "title": "Secret Cliff Resort, Phuket, Thailand- breakfast bar 26 December 2021 02.jpg",
+  "author": "Sharon Hahn Darlin",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Secret_Cliff_Resort,_Phuket,_Thailand-_breakfast_bar_26_December_2021_02.jpg"
+ },
+ "bfpho": {
+  "file": "bfpho.jpg",
+  "title": "Pho and Eggs in Ho Chi Minh city.jpg",
+  "author": "Jael from Ho Chi Minh City",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pho_and_Eggs_in_Ho_Chi_Minh_city.jpg"
+ },
+ "bread": {
+  "file": "bread.jpg",
+  "title": "Bánh mì Việt ngày 08 tháng 12 năm 2020 (1).jpg",
+  "author": "Phương Huy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_Vi%E1%BB%87t_ng%C3%A0y_08_th%C3%A1ng_12_n%C4%83m_2020_(1).jpg"
+ },
+ "yogurt": {
+  "file": "yogurt.jpg",
+  "title": "Yogurt fruit bowl.jpg",
+  "author": "Jumbocombo0811",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yogurt_fruit_bowl.jpg"
+ },
+ "phin": {
+  "file": "phin.jpg",
+  "title": "Cà phê sữa nóng ở quán Hoa sim tím tại Bình Tân.jpg",
+  "author": "Phương Huy",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_n%C3%B3ng_%E1%BB%9F_qu%C3%A1n_Hoa_sim_t%C3%ADm_t%E1%BA%A1i_B%C3%ACnh_T%C3%A2n.jpg"
+ },
+ "f-thanhlong": {
+  "file": "f-thanhlong.jpg",
+  "title": "Dragon Fruit cut by Shyamal.jpg",
+  "author": "Shyamal Kumar Chaudhary",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dragon_Fruit_cut_by_Shyamal.jpg"
+ },
+ "f-chanhday": {
+  "file": "f-chanhday.jpg",
+  "title": "Half a passionfruit with spoon.jpg",
+  "author": "Victoria Rachitzky from Sao Paulo agora, Brasil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Half_a_passionfruit_with_spoon.jpg"
+ },
+ "f-xoai": {
+  "file": "f-xoai.jpg",
+  "title": "Mangos - single and halved.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+ },
+ "f-dudu": {
+  "file": "f-dudu.jpg",
+  "title": "Halved papayas.jpg",
+  "author": "Jburgos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Halved_papayas.jpg"
+ },
+ "f-duahau": {
+  "file": "f-duahau.jpg",
+  "title": "Slices of watermelon.jpg",
+  "author": "Funmoring46",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Slices_of_watermelon.jpg"
+ },
+ "f-nhan": {
+  "file": "f-nhan.jpg",
+  "title": "Longan Fruit.jpg",
+  "author": "Sannidhishetty",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Longan_Fruit.jpg"
+ },
+ "f-chomchom": {
+  "file": "f-chomchom.jpg",
+  "title": "Rambutan fruit, half peeled.jpg",
+  "author": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rambutan_fruit,_half_peeled.jpg"
+ },
+ "banhmi": {
+  "file": "banhmi.jpg",
+  "title": "Bánh mì thịt nguội.jpg",
+  "author": "Minh Nguyen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_ngu%E1%BB%99i.jpg"
+ },
+ "nemnuong": {
+  "file": "nemnuong.jpg",
+  "title": "Mẹt nem nướng Nha Trang.jpg",
+  "author": "Letruongan1122",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%E1%BA%B9t_nem_n%C6%B0%E1%BB%9Bng_Nha_Trang.jpg"
+ },
+ "bunchaca": {
+  "file": "bunchaca.jpg",
+  "title": "Bun cha ca nha trang.jpg",
+  "author": "Nguyen Thi Quynh Tram",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bun_cha_ca_nha_trang.jpg"
+ },
+ "goicuon": {
+  "file": "goicuon.jpg",
+  "title": "Gỏi cuốn.jpg",
+  "author": "Tran Hai Duong",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:G%E1%BB%8Fi_cu%E1%BB%91n.jpg"
+ },
+ "bapnuong": {
+  "file": "bapnuong.jpg",
+  "title": "Bắp nướng kiểu Việt Nam ở Đà Lạt năm 2011.jpg",
+  "author": "Phương Huy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:B%E1%BA%AFp_n%C6%B0%E1%BB%9Bng_ki%E1%BB%83u_Vi%E1%BB%87t_Nam_%E1%BB%9F_%C4%90%C3%A0_L%E1%BA%A1t_n%C4%83m_2011.jpg"
+ },
+ "nuocmia": {
+  "file": "nuocmia.jpg",
+  "title": "Sugarcanejuice.jpg",
+  "author": "Food Trails",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg"
+ },
+ "sinhto": {
+  "file": "sinhto.jpg",
+  "title": "Fresh-mango-smoothie 01.jpg",
+  "author": "Vivekpat30",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fresh-mango-smoothie_01.jpg"
  }
 };
 
@@ -240,7 +424,8 @@ export const FOOD_SAY = [
 // 음식 하나하나
 export const DISHES = {
   // ---------- 우리 식사 ----------
-  buffet: { ko: '호텔 아침 뷔페', vi: 'Buffet sáng', pr: '부페 쌍', src: 'usual', photos: [],
+  buffet: { ko: '호텔 아침 뷔페', vi: 'Buffet sáng', pr: '부페 쌍', src: 'usual', photos: ['buffet', 'bfpho', 'egg'],
+    cap: '다른 호텔의 아침 뷔페 예시 사진 · 우리 호텔과 달라요',
     what: '호텔 식당에서 먹는 아침 뷔페예요. 후기로 보면 두 호텔 모두 쌀국수 코너, 달걀 코너, 빵, 열대 과일이 있어요.',
     chips: ['쌀국수 코너', '달걀 요리', '빵·크루아상', '열대 과일', '커피·주스'], spice: 0, warn: [],
     eat: ['방 번호를 물어보면 말해요(메모지에 적어 두었어요).', '한 바퀴 둘러보고 먹을 것을 골라요.', '쌀국수 코너에서 그릇을 받아 요리사에게 말하면 국물을 부어 줘요.'],
@@ -309,7 +494,8 @@ export const DISHES = {
     chips: ['가리비', '파기름', '빻은 땅콩'], spice: 0, warn: ['peanut', 'seafood'],
     eat: ['껍데기를 손으로 잡아요(뜨거워요).', '숟가락으로 살을 떠요.', '땅콩과 파기름을 같이 떠 먹어요.'],
     tip: '땅콩 알레르기가 있으면 땅콩 없이 달라고 미리 말해요.', say: ['nopeanut', 'haspeanut'] },
-  chao: { ko: '조개죽', vi: 'Cháo nghêu', pr: '짜오 응에우', src: 'conf', photos: [],
+  chao: { ko: '조개죽', vi: 'Cháo nghêu', pr: '짜오 응에우', src: 'conf', photos: ['chao'],
+    cap: '베트남 죽 예시 사진 · 조개가 보이지 않아요. 실제와 다를 수 있어요',
     what: '쌀을 오래 끓인 죽에 조개를 넣은 음식이에요. 부드러운 음식이에요.',
     chips: ['쌀죽', '조개', '양념은 집마다 달라요'], spice: 0, warn: ['seafood'],
     eat: ['뜨거우니 가장자리부터 떠요.', '후추·파를 기호대로 넣어요.', '조개 껍데기가 있으면 조심해요.'],
@@ -336,23 +522,23 @@ export const DISHES = {
     chips: ['쌀가루 반죽', '달걀 등 토핑(집마다 달라요)', '찍어 먹는 소스'], spice: 0, warn: ['chili'],
     eat: ['노점 앞에서 값을 먼저 물어요.', '소스 그릇에 한 개씩 담가요.', '파·고추는 조금씩.'], say: ['howmuch', 'nospicy'] },
 
-  banhmi: { ko: '반미 (베트남 바게트 샌드위치)', vi: 'Bánh mì', pr: '바잉 미', src: 'usual', photos: [],
+  banhmi: { ko: '반미 (베트남 바게트 샌드위치)', vi: 'Bánh mì', pr: '바잉 미', src: 'usual', photos: ['banhmi'],
     what: '겉이 바삭한 베트남 바게트를 갈라 고기·햄·파테와 채소 절임, 오이, 고수를 넣은 샌드위치예요.',
     chips: ['바게트', '고기·햄·파테(집마다 달라요)', '절인 무·당근', '오이', '고수', '고추 소스'], spice: 1, warn: ['cilantro', 'chili'],
     eat: ['노점 앞에서 값을 먼저 물어요.', '고수나 고추가 싫으면 빼 달라고 해요.', '종이에 싸 준 채로 들고 먹어요.'], say: ['howmuch', 'cilantro', 'nospicy'] },
-  nemnuong: { ko: '넴느엉 (숯불 돼지고기 꼬치 쌈)', vi: 'Nem nướng', pr: '넴 느엉', src: 'usual', photos: [],
+  nemnuong: { ko: '넴느엉 (숯불 돼지고기 꼬치 쌈)', vi: 'Nem nướng', pr: '넴 느엉', src: 'usual', photos: ['nemnuong'],
     what: '양념한 다진 돼지고기를 꼬치에 끼워 숯불에 구운 것이에요. 나트랑 쪽 음식으로, 라이스페이퍼에 채소와 함께 싸서 걸쭉한 소스에 찍어 먹어요.',
     chips: ['다진 돼지고기', '라이스페이퍼', '상추·허브·오이', '찍어 먹는 소스(땅콩이 들어가는 집이 많아요)'], spice: 0, warn: ['peanut', 'cilantro'],
     eat: ['라이스페이퍼를 펴고 채소와 고기를 올려요.', '돌돌 말아 소스에 찍어요.', '땅콩 알레르기가 있으면 소스를 먼저 물어요.'], say: ['howeat', 'haspeanut', 'howmuch'] },
-  bunchaca: { ko: '분짜까 (어묵 쌀국수)', vi: 'Bún chả cá', pr: '분 짜 까', src: 'usual', photos: [],
+  bunchaca: { ko: '분짜까 (어묵 쌀국수)', vi: 'Bún chả cá', pr: '분 짜 까', src: 'usual', photos: ['bunchaca'],
     what: '생선살로 만든 어묵(짜까)을 가는 쌀국수에 얹고 맑은 생선 국물을 부은 국수예요. 나트랑에서 많이 먹어요.',
     chips: ['가는 쌀국수(분)', '생선 어묵', '생선 국물', '파·허브', '고추·라임(따로)'], spice: 0, warn: ['seafood', 'cilantro', 'chili'],
     eat: ['국물 맛을 먼저 봐요.', '라임·고추는 조금씩 넣어요.', '젓가락과 숟가락을 같이 써요.'], say: ['howmuch', 'cilantro', 'nospicy'] },
-  goicuon: { ko: '고이꾸온 (생 월남쌈)', vi: 'Gỏi cuốn', pr: '고이 꾸온', src: 'usual', photos: [],
+  goicuon: { ko: '고이꾸온 (생 월남쌈)', vi: 'Gỏi cuốn', pr: '고이 꾸온', src: 'usual', photos: ['goicuon'],
     what: '라이스페이퍼에 새우·돼지고기·가는 쌀국수·채소를 말아 튀기지 않고 내는 쌈이에요.',
     chips: ['라이스페이퍼', '새우', '돼지고기', '가는 쌀국수', '상추·허브', '땅콩 소스나 느억맘'], spice: 0, warn: ['seafood', 'peanut', 'cilantro'],
     eat: ['한 개씩 들고 소스에 찍어 먹어요.', '소스에 땅콩이 들어가는지 물어봐요.'], say: ['haspeanut', 'hasshrimp', 'howmuch'] },
-  bapnuong: { ko: '구운 옥수수·고구마', vi: 'Bắp nướng · Khoai lang nướng', pr: '밥 느엉 · 코아이 랑 느엉', src: 'usual', photos: [],
+  bapnuong: { ko: '구운 옥수수·고구마', vi: 'Bắp nướng · Khoai lang nướng', pr: '밥 느엉 · 코아이 랑 느엉', src: 'usual', photos: ['bapnuong'],
     what: '야시장 숯불에 구운 옥수수와 고구마예요. 옥수수에는 파기름을 발라 주기도 해요.',
     chips: ['옥수수', '고구마', '파기름(옥수수)'], spice: 0, warn: [],
     eat: ['값을 먼저 물어요.', '뜨거우니 종이에 싸서 들어요.'], say: ['howmuch'] },
@@ -365,11 +551,11 @@ export const DISHES = {
     what: '진한 베트남 커피에 코코넛 밀크와 얼음을 갈아 넣은 음료예요. 달아요.',
     chips: ['커피', '코코넛 밀크', '연유', '얼음'], spice: 0, warn: ['ice'],
     eat: ['저어 가며 마셔요.', '진한 커피라 밤에는 조금만 마셔요.'], say: ['lesssweet', 'howmuch'] },
-  nuocmia: { ko: '사탕수수 주스', vi: 'Nước mía', pr: '느억 미어', src: 'usual', photos: [],
+  nuocmia: { ko: '사탕수수 주스', vi: 'Nước mía', pr: '느억 미어', src: 'usual', photos: ['nuocmia'],
     what: '사탕수수 줄기를 기계로 눌러 짜낸 주스예요. 금귤을 같이 짜 넣기도 해요.',
     chips: ['사탕수수', '금귤(넣는 집도 있어요)', '얼음'], spice: 0, warn: ['ice'],
     eat: ['값을 먼저 물어요.', '얼음이 싫으면 빼 달라고 해요.'], say: ['howmuch', 'noice'] },
-  sinhto: { ko: '신또 (과일 스무디)', vi: 'Sinh tố', pr: '신 또', src: 'usual', photos: [],
+  sinhto: { ko: '신또 (과일 스무디)', vi: 'Sinh tố', pr: '신 또', src: 'usual', photos: ['sinhto'],
     what: '과일을 연유·얼음과 함께 간 스무디예요. 망고·아보카도·딸기 등에서 골라요.',
     chips: ['과일', '연유', '얼음'], spice: 0, warn: ['ice'],
     eat: ['과일을 손가락으로 가리켜 골라요.', '덜 달게 해 달라고 할 수 있어요.'], say: ['howmuch', 'lesssweet', 'noice'] },
@@ -379,11 +565,11 @@ export const DISHES = {
     chips: ['커피', '연유', '얼음'], spice: 0, warn: ['ice'],
     eat: ['필터에서 커피가 다 떨어질 때까지 기다려요.', '연유와 잘 저어요.', '얼음 컵에 부어 마셔요.'],
     tip: '진한 커피라 밤에 마시면 잠이 안 올 수 있어요.', say: ['lesssweet', 'noice'] },
-  bia: { ko: '맥주', vi: 'Bia', pr: '비아', src: 'usual', photos: [],
+  bia: { ko: '맥주', vi: 'Bia', pr: '비아', src: 'usual', photos: ['bia'],
     what: '야시장에서 반짱느엉과 함께 맥주 또는 음료 1잔이 나와요(패키지 포함). 베트남에서는 맥주에 얼음을 넣어 마시기도 해요.',
     chips: ['맥주', '얼음(넣는 집도 있어요)'], spice: 0, warn: ['ice'],
     eat: ['얼음이 싫으면 빼 달라고 해요.', '더 마시면 따로 계산해요. 값을 먼저 물어요.', '맥주가 싫으면 음료로 달라고 해요.'], say: ['beer', 'noice', 'howmuch'] },
-  suadau: { ko: '뜨거운 두유', vi: 'Sữa đậu nành', pr: '쓰어 더우 나잉', src: 'usual', photos: [],
+  suadau: { ko: '뜨거운 두유', vi: 'Sữa đậu nành', pr: '쓰어 더우 나잉', src: 'usual', photos: ['suadau'],
     what: '달랏의 추운 밤에 많이 마시는 따뜻한 두유예요. 빵을 곁들이기도 해요.',
     chips: ['콩', '설탕(집마다 달라요)'], spice: 0, warn: [],
     eat: ['값을 먼저 물어요.', '뜨거우니 천천히 마셔요.', '덜 달게 해 달라고 할 수 있어요.'], say: ['howmuch', 'lesssweet'] },
@@ -399,30 +585,30 @@ export const MEALS = {
   breakfast: { title: '호텔 아침', when: '매일 아침', incl: true, note: '확정서엔 "호텔 조식"만 적혀 있어요.',
     about: '호텔 식당에서 먹는 아침 뷔페예요. 쌀국수 코너, 달걀 코너, 빵, 열대 과일이 있는 상차림이 보통이에요.',
     ev: { k: 'review', n: 7 },
-    good: ['쌀국수 코너는 그릇을 받아 요리사에게 말하면 국물을 부어 줘요.', '달걀은 프라이나 오믈렛으로 바로 해 줘요.', '과일과 국수 종류는 날마다 조금씩 달라요.'],
+    good: ['쌀국수 코너는 그릇을 받아 요리사에게 말하면 국물을 부어 줘요.', '달걀 코너에서 프라이나 오믈렛을 해 주기도 해요.', '과일과 국수 종류는 날마다 조금씩 달라요.'],
     dishes: ['buffet'] },
   pho: { title: '점심 · 퍼 틴 · 쌀국수', incl: true,
     line: '확정서에 "퍼 틴 · 쌀국수"로 적혀 있어요. 패키지 식사라 메뉴는 정해져 나와요. 덜 익은 고기가 걱정되면 "고기를 완전히 익혀 주세요"라고 말해요.',
-    about: '하노이에서 시작한 쌀국수 집의 나트랑 가게예요. 소고기를 센 불에 살짝 볶아 얹고 파를 듬뿍 올린 쌀국수(퍼 따이 란)로 알려져 있어요. 2층 건물이고 패키지 손님이 많이 와요.',
+    about: '하노이에서 시작한 쌀국수 집의 나트랑 가게예요. 소고기를 센 불에 살짝 볶아 얹고 파를 듬뿍 올린 쌀국수(퍼 따이 란)로 알려져 있어요. 패키지 손님이 많이 와요.',
     ev: { k: 'review', n: 8 },
-    good: ['라임과 고추가 먼저 나오고, 마늘 절임과 양념장은 식탁 끝에 있어요.', '패키지는 쌀국수에 짜조(튀긴 춘권)가 같이 나왔다는 후기가 2곳이에요.', '숙주와 허브는 원하는 만큼 넣어요. 고수가 싫으면 빼고 넣어요.'],
+    good: ['라임과 고추가 먼저 나오고, 마늘 절임·양념장은 식탁 끝에 있었다는 후기가 있어요.', '패키지는 쌀국수에 짜조(튀긴 춘권)가 같이 나왔다는 후기가 2곳이에요.', '숙주와 허브는 원하는 만큼 넣어요. 고수가 싫으면 빼고 넣어요.'],
     dishes: ['pho', 'chagio2', 'quay'] },
   'dinner-nt': { title: '저녁 · 엇히엠 · SNS 맛집 현지식', incl: true,
     line: '확정서엔 "엇히엠 · SNS 맛집 현지식"으로 적혀 있어요. 아래는 이 식당 패키지 후기에 나온 음식이에요.',
-    about: '나트랑 시내의 베트남 가정식 식당이에요. 관광버스가 서는 넓은 주차장이 있고, 패키지 손님이 많이 와요. 여러 요리가 한 상(정식)으로 같이 나와요.',
+    about: '나트랑 시내의 베트남 가정식 식당이에요. 패키지 손님이 많이 와요. 여러 요리가 한 상(정식)으로 같이 나와요.',
     ev: { k: 'review', n: 8 },
     good: ['음료는 포함이 아니에요. 마시면 따로 내요(후기 2곳).', '분짜와 반쎄오는 채소나 라이스페이퍼에 싸서 소스에 찍어 먹어요.', '쌀국수나 스프링롤이 나왔다는 후기도 있어요. 그날 상차림은 달라질 수 있어요.'],
     dishes: ['buncha', 'banhxeo', 'raumuongxao'], reader: true },
   banhxeo: { title: '점심 · 푸동 하우스 · 반쎄오', incl: true,
     line: '상품 안내에 "분짜 + 반쎄오 정식"으로 적혀 있어요. 싸 먹는 법이 핵심이에요.',
-    about: '정원이 있는 오래된 빌라를 식당으로 쓰는 달랏의 베트남 음식점이에요. 패키지 손님이 많이 와요. 분짜와 반쎄오를 같이 내는 정식이 대표예요.',
+    about: '정원이 있는 빌라를 식당으로 쓰는 달랏의 베트남 음식점이에요. 패키지 손님이 많이 와요. 분짜와 반쎄오를 같이 내는 정식이 대표예요.',
     ev: { k: 'review', n: 5 },
     good: ['반쎄오와 분짜 모두 상추·허브에 싸서 소스에 찍어 먹어요.', '볶음밥과 모닝글로리 볶음이 같이 나왔다는 후기도 있어요.', '손으로 싸 먹어요. 물티슈를 챙겨요.'],
     dishes: ['banhxeo', 'buncha'] },
   jeyuk: { title: '저녁 · 코레아나 · 제육볶음', incl: true, line: '확정서에 "제육볶음"으로 적혀 있어요. 한식 저녁이에요.',
     about: '달랏의 한식당이에요. 패키지 손님이 많이 와요. 기본 반찬이 깔리고 메인 요리와 국물 요리가 함께 나오는 한식 상차림이에요.',
     ev: { k: 'review', n: 3 },
-    good: ['동태탕 같은 따뜻한 국물이 같이 나왔다는 후기가 있어요.', '소주·맥주는 따로 주문하고 따로 내요.', '반찬은 더 달라고 해도 돼요.'],
+    good: ['동태탕 같은 따뜻한 국물이 같이 나왔다는 후기가 있어요.', '술은 따로 주문했다는 후기가 있어요.', '반찬은 더 달라고 해도 돼요.'],
     dishes: ['jeyuk'] },
   market: { title: '달랏 야시장', incl: true, line: '반짱느엉과 맥주 또는 음료 1잔이 나와요. 그 밖의 것은 따로 사 먹어요.',
     about: '달랏 시장 앞 거리에 저녁마다 서는 야시장이에요. 오후 5시쯤 노점이 깔리고 저녁 7~10시가 가장 붐벼요.',
@@ -430,7 +616,7 @@ export const MEALS = {
     good: ['상품 안내에 "반짱느엉 + 맥주 또는 음료 1인 1잔"으로 적혀 있어요.', '더 사 먹을 때는 노점 앞에서 값을 먼저 물어요.', '밤에는 쌀쌀해요. 겉옷을 챙겨요.'],
     dishes: ['btn', 'bia'], extra: ['banhcan', 'suadau', 'dau'] },
   nakji: { title: '점심 · 맘스키친 · 낙지볶음', incl: true, line: '확정서에 "낙지볶음"으로 적혀 있어요. 한식 점심이에요.',
-    about: '달랏의 3층짜리 한식당이에요(1~2층 식당, 3층 카페). 단체·패키지 손님이 많이 와요.',
+    about: '달랏의 한식당이에요. 단체·패키지 손님이 많이 와요.',
     ev: { k: 'review', n: 4 },
     good: ['낙지볶음은 4명이 한 접시를 나눠 먹었다는 후기가 있어요.', '반찬과 국물 요리가 같이 나오는 한식 상차림이에요.', '오후에 버스를 오래 타요. 너무 맵게는 먹지 마세요.'],
     dishes: ['nakji'] },
@@ -442,7 +628,7 @@ export const MEALS = {
   kalguksu: { title: '저녁 · 서이령칼국수 (청주)', incl: false, line: '출발 전 저녁이에요. 각자 부담이에요.',
     about: '청주의 칼국수 집이에요. 직접 뽑은 면에 닭 국물을 쓴 닭칼국수가 대표예요. 맑은 맛과 얼큰한 맛 중에 골라요.',
     ev: { k: 'review', n: 3 },
-    good: ['면을 바로 뽑아 끓여서 나오는 데 시간이 조금 걸려요.', '김치는 직접 덜어 먹어요.', '키오스크로 주문했다는 후기가 있어요.'],
+    good: ['면을 직접 뽑아 써요. 나오는 데 시간이 걸렸다는 후기도 있어요.', '김치는 직접 덜어 먹는다는 후기가 있어요.', '키오스크로 주문했다는 후기가 있어요.'],
     dishes: ['kalguksu'] },
 };
 
@@ -457,20 +643,20 @@ export const SECTIONS = [
 export const BREAKFAST = {
   notes: [
     { k: 'nt', t: '나트랑 호텔 아침', ev: { k: 'review', n: 4 },
-      d: '높은 층 수영장 옆 식당이에요. 빵·과일·샐러드·달걀·더운 요리가 있고, 쌀국수 코너에서 그 자리에서 말아 줘요. 국수 종류는 날마다 바뀌어요. 생과일 주스가 나왔다는 후기, 김밥이 나왔다는 후기도 있어요.' },
+      d: '높은 층 수영장 옆 식당이에요. 빵·과일·샐러드·달걀·더운 요리가 있고, 쌀국수 코너에서 그 자리에서 말아 줘요. 국수 종류가 날마다 바뀐다는 후기, 생과일 주스나 김밥이 나왔다는 후기도 있어요.' },
     { k: 'dl', t: '달랏 호텔 아침', ev: { k: 'review', n: 3 },
-      d: '지하 1층 식당이에요(아침 6시~6시 반쯤부터 10시까지). 쌀국수 코너, 프라이·오믈렛을 해 주는 달걀 코너, 크루아상과 빵, 달랏 우유와 베트남 커피, 열대 과일이 나와요. 닭고기 국수도 있었다는 후기가 있어요. 메뉴는 날마다 조금씩 달라요.' },
+      d: '지하 1층 식당이에요(아침 6시~6시 반쯤부터 10시까지). 쌀국수 코너에서 국물을 부어 주고, 달걀 요리·빵·열대 과일이 나와요. 크루아상과 달랏 우유, 오믈렛을 해 주는 달걀 코너, 닭고기 국수가 있었다는 후기도 있어요.' },
   ],
   stations: [
-    { k: 'noodle', t: '쌀국수 코너', vi: 'Phở', photo: 'pho-herbs',
+    { k: 'noodle', t: '쌀국수 코너', vi: 'Phở', photo: 'bfpho',
       d: '그릇을 받아 요리사에게 말하면 면과 고기를 담고 뜨거운 국물을 부어 줘요. 고수·라임·고추·숙주는 옆에서 내가 넣어요.', say: ['onepho', 'cilantro'] },
     { k: 'egg', t: '달걀 코너', vi: 'Trứng', photo: 'egg',
       d: '요리사에게 말하면 그 자리에서 해 줘요. 오믈렛은 넣을 재료(양파·햄·토마토 등)를 손가락으로 가리키면 돼요. 삶은 달걀은 따로 놓여 있기도 해요.', say: ['friedegg', 'omelet'] },
     { k: 'bread', t: '반미·빵', vi: 'Bánh mì', photo: 'bread',
       d: '바게트(반미)·크루아상·식빵이 있어요. 버터나 잼을 발라 먹고, 달걀·햄을 끼워 먹어도 돼요.', say: [] },
-    { k: 'yogurt', t: '요거트', vi: 'Sữa chua', photo: '',
+    { k: 'yogurt', t: '요거트', vi: 'Sữa chua', photo: 'yogurt',
       d: '작은 컵이나 큰 그릇에 담겨 있어요. 과일을 얹어 먹어요. 달랏은 우유가 유명해요.', say: [] },
-    { k: 'coffee', t: '베트남 커피', vi: 'Cà phê', photo: 'caphe2',
+    { k: 'coffee', t: '베트남 커피', vi: 'Cà phê', photo: 'phin',
       d: '아주 진하고, 연유를 넣으면 많이 달아요. 연하게 마시려면 뜨거운 물을 더 부어요. 차나 주스도 있어요.', say: ['warmwater', 'lesssweet'] },
   ],
   fruitNote: '어느 과일이 나오는지는 호텔과 날짜마다 달라요. 후기에는 용과·망고·롱안 등이 나왔어요. 처음 보는 과일은 직원에게 물어봐요.',
