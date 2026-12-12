@@ -11,7 +11,7 @@ let lastFocus = null;
 export function initZoom() {
   document.addEventListener('click', (e) => {
     const img = e.target.closest('img[data-zoom]') || e.target.closest('.zoomable')?.querySelector('img[data-zoom]');
-    if (!img || box) return;
+    if (!img || box || img.closest('a[href]')) return; // 카드 전체가 링크면 링크로 가요(장소 화면에서 크게 봐요)
     lastFocus = img.closest('[tabindex]');
     e.preventDefault(); e.stopPropagation();
     const g = img.closest('[data-zgroup]') || img.closest('#view');

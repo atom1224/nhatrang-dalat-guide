@@ -503,3 +503,4 @@ body:has(.show) .toast.keep,body:has(.zoomer) .toast.keep{display:none}
 /* 크게 볼 수 있는 사진: 키보드 초점 */
 .zoomable[role=button]{cursor:zoom-in}
 .zoomable[role=button]:focus-visible{outline:3px solid var(--sea-500);outline-offset:2px}
+.pcardv .zhint{display:none}
