@@ -52,8 +52,10 @@ def dp(pts, tol):
     return [a, b]
 
 # 구글 지도 자동차 기준 구간 시간(분). 대장이 조회해 준 표: {"a>b": 분}
-gm_f = root / 'tools/leg-minutes.json'
-GM = json.loads(gm_f.read_text(encoding='utf-8')) if gm_f.exists() else {}
+# 호텔이 끼는 구간 값은 private/leg-minutes.json(봉인 쪽)에 따로 있어요.
+GM = {}
+for f in (root / 'tools/leg-minutes.json', root / 'private/leg-minutes.json'):
+    if f.exists(): GM.update({k: v for k, v in json.loads(f.read_text(encoding='utf-8')).items() if not k.startswith('_')})
 pub, prv = {}, {}
 for n in (2, 3, 4):
     s = seq(n)
@@ -62,12 +64,16 @@ for n in (2, 3, 4):
         tol = 0.0012 if r['d'] > 30000 else 0.00018
         g = [[round(x, 5), round(y, 5)] for x, y in dp(r['g'], tol)]
         leg = {'d': r['d'], 's': r['s'], 'g': g}
-        if f'{a}>{b}' in GM: leg['gm'] = GM[f'{a}>{b}']
+        G = GM.get(f'{a}>{b}')
+        if G:
+            if 'm' in G: leg['gm'] = G['m']
+            leg['gr'] = G['r']; leg['gd'] = round(G['km'] * 1000)
+            if 'tail' in G: leg['tail'] = {'gm': G['tail']['m'], 'gr': G['tail']['r'], 'gd': round(G['tail']['km'] * 1000)}
         if r['d'] > 60000: leg['agency'] = '나트랑까지 약 3시간 30분' if b == 'cxr-back' else '약 3시간 30분'
         (prv if a.startswith('hotel') or b.startswith('hotel') else pub)[f'{a}>{b}'] = leg
         print(n, a, '>', b, r['d'], 'm', round(r['s'] / 60), 'min', len(g), 'pts')
 cache_f.write_text(json.dumps(cache), encoding='utf-8')
-out = {'computed': datetime.date.today().isoformat(), 'src': 'OSRM (router.project-osrm.org) · © OpenStreetMap contributors', 'pts': pts, 'legs': pub}
+out = {'computed': datetime.date.today().isoformat(), 'src': '도로 선: OSRM (router.project-osrm.org) · © OpenStreetMap contributors. 구간 시간: Google 지도 길찾기(자동차), 2026-12-12 조회', 'pts': pts, 'legs': pub}
 (root / 'data/geo.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 priv.setdefault('geo', {})['legs'] = prv
 (root / 'private/private.json').write_text(json.dumps(priv, ensure_ascii=False, indent=1), encoding='utf-8')

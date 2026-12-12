@@ -66,7 +66,9 @@ function dayList(v, sel) {
     </ol>`;
 }
 
-const legText = (L) => L ? (L.agency ? `버스 ${L.agency}(확정서)` : `차로 약 ${minText(legMin(L))} · ${km(L.d)}`) : '';
+// 지도·레일: 표시 값만. 장소 화면: 구글 '보통' 범위도 함께.
+const tailText = (L) => L.tail ? ` · 이어서 공항까지 약 ${minText(L.tail.gm)}${L.full ? ` (보통 ${L.tail.gr})` : ''}` : '';
+const legText = (L, full) => !L ? '' : L.agency ? `버스 ${L.agency}(확정서)${tailText({ ...L, full })}` : `차로 약 ${minText(legMin(L))}${full && L.gr && L.gr.includes('~') ? ` (보통 ${L.gr})` : ''} · ${km(L.gd ?? L.d)}`;
 
 // ---------- 오늘 지도 ----------
 async function dayMap(v, sel) {
@@ -82,7 +84,7 @@ async function dayMap(v, sel) {
   const plan = dayPlan(g, sel);
   const located = plan.stops.filter((s) => s.pt);
   const tourStops = plan.stops.filter((s) => !s.hotel && !s.win && !s.road && s.n);
-  v.querySelector('#sumLine').innerHTML = `<p class="daysum"><b>오늘 ${tourStops.length}곳</b>${plan.total ? ` · 정차 사이 이동 합계 약 ${minText(plan.total)}` : ''}${sel === 3 || sel === 4 ? ' · 나트랑↔달랏은 따로 약 3시간 30분(확정서)' : ''}</p>`;
+  v.querySelector('#sumLine').innerHTML = `<p class="daysum"><b>오늘 ${tourStops.length}곳</b>${plan.total ? ` · ${sel === 2 ? '시내' : '달랏 안'} 이동 합계 약 ${minText(plan.total)}` : ''}${sel === 3 ? ' · 나트랑→달랏은 따로 약 3시간 30분(확정서)' : sel === 4 ? ' · 나트랑까지 약 3시간 30분(확정서) · 공항까지 약 50분' : ''}</p>`;
   // 레일
   const rail = v.querySelector('#rail');
   rail.innerHTML = plan.stops.map((s) => {
@@ -104,6 +106,7 @@ async function dayMap(v, sel) {
   const allB = boundsOf(located.map((s) => s.pt).concat(plan.lines.flatMap((l) => [l.coords[0], l.coords[l.coords.length - 1]].map((c) => ({ lon: c[0], lat: c[1] })))));
   const pins = located.filter((s, i) => located.findIndex((x) => x.id === s.id) === i).map((s) => ({ id: s.id, lat: s.pt.lat, lon: s.pt.lon, n: s.n, city: s.city, icon: s.icon, kind: s.hotel ? 'hotel' : s.win ? 'win' : '', label: s.name, short: s.short, state: s.done ? 'done' : plan.next && plan.next.id === s.id && dayIndex() === sel ? 'next' : '' }));
   const lines = plan.lines.map((l) => ({ coords: l.coords, mid: l.mid, label: l.agency ? l.agency : minText(l.m) }));
+  plan.lines.filter((l) => l.tail).forEach((l) => { const c = l.coords.slice(Math.floor(l.coords.length * 0.82)); lines.push({ coords: c, mid: c[Math.floor(c.length / 2)], label: `공항까지 ${minText(l.tail.gm)}`, noLine: true }); });
   let ctl = null;
   const el = v.querySelector('#dmap');
   try {
@@ -316,7 +319,7 @@ function tabMap(p, G, me) {
   return `
     <div class="daymap small" id="pmap"></div>
     <p class="sub" id="geoLine"></p>
-    <div class="legs2">${L1 ? `<div>${icon('left')} 앞 장소 ${esc(L1.from.name)}에서 ${legText(L1)}</div>` : ''}${L2 ? `<div>다음 ${esc(L2.to.name)}까지 ${legText(L2)} ${icon('right')}</div>` : ''}</div>
+    <div class="legs2">${L1 ? `<div>${icon('left')} 앞 장소 ${esc(L1.from.name)}에서 ${legText(L1, true)}</div>` : ''}${L2 ? `<div>다음 ${esc(L2.to.name)}까지 ${legText(L2, true)} ${icon('right')}</div>` : ''}</div>
     ${G.window ? `<div class="note calm">${icon('bus')} ${esc(G.window)}</div>` : ''}
     <div class="btns">
       ${p.q || G.vi ? `<a class="btn" href="${mapLink(p.q || G.vi)}" target="_blank" rel="noopener">${icon('pin')} 구글 지도에서 열기</a>` : ''}

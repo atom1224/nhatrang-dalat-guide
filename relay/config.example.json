@@ -1,0 +1,9 @@
+{
+  "port": 8790,
+  "token": "<봉인 파일의 ai.token 과 같은 64자 난수>",
+  "key_file": "ai-key.txt",
+  "origins": ["https://atom1224.github.io", "http://127.0.0.1:18431", "http://localhost:18431"],
+  "max_tokens": 1600,
+  "per_min": 20,
+  "per_day": 400
+}

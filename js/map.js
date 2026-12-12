@@ -83,7 +83,7 @@ export async function makeMap(opts) {
   await new Promise((res) => map.on('load', res));
   if (dead) return ctl;
   // 도로를 따라가는 선
-  map.addSource('legs', { type: 'geojson', data: { type: 'FeatureCollection', features: (opts.lines || []).map((l) => ({ type: 'Feature', properties: { k: l.kind || 'bus' }, geometry: { type: 'LineString', coordinates: l.coords } })) } });
+  map.addSource('legs', { type: 'geojson', data: { type: 'FeatureCollection', features: (opts.lines || []).filter((l) => !l.noLine).map((l) => ({ type: 'Feature', properties: { k: l.kind || 'bus' }, geometry: { type: 'LineString', coordinates: l.coords } })) } });
   map.addLayer({ id: 'legs-case', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 7 } });
   map.addLayer({ id: 'legs', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#C9852A', 'line-width': 4 } });
   map.addSource('acc', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -199,7 +199,7 @@ export function dist(a, b) {
 }
 // 구간 시간(분): 구글 지도 자동차 기준 값(gm)이 있으면 그것, 없으면 OSRM 값. 5분 단위 반올림, 최소 5분.
 export function legMin(L) { const m = L.gm != null ? L.gm : L.s / 60; return Math.max(5, Math.round(m / 5) * 5); }
-export const LEG_NOTE = '구간 시간은 지도 계산값이에요(OSRM · OpenStreetMap, 12/12 계산). 버스와 교통 상황에 따라 더 걸려요.';
+export const LEG_NOTE = '구간 시간은 구글 지도 자동차 기준이에요(그 요일·시간대의 보통 소요 시간). 교통 상황에 따라 달라져요.';
 export function minText(m) { const h = Math.floor(m / 60), r = m % 60; return h ? `${h}시간${r ? ` ${r}분` : ''}` : `${m}분`; }
 // "차로 약 N분": 5분 단위, 30분 넘으면 시간
 export function carTime(sec) {
@@ -208,4 +208,4 @@ export function carTime(sec) {
   const h = Math.floor(m / 60), r = m % 60;
   return `약 ${h ? `${h}시간 ` : ''}${r ? `${r}분` : ''}`.trim();
 }
-export function km(m) { return m < 1000 ? `${Math.round(m / 10) * 10}m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0)}km`; }
+export function km(m) { return m < 1000 ? `${Math.round(m / 10) * 10}m` : m < 100000 ? `${String(+(m / 1000).toFixed(1))}km` : `${Math.round(m / 1000)}km`; }

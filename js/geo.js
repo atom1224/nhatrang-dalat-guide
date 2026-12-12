@@ -56,7 +56,7 @@ export function dayPlan(g, n) {
     a.next = { to: b, ...L };
     b.prev = { from: a, ...L };
     if (!L.agency) total += legMin(L);
-    lines.push({ coords: L.g, mid: L.g[Math.floor(L.g.length * (L.agency ? 0.22 : 0.5))], s: L.s, d: L.d, m: legMin(L), from: a.id, to: b.id, agency: L.agency });
+    lines.push({ coords: L.g, mid: L.g[Math.floor(L.g.length * (L.agency ? 0.22 : 0.5))], s: L.s, d: L.d, m: legMin(L), from: a.id, to: b.id, agency: L.agency, tail: L.tail });
   }
   const next = stops.find((s) => !s.done && !s.hotel && !s.win && !s.road && s.n);
   return { d, stops, lines, total, next };
