@@ -15,7 +15,8 @@ import { rates } from './tools.js';
 import { momentIndex } from './now.js';
 import { loadGuide } from '../geo.js';
 import { voiceButton, viNum } from '../audio.js';
-import { foodLines } from './food.js';
+import { foodLines, mealDishLines, mealOf } from './food.js';
+import { DISHES, WARN } from '../../data/food.js';
 
 export const aiReady = () => !!(app.priv?.ai?.relay && app.priv?.ai?.token);
 const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
@@ -154,7 +155,8 @@ const SYS_SAY = `${BASE}
 const SCH_SAY = { type: 'object', additionalProperties: false, required: ['vi', 'pron', 'back'], properties: { vi: { type: 'string' }, pron: { type: 'string' }, back: { type: 'string' } } };
 
 const SYS_PHOTO = `${BASE}
-할 일: 가족이 찍은 사진 한 장을 읽어 줘. 먼저 kind를 정해: menu(메뉴판·가격표) | sign(간판·안내문·표지판) | receipt(영수증·계산서) | medicine(약·연고·화장품·건강식품 상자) | other.
+할 일: 가족이 찍은 사진 한 장을 읽어 줘. 먼저 kind를 정해: menu(메뉴판·가격표) | dish(식탁·접시에 차려진 음식) | sign(간판·안내문·표지판) | receipt(영수증·계산서) | medicine(약·연고·화장품·건강식품 상자) | other.
+menu·dish가 아니면 dishes는 빈 배열.
 menu일 때
 - items: 메뉴 줄마다 하나씩(많으면 잘 보이는 것부터 18개까지). vi는 사진에 적힌 이름 그대로, ko는 짧은 한국어 이름, desc는 무엇으로 만든 어떤 맛인지 25자 안쪽 한 줄.
 - price_vnd: 사진에 적힌 값을 동(VND) 정수로. 45k·45K → 45000, 45.000 → 45000, 45 (천 단위 표기) → 45000. 값이 없거나 동이 아니면 0.
@@ -164,9 +166,26 @@ menu일 때
 - meaning·todo는 빈 문자열.
 sign·receipt·other일 때: items는 빈 배열, picks도 빈 배열. meaning은 무슨 뜻인지 2~3문장, todo는 우리가 할 일 한 줄(없으면 빈 문자열). 영수증이면 합계를 동으로 먼저.
 medicine일 때: meaning은 무엇에 쓰는 무엇인지, todo는 "약은 약사나 가이드에게 꼭 확인해요."로 시작해.
-title: 사진이 무엇인지 한국어 열 글자 안팎(예: "쌀국수집 메뉴판", "주차 금지 표지").`;
-const SCH_PHOTO = { type: 'object', additionalProperties: false, required: ['kind', 'title', 'items', 'picks', 'meaning', 'todo', 'note'], properties: {
-  kind: { type: 'string', enum: ['menu', 'sign', 'receipt', 'medicine', 'other'] }, title: { type: 'string' },
+dish일 때(메뉴판 없이 차려 나온 음식)
+- dishes: 사진에 보이는 요리마다 하나씩, 큰 접시부터 6개까지. 상추·허브 같은 생채소 접시, 절임 채소, 소스·양념 종지, 라임·고추, 밥, 물은 카드로 만들지 마. 같이 먹는 요리의 chips·eat에 넣어(예: 반쎄오 카드에 "상추·허브에 싸서 소스에 찍어요").
+- 카드는 사진에 실제로 보이는 요리만 만들어. [이 식사] 자료에 있어도 사진에 안 보이면 절대 넣지 마. 자료는 보이는 요리의 이름·재료·먹는 법을 맞추는 데만 써.
+- 보이는 요리가 [이 식사]나 [도감]의 음식과 같아 보이면 ref에 그 id를, ko·vi에는 [도감]에 적힌 이름을 그대로 써(가게 이름은 붙이지 마). 재료·먹는 법은 그 자료를 따르되, 사진과 다른 점(예: 고기가 볶은 게 아니라 생고기로 보임)은 사진대로 써. 같아 보이는 게 없으면 ref는 빈 문자열, 사진에서 보이는 대로만.
+- ko: 한국어 이름(예: "분짜", "모닝글로리 마늘볶음"). vi: 베트남어 음식 이름을 알 때만(예: "Bún chả"), 모르면 빈 문자열.
+- 헷갈리기 쉬운 것: 겉이 바삭한 원통형 튀김 춘권은 짜조(chagio2, 해산물 코스면 chagio), 꼬치나 막대 모양으로 구운 다진 돼지고기는 넴느엉, 튀기지 않은 투명한 쌈은 고이꾸온, 노란 반달 부침개는 반쎄오.
+- what: 사진에 보이는 모습부터, 어떤 음식 같은지 한두 문장, "~같아요" 말투. 사진으로 알 수 없는 건 "사진으로는 알 수 없어요"라고 써.
+- chips: 들어간 것으로 보이는 재료 2~6개, 한국어 짧게.
+- eat: 먹는 법 1~3줄(싸 먹기, 소스에 찍기, 껍질 벗기기 등).
+- warn: 사진이나 자료로 보일 때만 cilantro(고수·향채) chili(생고추·고추 소스) peanut(땅콩) seafood(새우·게·조개·생선 등 해산물) rare(덜 익힌 고기). 확실하지 않으면 넣지 마.
+- 값·식당 사정은 쓰지 마. 베트남어 문장은 쓰지 마(음식 이름만).
+- items·picks는 빈 배열, meaning은 한 줄 요약(예: "음식 4가지가 보여요"), todo는 빈 문자열.
+- 음식이 하나도 안 보이면 kind를 other로.
+title: 사진이 무엇인지 한국어 열 글자 안팎(예: "쌀국수집 메뉴판", "주차 금지 표지", "저녁 상차림").
+[도감] 우리 앱에 자료가 있는 음식(id=이름): ${Object.entries(DISHES).map(([id, d]) => `${id}=${d.ko}${d.kr ? '' : `(${d.vi})`}`).join(', ')}`;
+const SCH_DISH = { type: 'object', additionalProperties: false, required: ['ko', 'vi', 'what', 'chips', 'eat', 'warn', 'ref'], properties: {
+  ko: { type: 'string' }, vi: { type: 'string' }, what: { type: 'string' }, chips: { type: 'array', items: { type: 'string' } }, eat: { type: 'array', items: { type: 'string' } },
+  warn: { type: 'array', items: { type: 'string', enum: ['cilantro', 'chili', 'peanut', 'seafood', 'rare'] } }, ref: { type: 'string' } } };
+const SCH_PHOTO = { type: 'object', additionalProperties: false, required: ['kind', 'title', 'items', 'picks', 'dishes', 'meaning', 'todo', 'note'], properties: {
+  kind: { type: 'string', enum: ['menu', 'dish', 'sign', 'receipt', 'medicine', 'other'] }, title: { type: 'string' }, dishes: { type: 'array', items: SCH_DISH },
   items: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['vi', 'ko', 'desc', 'price_vnd', 'spicy', 'cilantro', 'seafood'], properties: {
     vi: { type: 'string' }, ko: { type: 'string' }, desc: { type: 'string' }, price_vnd: { type: 'integer' }, spicy: { type: 'boolean' }, cilantro: { type: 'boolean' }, seafood: { type: 'boolean' } } } },
   picks: { type: 'array', items: { type: 'integer' } }, meaning: { type: 'string' }, todo: { type: 'string' }, note: { type: 'string' } } };
@@ -306,8 +325,9 @@ function introCard() {
 }
 
 function wire(v) {
-  v.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => pickPhoto(b.dataset.pick === 'album'));
-  v.querySelectorAll('[data-phr]').forEach((b) => b.onclick = () => { const p = findPhrase(b.dataset.phr); if (p) showPhrase(p); });
+  v.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => pickPhoto(b.dataset.pick === 'album', { dish: !!job?.dish }));
+  // 화면 전체에 걸린 도구 처리(wireTools)가 같은 누름을 또 받지 않게 표시해요(두 번 열리던 문제).
+  v.querySelectorAll('[data-phr]').forEach((b) => b.onclick = (e) => { e.__wt = true; const p = findPhrase(b.dataset.phr); if (p) showPhrase(p); });
 }
 
 // 오프라인·오류일 때: 같은 자리에 준비된 카드와 파파고
@@ -441,26 +461,35 @@ async function runAsk(q, out, pagePid, ui = {}) {
 
 // ---------- 사진 ----------
 // 누른 그 순간에 카메라를 열어야(사용자 동작 안에서) 폰이 막지 않아요.
-export function pickPhoto(album = false) {
+export function pickPhoto(album = false, opt = {}) {
+  if (!navigator.onLine) { job = { kind: 'photo', state: 'error', err: 'offline', url: '', dish: !!opt.dish, listeners: new Set() }; go(); return; }
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; if (!album) inp.setAttribute('capture', 'environment');
   inp.style.display = 'none'; document.body.appendChild(inp);
-  inp.onchange = () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) startPhoto(f); };
+  inp.onchange = () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) startPhoto(f, opt); };
   inp.click();
   setTimeout(() => { if (document.body.contains(inp) && !inp.files?.length) inp.remove(); }, 120000);
 }
-function startPhoto(file) {
-  job = { kind: 'photo', state: 'reading', file, n: 0, res: null, err: null, url: URL.createObjectURL(file), listeners: new Set() };
+// 사진 화면에서 또 찍으면 화면이 옛 작업을 보고 있으니 다시 그려요.
+const go = () => { if (location.hash !== '#/tools/ask/photo') location.hash = '#/tools/ask/photo'; else window.dispatchEvent(new HashChangeEvent('hashchange')); };
+// 지금 식사(버튼이 알려 준 식당, 아니면 지금 순간)의 음식 자료
+function dishContext(place) {
+  const p = place && mealOf(place) ? place : (() => { const sit = situation(); return sit.place && mealOf(sit.place) ? sit.place : null; })();
+  return p ? mealDishLines(p) : '[이 식사] 지금은 정해진 식사 순간이 아니에요.';
+}
+function startPhoto(file, opt = {}) {
+  job = { kind: 'photo', state: 'reading', file, n: 0, res: null, err: null, url: URL.createObjectURL(file), dish: !!opt.dish, t0: Date.now(), listeners: new Set() };
   const j = job;
   const bump = () => j.listeners.forEach((f) => f());
-  // 사진 화면에서 또 찍으면 화면이 옛 작업을 보고 있으니 다시 그려요.
-  if (location.hash !== '#/tools/ask/photo') location.hash = '#/tools/ask/photo'; else window.dispatchEvent(new HashChangeEvent('hashchange'));
+  go();
   (async () => {
     try {
       const img = await prepImage(file);
-      const r = await callAI({ system: SYS_PHOTO, user: [{ type: 'text', text: '이 사진을 읽어 주세요.' }, { type: 'image_url', image_url: { url: img } }], schema: SCH_PHOTO, max: 1600, timeout: 60000,
+      const ask = j.dish ? '식탁에 차려 나온 음식 사진이에요. 무슨 음식인지, 뭐가 들어갔는지, 어떻게 먹는지 알려 주세요.' : '이 사진을 읽어 주세요. 음식이 차려진 사진이면 dish로 답해 주세요.';
+      const r = await callAI({ system: SYS_PHOTO, user: [{ type: 'text', text: `${ask}\n${dishContext(opt.place)}` }, { type: 'image_url', image_url: { url: img } }], schema: SCH_PHOTO, max: 2000, timeout: 60000,
         onText: (txt) => { const n = (txt.match(/"vi"\s*:/g) || []).length; if (n !== j.n) { j.n = n; bump(); } } });
-      j.res = r; j.state = 'done';
-      remember({ key: 'photo:' + Date.now(), title: r.title || '사진 읽기', sub: r.kind === 'menu' ? `음식 ${r.items.length}개` : short(r.meaning, 40), mode: 'photo', r });
+      r.dishes = Array.isArray(r.dishes) ? r.dishes : [];
+      j.res = r; j.state = 'done'; j.ms = Date.now() - j.t0;
+      remember({ key: 'photo:' + Date.now(), title: r.title || '사진 읽기', sub: r.kind === 'menu' ? `음식 ${r.items.length}개` : r.kind === 'dish' ? `나온 음식 ${r.dishes.length}개` : short(r.meaning, 40), mode: 'photo', r });
     } catch (e) { j.err = e.kind || 'server'; j.state = 'error'; }
     bump();
   })();
@@ -469,12 +498,12 @@ function photoView(v) {
   v.insertAdjacentHTML('beforeend', `<div id="pv"></div>`);
   const box = v.querySelector('#pv');
   const j = job;
-  if (!j) { box.innerHTML = `<h1>사진 찍어 물어보기</h1><button class="askbig" data-pick="photo"><span class="ic">${icon('camera')}</span><span class="grow"><b>사진 찍기</b><span>메뉴판 · 간판 · 약 상자</span></span>${icon('right')}</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button><p class="sub askwarn">${icon('lock')} 여권·탑승권·신분증 사진은 보내지 마세요.</p>`; wire(box); return; }
+  if (!j) { box.innerHTML = `<h1>사진 찍어 물어보기</h1><button class="askbig" data-pick="photo"><span class="ic">${icon('camera')}</span><span class="grow"><b>사진 찍기</b><span>나온 음식 · 메뉴판 · 간판 · 약 상자</span></span>${icon('right')}</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button><p class="sub askwarn">${icon('lock')} 여권·탑승권·신분증 사진은 보내지 마세요.</p>`; wire(box); return; }
   const draw = () => {
     if (!document.body.contains(box)) { j.listeners.delete(draw); return; }
     if (j.state === 'reading') {
-      box.innerHTML = `<div class="photoprev"><img src="${j.url}" alt="찍은 사진"></div><div class="asking big">${icon('camera')} 읽고 있어요…${j.n ? ` 음식 ${j.n}개 읽었어요` : ''}</div><div class="bar"><i></i></div>`;
-    } else if (j.state === 'error') { box.innerHTML = `<div class="photoprev small"><img src="${j.url}" alt="찍은 사진"></div><div id="perr"></div><button class="btn block" data-pick="photo">${icon('camera')} 다시 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>`; fallback(box.querySelector('#perr'), j.err, ''); wire(box); }
+      box.innerHTML = `<div class="photoprev"><img src="${j.url}" alt="찍은 사진"></div><div class="asking big">${icon('camera')} ${j.dish ? '무슨 음식인지 보고 있어요…' : '읽고 있어요…'}${j.n ? ` 음식 ${j.n}개 읽었어요` : ''}</div><div class="bar"><i></i></div>`;
+    } else if (j.state === 'error') { box.innerHTML = `${j.url ? `<div class="photoprev small"><img src="${j.url}" alt="찍은 사진"></div>` : `<h1>${j.dish ? '나온 음식 찍어 물어보기' : '사진 찍어 물어보기'}</h1>`}<div id="perr"></div><button class="btn block" data-pick="photo">${icon('camera')} 다시 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>`; fallback(box.querySelector('#perr'), j.err, ''); wire(box); }
     else renderPhotoResult(box, j.res, j.url);
   };
   j.listeners.add(draw); draw();
@@ -496,6 +525,7 @@ function showOrder(vi, ko, read) {
 function renderPhotoResult(box, r, url) {
   const rt = rates();
   const won = (vnd) => vnd > 0 ? `${fmt(vnd)}₫ · 약 ${fmt(Math.round(vnd / rt.vndKrw / 100) * 100)}원` : '';
+  if (r.kind === 'dish' && r.dishes?.length) return renderDishResult(box, r, url);
   if (r.kind !== 'menu' || !r.items.length) {
     const med = r.kind === 'medicine';
     box.innerHTML = `${url ? `<div class="photoprev small"><img src="${url}" alt="찍은 사진" data-zoom data-cap="찍은 사진"></div>` : ''}
@@ -543,6 +573,29 @@ function renderPhotoResult(box, r, url) {
     showOrder(vi, ko, read);
     remember({ key: 'order:' + Date.now(), title: `주문서 · ${ko}`, sub: '다시 보여 주기', mode: 'order', r: { vi, ko, read } });
   };
+}
+
+// 나온 음식 → 음식마다 한 장
+function renderDishResult(box, r, url) {
+  const ws = (d) => (d.warn || []).filter((w) => WARN[w]).sort((a, b) => (WARN[b].al ? 1 : 0) - (WARN[a].al ? 1 : 0));
+  const anyAl = r.dishes.some((d) => ws(d).some((w) => WARN[w].al));
+  const sayB = (id) => { const p = findPhrase(id); return p ? `<button class="btn block sayrow" data-phr="${p.id}"><span class="grow"><b>${esc(p.ko)}</b><span class="vi" lang="vi">${esc(p.vi)}</span></span>${icon('speaker')}</button>` : ''; };
+  const card = (d, i) => { const ref = DISHES[d.ref] ? d.ref : ''; const w = ws(d);
+    return `<section class="card dishguess" data-i="${i}"><h3>${esc(d.ko)}${d.vi ? ` <span class="vi" lang="vi">${esc(d.vi)}</span>` : ''}</h3>
+      <p class="k">어떤 음식 같아요</p><p>${esc(d.what)}</p>
+      ${d.chips?.length ? `<p class="k">들어간 것으로 보여요</p><div class="ichips">${d.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+      ${d.eat?.length ? `<p class="k">이렇게 먹어요</p><ol class="steps">${d.eat.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      ${w.length ? `<p class="k">조심할 것</p><ul class="warnlist">${w.map((k) => WARN[k].al ? `<li class="al"><b>${icon('alert')} ${esc(WARN[k].t)} · 알레르기 주의</b><span>${esc(WARN[k].d)}</span></li>` : `<li class="calm"><b>${esc(WARN[k].t)}</b> · ${esc(WARN[k].s || WARN[k].d)}</li>`).join('')}</ul>` : ''}
+      ${ref ? `<a class="btn small" href="#/food/${ref}">${icon('food')} 자세히 보기 · ${esc(DISHES[ref].ko)}</a>` : ''}</section>`; };
+  box.innerHTML = `${url ? `<div class="photoprev small"><img src="${url}" alt="찍은 음식" data-zoom data-cap="찍은 음식"></div>` : ''}
+    <h1>${esc(r.title || '나온 음식')}</h1>
+    <p class="note guess">${icon('info')} 사진으로 본 추측이에요. 확실하지 않을 수 있어요.</p>
+    ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
+    <div class="dishguesses">${r.dishes.map(card).join('')}</div>
+    <section class="card askcare${anyAl ? ' al' : ''}"><h3>${anyAl ? `${icon('alert')} 알레르기가 있으면` : '재료가 궁금하면'}</h3><p>직원에게 물어보세요. 누르면 베트남어가 크게 나오고 소리로 읽어 줘요.</p>
+      <div class="saybtns">${sayB('whatin')}${sayB('haspeanut')}${r.dishes.some((d) => (d.warn || []).includes('seafood')) ? sayB('hasshrimp') : ''}</div></section>
+    <button class="btn block" data-pick="photo">${icon('camera')} 다른 사진 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>`;
+  wire(box);
 }
 
 // 지금 화면의 그 순간 도구: 식당 → 메뉴판, 시장·쇼핑 → 사진, 호텔 → 프런트

@@ -388,6 +388,14 @@ export const FOOD_PHOTOS = {
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Fresh-mango-smoothie_01.jpg"
+ },
+ "sodiep-px": {
+  "file": "sodiep-px.jpg",
+  "title": "Delicious gourmet grilled scallops with seasoning (Pexels 29249450)",
+  "author": "Pexels 사진가(사진 페이지가 보안 확인으로 열리지 않아 이름 미확인)",
+  "license": "Pexels License",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "https://www.pexels.com/photo/delicious-gourmet-grilled-scallops-with-seasoning-29249450/"
  }
 };
 
@@ -438,7 +446,7 @@ export const DISHES = {
     tip: '패키지 식사라 메뉴는 정해져 나와요. 볶은 고기가 덜 익어 보이면 "소고기를 완전히 익혀 주세요"라고 말해요(아래 버튼). 고기를 뜨거운 국물에 담가 두어도 더 익어요.',
     say: ['bochin', 'cilantro', 'morerau', 'nospicy'] },
   chagio2: { ko: '짜조 (튀긴 춘권)', vi: 'Chả giò', pr: '짜 져', src: 'review', photos: ['chagio'],
-    what: '다진 고기와 채소를 라이스페이퍼에 말아 바삭하게 튀긴 춘권이에요. 퍼 틴 패키지 후기 2곳에서 쌀국수와 같이 나왔어요.',
+    what: '다진 고기와 채소를 라이스페이퍼에 말아 바삭하게 튀긴 춘권이에요. 패키지 식사에 자주 곁들여 나와요(퍼 틴 후기 2곳, 엇히엠 여행사 안내문).',
     chips: ['튀긴 춘권 피', '다진 고기·채소(집마다 달라요)', '찍어 먹는 소스'], spice: 0, warn: ['chili'],
     eat: ['소스에 찍어요.', '속이 아주 뜨거워요. 반 갈라 식혀 먹어요.', '쌀국수와 번갈아 먹어요.'],
     say: ['moresauce', 'whatin'] },
@@ -489,7 +497,8 @@ export const DISHES = {
     chips: ['공심채', '마늘', '조개(맛조개)'], spice: 0, warn: ['seafood'],
     eat: ['공심채와 조갯살을 젓가락으로 같이 집어 먹어요.', '껍데기가 있으면 살만 떼어 먹어요.', '입이 벌어지지 않은 조개는 먹지 마세요.'],
     say: ['allergy'] },
-  sodiep: { ko: '땅콩 가리비구이', vi: 'Sò điệp nướng mỡ hành', pr: '써 디엡 느엉 머 하잉', src: 'conf', photos: ['sodiep'],
+  sodiep: { ko: '땅콩 가리비구이', vi: 'Sò điệp nướng mỡ hành', pr: '써 디엡 느엉 머 하잉', src: 'conf', photos: ['sodiep-px', 'sodiep'],
+    cap: '가리비구이 예시 사진 · 이 식당은 파기름에 빻은 땅콩을 얹어 나와요(둘째 사진)',
     what: '가리비를 껍데기째 굽고 파기름과 빻은 땅콩을 얹은 요리예요. 이 식당 후기 3곳에 같은 모습으로 나와요.',
     chips: ['가리비', '파기름', '빻은 땅콩'], spice: 0, warn: ['peanut', 'seafood'],
     eat: ['껍데기를 손으로 잡아요(뜨거워요).', '숟가락으로 살을 떠요.', '땅콩과 파기름을 같이 떠 먹어요.'],
@@ -515,6 +524,12 @@ export const DISHES = {
     what: '공심채(모닝글로리)를 마늘과 센 불에 볶은 채소 요리예요. 줄기 속이 비어 있어 아삭해요. 베트남 식당 상차림에 자주 나와요.',
     chips: ['공심채', '마늘', '기름·간장 또는 생선소스'], spice: 0, warn: [],
     eat: ['젓가락으로 집어 밥이나 다른 요리와 같이 먹어요.', '줄기가 길면 가위로 잘라 달라고 해요.'], say: ['scissors', 'whatin'] },
+
+  comchien2: { ko: '볶음밥', vi: 'Cơm chiên', pr: '껌 찌엔', src: 'review', photos: ['comchien'],
+    cap: '볶음밥 예시 사진(해산물 볶음밥) · 들어가는 재료는 집마다 달라요',
+    what: '밥을 달걀·채소·고기 등과 함께 볶은 음식이에요. 베트남 식당 상차림에 자주 나와요.',
+    chips: ['밥', '달걀', '채소', '고기나 해산물(집마다 달라요)'], spice: 0, warn: [],
+    eat: ['덜어 먹을 그릇에 덜어요.', '다른 요리와 같이 먹어요.'], say: ['whatin', 'hasshrimp'] },
 
   // ---------- 거리·야시장 (따로 사 먹는 것) ----------
   banhcan: { ko: '반깐 (작은 쌀전)', vi: 'Bánh căn', pr: '바잉 깐', src: 'usual', photos: ['banhcan'],
@@ -594,11 +609,11 @@ export const MEALS = {
     good: ['라임과 고추가 먼저 나오고, 마늘 절임·양념장은 식탁 끝에 있었다는 후기가 있어요.', '패키지는 쌀국수에 짜조(튀긴 춘권)가 같이 나왔다는 후기가 2곳이에요.', '숙주와 허브는 원하는 만큼 넣어요. 고수가 싫으면 빼고 넣어요.'],
     dishes: ['pho', 'chagio2', 'quay'] },
   'dinner-nt': { title: '저녁 · 엇히엠 · SNS 맛집 현지식', incl: true,
-    line: '확정서엔 "엇히엠 · SNS 맛집 현지식"으로 적혀 있어요. 아래는 이 식당 패키지 후기에 나온 음식이에요.',
+    line: '확정서엔 "엇히엠 · SNS 맛집 현지식"으로 적혀 있어요. 여행사마다 상차림이 달라요. 아래는 패키지 후기에 자주 나온 음식이에요.',
     about: '나트랑 시내의 베트남 가정식 식당이에요. 패키지 손님이 많이 와요. 여러 요리가 한 상(정식)으로 같이 나와요.',
     ev: { k: 'review', n: 8 },
-    good: ['음료는 포함이 아니에요. 마시면 따로 내요(후기 2곳).', '분짜와 반쎄오는 채소나 라이스페이퍼에 싸서 소스에 찍어 먹어요.', '쌀국수나 스프링롤이 나왔다는 후기도 있어요. 그날 상차림은 달라질 수 있어요.'],
-    dishes: ['buncha', 'banhxeo', 'raumuongxao'], reader: true },
+    good: ['음료는 포함이 아니에요. 마시면 따로 내요(후기 2곳).', '분짜와 반쎄오는 채소나 라이스페이퍼에 싸서 소스에 찍어 먹어요.', '밥과 반찬(두부튀김·갈비찜·국)으로 나왔다는 후기도 있어요.'],
+    dishes: ['buncha', 'banhxeo', 'raumuongxao'], extraT: '이것도 나올 수 있어요', extraD: '여행사 안내문과 다른 패키지 후기에 나온 음식이에요.', extra: ['chagio2', 'pho', 'goicuon', 'comchien2'], reader: true },
   banhxeo: { title: '점심 · 푸동 하우스 · 반쎄오', incl: true,
     line: '상품 안내에 "분짜 + 반쎄오 정식"으로 적혀 있어요. 싸 먹는 법이 핵심이에요.',
     about: '정원이 있는 빌라를 식당으로 쓰는 달랏의 베트남 음식점이에요. 패키지 손님이 많이 와요. 분짜와 반쎄오를 같이 내는 정식이 대표예요.',
@@ -634,7 +649,7 @@ export const MEALS = {
 
 // 음식 도감 묶음
 export const SECTIONS = [
-  { k: 'ours', t: '우리 식사', d: '일정에 들어 있는 음식이에요.', ids: ['buffet', 'pho', 'chagio2', 'quay', 'banhxeo', 'buncha', 'raumuongxao', 'btn', 'tomchien', 'tombo', 'chagio', 'raumuong', 'sodiep', 'chao', 'comchien', 'jeyuk', 'nakji'] },
+  { k: 'ours', t: '우리 식사', d: '일정에 들어 있는 음식이에요.', ids: ['buffet', 'pho', 'chagio2', 'quay', 'banhxeo', 'buncha', 'raumuongxao', 'comchien2', 'btn', 'tomchien', 'tombo', 'chagio', 'raumuong', 'sodiep', 'chao', 'comchien', 'jeyuk', 'nakji'] },
   { k: 'street', t: '거리·야시장', d: '따로 사 먹는 것이에요. 값을 먼저 물어요.', ids: ['banhcan', 'banhmi', 'nemnuong', 'bunchaca', 'goicuon', 'bapnuong'] },
   { k: 'drink', t: '마실 것·과일', d: '', ids: ['caphe', 'caphedua', 'bia', 'suadau', 'nuocmia', 'sinhto', 'kembo', 'dau'] },
 ];

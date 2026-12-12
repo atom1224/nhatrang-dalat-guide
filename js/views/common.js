@@ -186,7 +186,7 @@ export function runTool(code, rerender) {
   if (k === 'spend') return (location.hash = '#/tools/spend');
   if (k === 'stamps') return (location.hash = '#/tools/stamps');
   if (k === 'lost') return (location.hash = '#/sos/lost');
-  if (k === 'ask') { if (arg === 'menu' || arg === 'photo') return pickPhoto(); return (location.hash = '#/tools/ask/' + (arg || '')); }
+  if (k === 'ask') { if (arg === 'menu' || arg === 'photo') return pickPhoto(); if (arg === 'dish' || arg?.startsWith('dish:')) return pickPhoto(false, { dish: true, place: arg.slice(5) || null }); return (location.hash = '#/tools/ask/' + (arg || '')); }
   if (k === 'sos') return (location.hash = '#/sos');
   if (k === 'memo') return openMemo(arg, rerender);
   if (k === 'check') return openCheck(arg);

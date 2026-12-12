@@ -534,3 +534,17 @@ body:has(.show) .toast.keep,body:has(.zoomer) .toast.keep{display:none}
 .bthumb.none svg{width:32px;height:32px;color:var(--ink-3)}
 .bfcard .saybtns{margin-top:10px}
 html.big .bthumb{width:84px;height:84px}
+
+/* 나온 음식 찍어 물어보기 */
+.note.guess{display:flex;gap:6px;align-items:flex-start;background:var(--lantern-100);color:var(--ink);border-radius:var(--radius-in);padding:8px 10px}
+.note.guess svg{flex:none;width:18px;height:18px;margin-top:2px}
+.dishguesses{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.dishguess h3{margin:0 0 4px}
+.dishguess h3 .vi{font-size:.85em;color:var(--sea-700);font-weight:700}
+.dishguess .k{margin:10px 0 4px;font-size:.85rem;font-weight:700;color:var(--ink-2)}
+.dishguess p{margin:0}
+.dishguess .btn{margin-top:10px}
+.askcare.al{box-shadow:inset 4px 0 0 var(--chili-600)}
+.askcare h3{display:flex;gap:6px;align-items:center}
+.askcare.al h3{color:var(--chili-600)}
+.askcare h3 svg{width:20px;height:20px}

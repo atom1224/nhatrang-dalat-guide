@@ -346,6 +346,7 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - `assets/food/bapnuong.jpg` — Bắp nướng kiểu Việt Nam ở Đà Lạt năm 2011.jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%E1%BA%AFp_n%C6%B0%E1%BB%9Bng_ki%E1%BB%83u_Vi%E1%BB%87t_Nam_%E1%BB%9F_%C4%90%C3%A0_L%E1%BA%A1t_n%C4%83m_2011.jpg
 - `assets/food/nuocmia.jpg` — Sugarcanejuice.jpg · Food Trails · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg
 - `assets/food/sinhto.jpg` — Fresh-mango-smoothie 01.jpg · Vivekpat30 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Fresh-mango-smoothie_01.jpg
+- `assets/food/sodiep-px.jpg` — Delicious gourmet grilled scallops with seasoning (Pexels 29249450) · Pexels 사진가(사진 페이지가 보안 확인으로 열리지 않아 이름 미확인) · Pexels License · https://www.pexels.com/photo/delicious-gourmet-grilled-scallops-with-seasoning-29249450/
 
 ## 식당 후기 (2026-12-13 조사 · 네이버 블로그, 사실만 요약 · 사진은 가져오지 않음)
 
@@ -362,7 +363,7 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - https://m.blog.naver.com/staypositive_haley/224050259670
 - https://m.blog.naver.com/hongrunrun/223708845769
 
-### 엇히엠 (`dinner-nt`) — 8곳: 베트남 가정식, 패키지 단체, 모닝글로리(4)·반쎄오(4~5)·분짜(3)·쌀국수(2), 음료 별도(2)
+### 엇히엠 (`dinner-nt`) — 8곳 ("이것도 나올 수 있어요": gulpok1 여행사 안내문의 넴꾸온·볶음밥·짜조, xxuan_- 쌀국수 정식, ppukimom 밥·두부튀김·갈비찜·국): 베트남 가정식, 패키지 단체, 모닝글로리(4)·반쎄오(4~5)·분짜(3)·쌀국수(2), 음료 별도(2)
 - https://m.blog.naver.com/ppukimom/223690667685
 - https://m.blog.naver.com/gulpok1/223281467798
 - https://m.blog.naver.com/shizheng/223123706955
