@@ -87,6 +87,7 @@ export function renderNow(v) {
       ${crowdLine(m)}
       ${memoInline}
       ${timeLine}
+      ${tools[0] ? `<div class="primary-tool">${toolBtn(tools[0], 'incard')}</div>` : ''}
       <div class="prog" aria-hidden="true">${list.map((_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}"></i>`).join('')}</div>
       <div class="btns">
         ${idx < list.length - 1 ? `<button class="btn" id="nextBtn">${icon('check')} ${day === 0 ? '했어요 · 다음' : '다음으로'}</button>` : ''}
@@ -94,7 +95,7 @@ export function renderNow(v) {
       </div>
     </section>`;
 
-  const toolRow = tools.length ? `<div class="toolrow">${tools.map((x) => toolBtn(x)).join('')}</div>` : '';
+  const toolRow = tools.length > 1 ? `<div class="toolrow">${tools.slice(1).map((x) => toolBtn(x)).join('')}</div>` : '';
   const tips = m.tips?.length ? `<details class="acc"><summary>${icon('info')} 알아 두면 좋은 것 ${m.tips.length}가지 ${icon('down', 'chev')}</summary><div class="in"><ul class="dots">${m.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : '';
   const nextCard = next ? `<button class="nextcard" id="peek"><span class="latin muted">다음</span><span class="grow"><b>${esc(next.title)}</b>${next.at ? `<span class="sub">${hhmm(next.at, tzOf(next.at))} · ${left(new Date(next.at) - t)}</span>` : `<span class="sub">${esc(next.line.slice(0, 40))}…</span>`}</span>${icon('right')}</button>` : '';
   const past = idx > 0 ? `<details class="acc"><summary>지난 순간 ${idx}개 ${icon('down', 'chev')}</summary><div class="in"><ol>${list.slice(0, idx).map((x) => `<li class="muted">${esc(x.title)}</li>`).join('')}</ol></div></details>` : '';

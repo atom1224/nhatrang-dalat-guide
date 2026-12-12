@@ -36,7 +36,7 @@ export function renderSos(v, sub) {
     <div class="grid4">${S.local.map(([n, t]) => `<a class="localcall" href="tel:${n}"><b class="tnum">${n}</b><span>${t}</span></a>`).join('')}</div>
     <p class="sub">${esc(S.localNote)}</p>
     <p class="sub">${esc(S.free)}</p>
-    <a class="card linkcard" href="#/sos/taxi" style="display:flex;margin-top:12px">${icon('car')}<span class="grow"><b>택시 기사에게 보여 주기</b><span class="sub">호텔 이름·주소를 크게</span></span>${icon('right')}</a>
+    <a class="card linkcard rowlink" href="#/sos/taxi" style="margin-top:12px">${icon('car')}<span class="grow"><b>택시 기사에게 보여 주기</b><span class="sub">호텔 이름·주소를 크게</span></span>${icon('right')}</a>
     <h2>대사관 · 총영사관</h2>
     ${S.missions.map((m) => `<section class="card"><h3>${esc(m.name)}</h3>${m.role ? `<span class="chip chili">${esc(m.role)}</span>` : ''}<p class="sub" style="margin-top:6px" lang="vi">${esc(m.addr)}</p>${m.tel.map(([k, n]) => `<a class="btn small" href="${telHref(n)}" style="margin:4px 6px 0 0">${icon('phone')} ${esc(k)} ${esc(n)}</a>`).join('')}${m.hours ? `<p class="sub" style="margin-top:6px">${esc(m.hours)}</p>` : ''}</section>`).join('')}
     <h2>병원</h2>

@@ -26,7 +26,7 @@ const ART = {
   2: `<rect width="320" height="140" fill="#D6EEF0"/>
       <circle cx="262" cy="36" r="16" fill="#F0A83A"/>
       <path d="M0 98 Q 60 52 120 70 Q 160 82 190 98Z" fill="#1F4D3F"/>
-      <g fill="#FFFFFF" stroke="#1F4D3F" stroke-width="1.2"><ellipse cx="92" cy="58" rx="12" ry="9"/><circle cx="92" cy="44" r="6"/><path d="M80 66 h24 v4 h-24z"/></g>
+      <g fill="#FFFFFF"><path d="M74 70 h36 l-3 -5 h-30z"/><path d="M78 65 C 78 54, 84 50, 92 50 C 100 50, 106 54, 106 65 Z"/><path d="M86 52 q6 4 12 0 l-1 -3 h-10z"/><circle cx="92" cy="44" r="5.5"/><circle cx="92" cy="37.5" r="2"/></g>
       <path d="M0 98 H320 V140 H0Z" fill="#0E8A96"/>
       <path d="M0 108 q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" stroke="#D6EEF0" stroke-width="2" fill="none"/>
       <path d="M30 124 q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" stroke="#D6EEF0" stroke-width="1.5" fill="none" opacity=".7"/>
@@ -73,18 +73,17 @@ export function routeMap(active = 0) {
   return `<svg viewBox="0 0 340 210" class="section-svg" role="img" aria-label="경로: 청주에서 깜란 공항, 나트랑, 달랏을 거쳐 다시 깜란에서 청주로">
     <rect width="340" height="210" rx="14" fill="var(--surface)"/>
     <path d="M300 168 Q 286 120 262 96 Q 250 70 266 40" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <text x="318" y="122" font-size="10" fill="var(--ink-3)" text-anchor="end" transform="rotate(-70 318 122)">남중국해(동해)</text>
     <path d="M70 26 C 140 10, 230 30, 248 128" stroke="var(--lantern-400)" stroke-width="2" stroke-dasharray="5 6" fill="none" opacity="${active <= 1 || active === 5 ? 1 : .5}"/>
     <path d="M248 128 L 238 102" stroke="var(--sea-500)" stroke-width="4" stroke-linecap="round" opacity="${on(2) > .5 || active === 1 ? 1 : .5}"/>
     <path d="M238 102 C 200 120, 150 96, 112 118" stroke="var(--lantern-400)" stroke-width="4" stroke-linecap="round" fill="none" opacity="${active === 3 || active === 4 ? 1 : .5}"/>
     <g font-family="inherit">
       <circle cx="70" cy="26" r="7" fill="var(--lantern-400)"/><text x="82" y="30" font-size="12" font-weight="700" fill="var(--ink)">청주 CJJ</text>
-      <circle cx="248" cy="128" r="6" fill="var(--surface)" stroke="var(--lantern-700)" stroke-width="3"/><text x="256" y="148" font-size="11" fill="var(--ink-2)">깜란 CXR</text>
+      <circle cx="248" cy="128" r="6" fill="var(--surface)" stroke="var(--lantern-700)" stroke-width="3"/><text x="226" y="152" font-size="11" fill="var(--ink-2)">깜란 CXR</text>
       <circle cx="238" cy="102" r="9" fill="var(--sea-500)" opacity="${active === 2 || active === 4 ? 1 : .75}"/><text x="196" y="88" font-size="13" font-weight="800" fill="var(--ink)">나트랑</text>
       <circle cx="112" cy="118" r="9" fill="var(--pine-500)" opacity="${active === 3 ? 1 : .75}"/><text x="88" y="146" font-size="13" font-weight="800" fill="var(--ink)">달랏</text>
       <text x="112" y="160" font-size="10" fill="var(--ink-2)">해발 약 1,500m</text>
       <text x="160" y="124" font-size="10" fill="var(--ink-2)">버스 약 3시간 30분</text>
-      <text x="120" y="20" font-size="10" fill="var(--ink-2)">비행 약 5시간 20분</text>
+      <text x="168" y="52" font-size="10" fill="var(--ink-2)">비행 약 5시간 20분</text>
     </g>
     <text x="16" y="198" font-size="9" fill="var(--ink-3)">개략도 · 축척과 방향은 대략이에요</text>
   </svg>`;

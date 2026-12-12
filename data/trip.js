@@ -379,7 +379,7 @@ export const TRIP = {
     { v: 20000, color: '#3D7CC9', name: '2만', tone: '파랑', warn: '50만과 헷갈려요' },
     { v: 50000, color: '#C2477A', name: '5만', tone: '분홍·자주' },
     { v: 100000, color: '#3F8F55', name: '10만', tone: '초록' },
-    { v: 200000, color: '#C4613A', name: '20만', tone: '주황·적갈', warn: '1만과 헷갈릴 수 있어요' },
+    { v: 200000, color: '#C4613A', name: '20만', tone: '주황·적갈' },
     { v: 500000, color: '#2E8FA6', name: '50만', tone: '청록', warn: '2만과 헷갈려요' },
   ],
   fxChips: [20, 50, 100, 500],

@@ -147,3 +147,16 @@ a.sum:focus-visible{outline:3px solid var(--lantern-400);outline-offset:-3px}
   .pcards{grid-template-columns:repeat(2,90mm);gap:6mm;margin:0}
   .pcard{width:90mm;min-height:55mm;break-inside:avoid}
 }
+textarea,select{font:inherit;color:inherit}
+.call{flex-wrap:wrap;row-gap:2px}
+.call .nm{flex:1 1 10em;min-width:0}
+.call .no{margin-left:auto;font-size:.95rem}
+a.linkcard.rowlink{flex-direction:row;align-items:center;gap:12px}
+.primary-tool{margin-top:14px}
+.tool.incard{width:100%;background:#fff;color:#14201B;border-color:#fff;min-height:60px;font-size:1.05rem}
+.tool.incard svg.i{color:#0B5F6B}
+.nowcard .btns{margin-top:8px}
+@media (min-width:1024px){
+  main,.foot{margin-left:calc(104px + max(0px, (100vw - 104px - 720px) / 2))!important;margin-right:auto}
+  .foot{padding-left:20px}
+}
