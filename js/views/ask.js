@@ -171,7 +171,7 @@ dish일 때(메뉴판 없이 차려 나온 음식)
 - 카드는 사진에 실제로 보이는 요리만 만들어. [이 식사] 자료에 있어도 사진에 안 보이면 절대 넣지 마. 자료는 보이는 요리의 이름·재료·먹는 법을 맞추는 데만 써.
 - 보이는 요리가 [이 식사]나 [도감]의 음식과 같아 보이면 ref에 그 id를, ko·vi에는 [도감]에 적힌 이름을 그대로 써(가게 이름은 붙이지 마). 재료·먹는 법은 그 자료를 따르되, 사진과 다른 점(예: 고기가 볶은 게 아니라 생고기로 보임)은 사진대로 써. 같아 보이는 게 없으면 ref는 빈 문자열, 사진에서 보이는 대로만.
 - ko: 한국어 이름(예: "분짜", "모닝글로리 마늘볶음"). vi: 베트남어 음식 이름을 알 때만(예: "Bún chả"), 모르면 빈 문자열.
-- 헷갈리기 쉬운 것: 겉이 바삭한 원통형 튀김 춘권은 짜조(chagio2, 해산물 코스면 chagio), 꼬치나 막대 모양으로 구운 다진 돼지고기는 넴느엉, 튀기지 않은 투명한 쌈은 고이꾸온, 노란 반달 부침개는 반쎄오.
+- 헷갈리기 쉬운 것: 노릇한 피에 잔 기포·주름이 있고 피로 감싼 원통형 튀김은 짜조(chagio2, 해산물 코스면 chagio)예요. 분짜 상에 같이 나오는 튀긴 원통도 짜조예요. 넴느엉은 피가 없이 다진 고기 겉면이 그대로 보이고 대나무 꼬치에 꽂혀 라이스페이퍼·채소 접시와 나와요. 튀기지 않은 투명한 쌈은 고이꾸온, 노란 반달 부침개는 반쎄오.
 - what: 사진에 보이는 모습부터, 어떤 음식 같은지 한두 문장, "~같아요" 말투. 사진으로 알 수 없는 건 "사진으로는 알 수 없어요"라고 써.
 - chips: 들어간 것으로 보이는 재료 2~6개, 한국어 짧게.
 - eat: 먹는 법 1~3줄(싸 먹기, 소스에 찍기, 껍질 벗기기 등).
@@ -577,7 +577,8 @@ function renderPhotoResult(box, r, url) {
 
 // 나온 음식 → 음식마다 한 장
 function renderDishResult(box, r, url) {
-  const ws = (d) => (d.warn || []).filter((w) => WARN[w]).sort((a, b) => (WARN[b].al ? 1 : 0) - (WARN[a].al ? 1 : 0));
+  // 도감 음식과 같아 보이면 그 음식의 알레르기 주의(땅콩·해산물)는 사진에 안 보여도 같이 보여 줘요.
+  const ws = (d) => [...new Set([...(d.warn || []), ...((DISHES[d.ref]?.warn || []).filter((w) => WARN[w]?.al))])].filter((w) => WARN[w]).sort((a, b) => (WARN[b].al ? 1 : 0) - (WARN[a].al ? 1 : 0));
   const anyAl = r.dishes.some((d) => ws(d).some((w) => WARN[w].al));
   const sayB = (id) => { const p = findPhrase(id); return p ? `<button class="btn block sayrow" data-phr="${p.id}"><span class="grow"><b>${esc(p.ko)}</b><span class="vi" lang="vi">${esc(p.vi)}</span></span>${icon('speaker')}</button>` : ''; };
   const card = (d, i) => { const ref = DISHES[d.ref] ? d.ref : ''; const w = ws(d);
@@ -593,7 +594,7 @@ function renderDishResult(box, r, url) {
     ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
     <div class="dishguesses">${r.dishes.map(card).join('')}</div>
     <section class="card askcare${anyAl ? ' al' : ''}"><h3>${anyAl ? `${icon('alert')} 알레르기가 있으면` : '재료가 궁금하면'}</h3><p>직원에게 물어보세요. 누르면 베트남어가 크게 나오고 소리로 읽어 줘요.</p>
-      <div class="saybtns">${sayB('whatin')}${sayB('haspeanut')}${r.dishes.some((d) => (d.warn || []).includes('seafood')) ? sayB('hasshrimp') : ''}</div></section>
+      <div class="saybtns">${sayB('whatin')}${sayB('haspeanut')}${r.dishes.some((d) => ws(d).includes('seafood')) ? sayB('hasshrimp') : ''}</div></section>
     <button class="btn block" data-pick="photo">${icon('camera')} 다른 사진 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>`;
   wire(box);
 }
