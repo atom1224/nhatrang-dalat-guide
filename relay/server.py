@@ -5,10 +5,16 @@
 - 허용 출처, 경로 하나(/v1/chat), POST·OPTIONS만, 토큰 확인, 본문 크기·max_tokens·분당 호출 상한.
 - 스트리밍(SSE)은 받은 그대로 흘려보내요.
 - 로그는 시각·상태·크기·걸린 시간만. 대화 내용과 사진은 남기지 않아요.
+- GET /tts?text=…&k=<토큰>: 베트남어 문장을 mp3로(오디오 태그는 헤더를 못 보내서 토큰은 쿼리로).
+  edge-tts(vi-VN-HoaiMyNeural, 이 폴더 venv) → 안 되면 구글 번역 TTS. 같은 문장은 tts-cache/에 저장.
+  300자 제한, 분당·하루 상한, Range 요청(아이폰 사파리) 지원. 로그에는 문장을 남기지 않아요.
 
 실행: python server.py  (127.0.0.1:8790)
 """
+import hashlib
 import hmac
+import subprocess
+import urllib.parse
 import json
 import os
 import re
@@ -33,6 +39,12 @@ MAX_TOKENS = int(CFG.get('max_tokens', 1600))
 PER_MIN = int(CFG.get('per_min', 20))              # 분당 호출 상한(전체)
 PER_DAY = int(CFG.get('per_day', 400))             # 하루 상한(폭주 방지)
 LOG = os.path.join(HERE, 'relay.log')
+TTS_DIR = os.path.join(HERE, 'tts-cache')
+TTS_MAX = 300
+TTS_PER_MIN = int(CFG.get('tts_per_min', 40))
+TTS_PER_DAY = int(CFG.get('tts_per_day', 1500))
+EDGE = os.path.join(HERE, 'venv', 'Scripts', 'edge-tts.exe')
+VOICES = ['vi-VN-HoaiMyNeural', 'vi-VN-NamMinhNeural']
 LOG_MAX = 512 * 1024
 
 _lock = threading.Lock()
@@ -68,6 +80,93 @@ def allow_rate():
         _hits.append(now)
         _day[1] += 1
         return True
+
+
+_tts_hits = []
+_tts_day = [time.strftime('%Y-%m-%d'), 0]
+_tts_locks = {}
+
+
+def allow_tts():
+    now = time.time()
+    with _lock:
+        today = time.strftime('%Y-%m-%d')
+        if _tts_day[0] != today:
+            _tts_day[0], _tts_day[1] = today, 0
+        while _tts_hits and now - _tts_hits[0] > 60:
+            _tts_hits.pop(0)
+        if len(_tts_hits) >= TTS_PER_MIN or _tts_day[1] >= TTS_PER_DAY:
+            return False
+        _tts_hits.append(now)
+        _tts_day[1] += 1
+        return True
+
+
+def tts_edge(text, out, voice, timeout):
+    if not os.path.exists(EDGE):
+        return False
+    try:
+        if os.path.exists(out):
+            os.remove(out)
+        subprocess.run([EDGE, '--voice', voice, '--text', text, '--write-media', out],
+                       timeout=timeout, capture_output=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        return os.path.exists(out) and os.path.getsize(out) > 1500
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def chunks(text, n=200):
+    out, cur = [], ''
+    for w in text.split():
+        if len(cur) + len(w) + 1 > n and cur:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + ' ' + w).strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def tts_google(text, out):
+    data = b''
+    for part in chunks(text):
+        u = 'https://translate.google.com/translate_tts?' + urllib.parse.urlencode({'ie': 'UTF-8', 'client': 'tw-ob', 'tl': 'vi', 'q': part})
+        req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if 'audio' not in r.headers.get('Content-Type', ''):
+                return False
+            data += r.read()
+    if len(data) < 1500:
+        return False
+    with open(out, 'wb') as f:
+        f.write(data)
+    return True
+
+
+def tts_file(text):
+    """캐시에 있으면 그 파일, 없으면 만들어서. (파일 경로, 엔진) / 실패하면 (None, '')"""
+    os.makedirs(TTS_DIR, exist_ok=True)
+    key = hashlib.sha256(text.encode('utf-8')).hexdigest()[:32]
+    path = os.path.join(TTS_DIR, key + '.mp3')
+    with _lock:
+        lk = _tts_locks.setdefault(key, threading.Lock())
+    with lk:
+        if os.path.exists(path) and os.path.getsize(path) > 1500:
+            return path, 'cache'
+        if not allow_tts():
+            return None, 'rate'
+        tmp = path + '.tmp'
+        # 순서: edge 여성(HoaiMy) → 구글 번역 TTS → edge 남성(NamMinh)
+        for how, fn in (('edge', lambda: tts_edge(text, tmp, VOICES[0], 8)), ('google', lambda: tts_google(text, tmp)),
+                        ('edge2', lambda: tts_edge(text, tmp, VOICES[1], 12))):
+            try:
+                if fn():
+                    os.replace(tmp, path)
+                    return path, how
+            except (OSError, urllib.error.URLError, ValueError):
+                pass
+        return None, 'fail'
 
 
 def clean_body(raw):
@@ -125,6 +224,47 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/health':
             return self.reply(200, {'ok': True})
+        if self.path.startswith('/tts?'):
+            return self.tts()
+        self.reply(404, {'error': 'not_found'})
+
+    def tts(self):
+        t0 = time.time()
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+        if not hmac.compare_digest((q.get('k') or [''])[0], TOKEN):
+            return self.reply(401, {'error': 'token'}, t0, 'tts')
+        text = re.sub(r'\s+', ' ', (q.get('text') or [''])[0]).strip()
+        if not text or len(text) > TTS_MAX:
+            return self.reply(400, {'error': 'length'}, t0, 'tts')
+        path, how = tts_file(text)
+        if not path:
+            return self.reply(429 if how == 'rate' else 502, {'error': how}, t0, 'tts')
+        data = open(path, 'rb').read()
+        total, start, end, code = len(data), 0, len(data) - 1, 200
+        m = re.match(r'bytes=(\d*)-(\d*)$', self.headers.get('Range', '').strip())
+        if m and (m.group(1) or m.group(2)):
+            if m.group(1):
+                start = int(m.group(1)); end = min(int(m.group(2)) if m.group(2) else total - 1, total - 1)
+            else:
+                start = max(0, total - int(m.group(2)))
+            code = 206
+        part = data[start:end + 1]
+        self.send_response(code)
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Content-Type', 'audio/mpeg')
+        self.send_header('Accept-Ranges', 'bytes')
+        if code == 206:
+            self.send_header('Content-Range', f'bytes {start}-{end}/{total}')
+        self.send_header('Content-Length', str(len(part)))
+        self.send_header('Cache-Control', 'private, max-age=604800')
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(part)
+        log(code, len(part), int((time.time() - t0) * 1000), 'tts ' + how)
+
+    def do_HEAD(self):
+        if self.path.startswith('/tts?'):
+            return self.tts()
         self.reply(404, {'error': 'not_found'})
 
     def do_OPTIONS(self):

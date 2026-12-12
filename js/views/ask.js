@@ -14,6 +14,7 @@ import { showBig, showPhrase, findPhrase } from './common.js';
 import { rates } from './tools.js';
 import { momentIndex } from './now.js';
 import { loadGuide } from '../geo.js';
+import { voiceButton, viNum } from '../audio.js';
 
 export const aiReady = () => !!(app.priv?.ai?.relay && app.priv?.ai?.token);
 const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
@@ -351,20 +352,19 @@ function sayCard(q, r, fromCard) {
   return `<section class="card askres"><span class="latin">${fromCard ? '준비된 카드 · 인터넷 없이' : '베트남어로'}</span>
     <div class="vi big" lang="vi">${esc(r.vi)}</div><p class="pr">${esc(r.pron || r.pr || '')}</p>
     <p class="sub">뜻 확인: ${esc(r.back || r.ko || q)}</p>
-    <div class="btns"><button class="btn primary showit">${icon('chat')} 직원에게 보여 주기</button>${'speechSynthesis' in window ? `<button class="btn sayit">${icon('speaker')} 읽어 주기</button>` : ''}</div></section>`;
+    <div class="btns"><button class="btn primary showit">${icon('chat')} 직원에게 보여 주기</button><button class="btn sayit">${icon('speaker')} 읽어 주기</button></div></section>`;
 }
 function showSay(q, r) {
-  const f = showBig(r.vi, `${esc(r.back || q)}<br><span class="sub">${esc(r.pron || '')}</span>`, 'speechSynthesis' in window ? `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>` : '');
-  const b = f.el.querySelector('[data-say]'); if (b) b.onclick = () => speak(r.vi);
+  const f = showBig(r.vi, `${esc(r.back || q)}<br><span class="sub">${esc(r.pron || '')}</span>`, `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>`);
+  voiceButton(f.el.querySelector('[data-say]'), { id: r.id, text: r.vi });
 }
-function speak(vi) { const u = new SpeechSynthesisUtterance(vi); u.lang = 'vi-VN'; const vv = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang)); if (vv) u.voice = vv; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
 async function runSay(q, out) {
   if (!q) return;
   const p = matchPhrase(q);
   const draw = (r, fromCard) => {
     out.innerHTML = sayCard(q, r, fromCard);
     out.querySelector('.showit').onclick = () => (fromCard ? showPhrase(p) : showSay(q, r));
-    const s = out.querySelector('.sayit'); if (s) s.onclick = () => speak(r.vi);
+    voiceButton(out.querySelector('.sayit'), { id: fromCard ? p.id : null, text: r.vi });
   };
   if (p) { draw({ vi: p.vi, pron: p.pr, back: p.ko }, true); showPhrase(p); remember({ key: 'say:' + norm(q), title: p.ko, sub: p.vi, mode: 'say', r: { vi: p.vi, pron: p.pr, back: p.ko } }); return; }
   const c = sayCache()[norm(q)];
@@ -483,16 +483,21 @@ function reopen(h) {
   if (h.mode === 'say') return showSay(h.title, h.r);
   if (h.mode === 'photo') { job = { kind: 'photo', state: 'done', res: h.r, url: '', listeners: new Set() }; location.hash = '#/tools/ask/photo'; return; }
   if (h.mode === 'ask') { location.hash = '#/tools/ask/ask'; setTimeout(() => { const o = document.querySelector('#askout'); if (o) o.innerHTML = `<section class="card askres"><span class="latin">${esc(h.title)}</span><p class="ans">${esc(h.r.answer)}</p></section>`; }, 50); }
-  if (h.mode === 'order') { showBig(h.r.vi, esc(h.r.ko)); }
+  if (h.mode === 'order') showOrder(h.r.vi, h.r.ko, h.r.read);
 }
 
+function showOrder(vi, ko, read) {
+  const f = showBig(vi, esc(ko), `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>`);
+  f.el.classList.add('order');
+  voiceButton(f.el.querySelector('[data-say]'), { text: vi, read: read || vi.replace(/ × (\d+)/g, ' $1') });
+}
 // 메뉴판 → 음식 카드 → 수량 → 주문서
 function renderPhotoResult(box, r, url) {
   const rt = rates();
   const won = (vnd) => vnd > 0 ? `${fmt(vnd)}₫ · 약 ${fmt(Math.round(vnd / rt.vndKrw / 100) * 100)}원` : '';
   if (r.kind !== 'menu' || !r.items.length) {
     const med = r.kind === 'medicine';
-    box.innerHTML = `${url ? `<div class="photoprev small"><img src="${url}" alt="찍은 사진"></div>` : ''}
+    box.innerHTML = `${url ? `<div class="photoprev small"><img src="${url}" alt="찍은 사진" data-zoom data-cap="찍은 사진"></div>` : ''}
       <section class="card askres"><span class="latin">${esc(r.title || '사진 읽기')}</span><p class="ans">${esc(r.meaning || r.note || '잘 안 보여요. 가까이 다시 찍어 주세요.')}</p>
       ${r.todo ? `<p class="todo">${icon('check')} ${esc(r.todo)}</p>` : ''}
       ${med && !/약사|가이드/.test(r.todo) ? `<p class="todo">${icon('alert')} 약은 약사나 가이드에게 꼭 확인해요.</p>` : ''}</section>
@@ -505,7 +510,7 @@ function renderPhotoResult(box, r, url) {
   const food = (it, i) => `<div class="food" data-i="${i}"><div class="grow"><b>${esc(it.ko)}</b><span class="vi" lang="vi">${esc(it.vi)}</span>
       <span class="desc">${esc(it.desc)}</span><span class="tags">${it.price_vnd ? `<em class="price">${won(it.price_vnd)}</em>` : ''}${it.spicy ? '<em class="t hot">매움</em>' : ''}${it.cilantro ? '<em class="t">고수</em>' : ''}${it.seafood ? '<em class="t">해산물</em>' : ''}</span></div>
       <span class="qty"><button data-m="${i}" aria-label="${esc(it.ko)} 빼기">−</button><b id="q${i}">0</b><button data-p="${i}" aria-label="${esc(it.ko)} 더하기">+</button></span></div>`;
-  box.innerHTML = `${url ? `<div class="photoprev small"><img src="${url}" alt="찍은 메뉴판"></div>` : ''}
+  box.innerHTML = `${url ? `<div class="photoprev small"><img src="${url}" alt="찍은 메뉴판" data-zoom data-cap="찍은 메뉴판"></div>` : ''}
     <h1>${esc(r.title || '메뉴판')}</h1>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${r.cut ? `<p class="note">메뉴가 길어서 앞부분만 읽었어요. 나머지는 반씩 나눠 가까이 찍어 주세요.</p>` : ''}
     ${picks.length ? `<h2>부모님 입맛에 맞을 것 ${picks.length}개</h2><div class="foods picks">${picks.map((i) => food(items[i], i)).join('')}</div>` : ''}
     <h2>전체 메뉴 ${items.length}개</h2><div class="foods">${items.map((it, i) => picks.includes(i) ? '' : food(it, i)).join('')}</div>
@@ -532,10 +537,10 @@ function renderPhotoResult(box, r, url) {
     const extra = [opts.cilantro && 'Không cho ngò (rau mùi).', opts.mild && 'Ít cay thôi.', opts.ice && 'Không đá.'].filter(Boolean);
     const vi = `Cho tôi:\n${sel.map(([q, it]) => `${it.vi} × ${q}`).join('\n')}${extra.length ? '\n' + extra.join(' ') : ''}\nCảm ơn!`;
     const ko = `${sel.map(([q, it]) => `${it.ko} ${q}`).join(', ')}${opts.cilantro ? ' · 고수 빼기' : ''}${opts.mild ? ' · 덜 맵게' : ''}${opts.ice ? ' · 얼음 빼기' : ''}`;
-    const f = showBig(vi, esc(ko), 'speechSynthesis' in window ? `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>` : '');
-    f.el.classList.add('order');
-    const b = f.el.querySelector('[data-say]'); if (b) b.onclick = () => speak(vi.replace(/\n/g, '. ').replace(/ × (\d+)/g, ' $1 phần'));
-    remember({ key: 'order:' + Date.now(), title: `주문서 · ${ko}`, sub: '다시 보여 주기', mode: 'order', r: { vi, ko } });
+    // 읽는 문장은 따로: 숫자를 một·hai·ba… 로, 덧붙임은 짧게
+    const read = `Cho tôi ${sel.map(([q, it]) => `${viNum(q)} ${it.vi}`).join(', ')}. ${[opts.cilantro && 'Không cho ngò.', opts.mild && 'Ít cay thôi.', opts.ice && 'Không đá.'].filter(Boolean).join(' ')} Cảm ơn.`.replace(/\s+/g, ' ');
+    showOrder(vi, ko, read);
+    remember({ key: 'order:' + Date.now(), title: `주문서 · ${ko}`, sub: '다시 보여 주기', mode: 'order', r: { vi, ko, read } });
   };
 }
 

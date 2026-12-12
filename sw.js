@@ -1,5 +1,5 @@
 // 오프라인 사전 캐시. index.html 과 data/* 는 네트워크 우선(실패하면 캐시).
-const VERSION = '3375aee26e';
+const VERSION = '51228decd5';
 const CACHE = 'ndg-' + VERSION;
 const FONT = 'ndg-font';
 const FILES = [
@@ -10,6 +10,7 @@ const FILES = [
   'css/more.css',
   'js/app.js',
   'js/art.js',
+  'js/audio.js',
   'js/crypto.js',
   'js/geo.js',
   'js/icons.js',
@@ -25,6 +26,7 @@ const FILES = [
   'js/views/now.js',
   'js/views/sos.js',
   'js/views/tools.js',
+  'js/zoom.js',
   'data/eticket.enc.json',
   'data/geo.json',
   'data/guide.js',
@@ -72,7 +74,105 @@ const FILES = [
   'vendor/map/trip.pmtiles',
   'vendor/maplibre-gl.css',
   'vendor/maplibre-gl.js',
-  'vendor/pmtiles.js'
+  'vendor/pmtiles.js',
+  'audio/say/aircon.mp3',
+  'audio/say/allergy.mp3',
+  'audio/say/ambulance.mp3',
+  'audio/say/bag.mp3',
+  'audio/say/baggage.mp3',
+  'audio/say/bandage.mp3',
+  'audio/say/bigger.mp3',
+  'audio/say/bill.mp3',
+  'audio/say/blanket.mp3',
+  'audio/say/breakfast.mp3',
+  'audio/say/buy.mp3',
+  'audio/say/callguide.mp3',
+  'audio/say/canphoto.mp3',
+  'audio/say/card.mp3',
+  'audio/say/carsick.mp3',
+  'audio/say/cheaper.mp3',
+  'audio/say/checkout.mp3',
+  'audio/say/cilantro.mp3',
+  'audio/say/clean.mp3',
+  'audio/say/cold.mp3',
+  'audio/say/color.mp3',
+  'audio/say/counter.mp3',
+  'audio/say/diarrhea.mp3',
+  'audio/say/discount.mp3',
+  'audio/say/dizzy.mp3',
+  'audio/say/exchange.mp3',
+  'audio/say/far.mp3',
+  'audio/say/fever.mp3',
+  'audio/say/gate.mp3',
+  'audio/say/goaddr.mp3',
+  'audio/say/good.mp3',
+  'audio/say/hard.mp3',
+  'audio/say/havemed.mp3',
+  'audio/say/headache.mp3',
+  'audio/say/hello.mp3',
+  'audio/say/help.mp3',
+  'audio/say/hospital.mp3',
+  'audio/say/howlong.mp3',
+  'audio/say/howmuch.mp3',
+  'audio/say/howtake.mp3',
+  'audio/say/hurt.mp3',
+  'audio/say/index.json',
+  'audio/say/korean.mp3',
+  'audio/say/lesssweet.mp3',
+  'audio/say/look.mp3',
+  'audio/say/lost.mp3',
+  'audio/say/luggage.mp3',
+  'audio/say/menu.mp3',
+  'audio/say/meter.mp3',
+  'audio/say/napkin.mp3',
+  'audio/say/no.mp3',
+  'audio/say/nohot.mp3',
+  'audio/say/noice.mp3',
+  'audio/say/nooil.mp3',
+  'audio/say/nopaper.mp3',
+  'audio/say/nopeanut.mp3',
+  'audio/say/nospicy.mp3',
+  'audio/say/notordered.mp3',
+  'audio/say/notthere.mp3',
+  'audio/say/onemore.mp3',
+  'audio/say/passport.mp3',
+  'audio/say/pharmacy.mp3',
+  'audio/say/phonelost.mp3',
+  'audio/say/photo.mp3',
+  'audio/say/photomore.mp3',
+  'audio/say/police.mp3',
+  'audio/say/pricey.mp3',
+  'audio/say/receipt.mp3',
+  'audio/say/recommend.mp3',
+  'audio/say/roomcard.mp3',
+  'audio/say/shoulder.mp3',
+  'audio/say/sim.mp3',
+  'audio/say/slow.mp3',
+  'audio/say/soft.mp3',
+  'audio/say/sorry.mp3',
+  'audio/say/spoon.mp3',
+  'audio/say/stomach.mp3',
+  'audio/say/stop.mp3',
+  'audio/say/takeaway.mp3',
+  'audio/say/taxi.mp3',
+  'audio/say/thanks.mp3',
+  'audio/say/think.mp3',
+  'audio/say/this.mp3',
+  'audio/say/tip.mp3',
+  'audio/say/tohotel.mp3',
+  'audio/say/toilet.mp3',
+  'audio/say/towel.mp3',
+  'audio/say/two.mp3',
+  'audio/say/waithere.mp3',
+  'audio/say/wake.mp3',
+  'audio/say/warmwater.mp3',
+  'audio/say/water.mp3',
+  'audio/say/water2.mp3',
+  'audio/say/where.mp3',
+  'audio/say/wifi.mp3',
+  'audio/say/writeprice.mp3',
+  'audio/say/yes.mp3',
+  'audio/say/yum.mp3'
 ];
 
 self.addEventListener('install', (e) => {
@@ -99,5 +199,16 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   const path = url.pathname.slice(self.registration.scope.length - location.origin.length);
   if (req.mode === 'navigate' || path === '' || path === 'index.html' || path.startsWith('data/')) { e.respondWith(netFirst(req)); return; }
+  // 아이폰 사파리는 소리 파일을 Range 로 달라고 해요: 저장해 둔 mp3에서 그 부분만 잘라 206으로
+  const range = req.headers.get('range');
+  if (range && path.endsWith('.mp3')) {
+    e.respondWith(caches.match(path, { ignoreSearch: true }).then(async (hit) => {
+      if (!hit) return fetch(req);
+      const buf = await hit.arrayBuffer(); const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+      const start = m[1] ? Number(m[1]) : Math.max(0, buf.byteLength - Number(m[2] || 0)), end = m[1] && m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+      return new Response(buf.slice(start, end + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+    }));
+    return;
+  }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
 });

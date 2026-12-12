@@ -1,0 +1,390 @@
+{
+"aircon": {
+"h": "5d8303ec004e",
+"v": "edge"
+},
+"allergy": {
+"h": "79713c41f795",
+"v": "edge"
+},
+"ambulance": {
+"h": "1a90112ba838",
+"v": "edge"
+},
+"bag": {
+"h": "c7702f82860d",
+"v": "edge"
+},
+"baggage": {
+"h": "7d34d13c0681",
+"v": "edge"
+},
+"bandage": {
+"h": "be298e1d34e6",
+"v": "edge"
+},
+"bigger": {
+"h": "ddcaead4e4a5",
+"v": "edge"
+},
+"bill": {
+"h": "430c650be462",
+"v": "edge"
+},
+"blanket": {
+"h": "0734ab79e28e",
+"v": "edge"
+},
+"breakfast": {
+"h": "375c96a22dfd",
+"v": "edge"
+},
+"buy": {
+"h": "22d02bd06feb",
+"v": "edge"
+},
+"callguide": {
+"h": "d4ac91f0c3d4",
+"v": "edge"
+},
+"canphoto": {
+"h": "5a9a8f9ad94a",
+"v": "edge"
+},
+"card": {
+"h": "95d2f537a2fe",
+"v": "edge"
+},
+"carsick": {
+"h": "4a2fc71e89aa",
+"v": "edge"
+},
+"cheaper": {
+"h": "a81e1b956d5f",
+"v": "edge"
+},
+"checkout": {
+"h": "58ecb4df52da",
+"v": "edge"
+},
+"cilantro": {
+"h": "0656737b3f68",
+"v": "edge2"
+},
+"clean": {
+"h": "fc3aeeccc576",
+"v": "edge"
+},
+"cold": {
+"h": "dfa01c5c104c",
+"v": "edge"
+},
+"color": {
+"h": "6f46d4ead9f1",
+"v": "edge"
+},
+"counter": {
+"h": "5135daa39380",
+"v": "edge"
+},
+"diarrhea": {
+"h": "a99cb69b555d",
+"v": "edge2"
+},
+"discount": {
+"h": "b99d762ba12f",
+"v": "edge"
+},
+"dizzy": {
+"h": "003c500d29f3",
+"v": "edge"
+},
+"exchange": {
+"h": "8871b75bd3bd",
+"v": "edge"
+},
+"far": {
+"h": "6cd55fa7a54b",
+"v": "edge"
+},
+"fever": {
+"h": "991dcffb24fb",
+"v": "edge"
+},
+"gate": {
+"h": "d18c305c5e80",
+"v": "edge"
+},
+"goaddr": {
+"h": "fd29d5428960",
+"v": "edge"
+},
+"good": {
+"h": "24b569fa1283",
+"v": "edge"
+},
+"hard": {
+"h": "1cc3e5ce2ebf",
+"v": "edge2"
+},
+"havemed": {
+"h": "69060142c627",
+"v": "edge"
+},
+"headache": {
+"h": "f119daa77bab",
+"v": "edge"
+},
+"hello": {
+"h": "a5ddbad8d7c8",
+"v": "edge"
+},
+"help": {
+"h": "31d0ea618b88",
+"v": "edge"
+},
+"hospital": {
+"h": "e5f8aa57f491",
+"v": "edge"
+},
+"howlong": {
+"h": "89dd90ad7cae",
+"v": "edge"
+},
+"howmuch": {
+"h": "05daec5d60cc",
+"v": "edge"
+},
+"howtake": {
+"h": "f6fb3ed57040",
+"v": "edge"
+},
+"hurt": {
+"h": "4bc3160d7996",
+"v": "edge"
+},
+"korean": {
+"h": "c6308f11fea9",
+"v": "edge"
+},
+"lesssweet": {
+"h": "843d045630f5",
+"v": "google"
+},
+"look": {
+"h": "451c21e0ddd7",
+"v": "edge"
+},
+"lost": {
+"h": "240c52fd4b49",
+"v": "edge"
+},
+"luggage": {
+"h": "7cb605e93639",
+"v": "edge"
+},
+"menu": {
+"h": "642598190aa7",
+"v": "edge"
+},
+"meter": {
+"h": "ec952687271c",
+"v": "edge2"
+},
+"napkin": {
+"h": "09d1fe615f98",
+"v": "edge2"
+},
+"no": {
+"h": "62a13b410973",
+"v": "edge"
+},
+"nohot": {
+"h": "81d4d0586854",
+"v": "edge"
+},
+"noice": {
+"h": "29c330b0c222",
+"v": "edge"
+},
+"nooil": {
+"h": "ced271b9df22",
+"v": "edge"
+},
+"nopaper": {
+"h": "9349d5a76c97",
+"v": "edge"
+},
+"nopeanut": {
+"h": "d743ae79efa4",
+"v": "edge"
+},
+"nospicy": {
+"h": "d717d201dac8",
+"v": "edge"
+},
+"notordered": {
+"h": "af082a88b7b1",
+"v": "edge"
+},
+"notthere": {
+"h": "3fc42731d2ff",
+"v": "edge2"
+},
+"onemore": {
+"h": "c12ebc8c14b5",
+"v": "edge"
+},
+"passport": {
+"h": "f995beeb95eb",
+"v": "edge"
+},
+"pharmacy": {
+"h": "2e7e1d1b3c5f",
+"v": "edge"
+},
+"phonelost": {
+"h": "22169f4e2a38",
+"v": "edge"
+},
+"photo": {
+"h": "736a11bc5fd0",
+"v": "edge"
+},
+"photomore": {
+"h": "00063aeff0c1",
+"v": "edge"
+},
+"police": {
+"h": "8b6106afa011",
+"v": "edge"
+},
+"pricey": {
+"h": "7dab522fcbd4",
+"v": "edge"
+},
+"receipt": {
+"h": "c9e285c4ce96",
+"v": "edge2"
+},
+"recommend": {
+"h": "ead4d230e77e",
+"v": "edge"
+},
+"roomcard": {
+"h": "2498940a4b12",
+"v": "edge2"
+},
+"shoulder": {
+"h": "7c610171ae9d",
+"v": "edge2"
+},
+"sim": {
+"h": "f40acee1e7c7",
+"v": "edge"
+},
+"slow": {
+"h": "a904ec698a0b",
+"v": "edge"
+},
+"soft": {
+"h": "0ae2d3416a63",
+"v": "edge"
+},
+"sorry": {
+"h": "39266440cc20",
+"v": "edge"
+},
+"spoon": {
+"h": "5a84a7ca0cee",
+"v": "edge2"
+},
+"stomach": {
+"h": "cee83326127f",
+"v": "edge"
+},
+"stop": {
+"h": "a9df2198a90d",
+"v": "edge"
+},
+"takeaway": {
+"h": "80060bb8f0c2",
+"v": "edge2"
+},
+"taxi": {
+"h": "e64ec1871082",
+"v": "edge"
+},
+"thanks": {
+"h": "bc71991fe6a2",
+"v": "edge"
+},
+"think": {
+"h": "e2a144d33938",
+"v": "edge"
+},
+"this": {
+"h": "8a2f1237f090",
+"v": "edge"
+},
+"tip": {
+"h": "f71516af124c",
+"v": "edge"
+},
+"tohotel": {
+"h": "c5f6605f34a3",
+"v": "edge"
+},
+"toilet": {
+"h": "4d0f51d90e01",
+"v": "edge"
+},
+"towel": {
+"h": "7eb240505513",
+"v": "edge"
+},
+"two": {
+"h": "9d40c5a75b72",
+"v": "edge"
+},
+"waithere": {
+"h": "dcd61947cd3e",
+"v": "edge"
+},
+"wake": {
+"h": "e317337a7beb",
+"v": "edge"
+},
+"warmwater": {
+"h": "6d897450f439",
+"v": "edge"
+},
+"water": {
+"h": "70e25e58c862",
+"v": "edge"
+},
+"water2": {
+"h": "59dec03418eb",
+"v": "edge"
+},
+"where": {
+"h": "842591c89c49",
+"v": "edge"
+},
+"wifi": {
+"h": "3130fc634939",
+"v": "edge"
+},
+"writeprice": {
+"h": "aff95bde5446",
+"v": "edge"
+},
+"yes": {
+"h": "ff7039e1039a",
+"v": "edge"
+},
+"yum": {
+"h": "c480d2388f99",
+"v": "edge"
+}
+}

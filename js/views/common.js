@@ -1,6 +1,7 @@
 // 여러 화면이 같이 쓰는 도구: 도구 버튼, 30초 점검, 메모 칸, 보여 주기, QR.
 import { TRIP } from '../../data/trip.js';
 import { icon } from '../icons.js';
+import { voiceButton } from '../audio.js';
 import * as store from '../store.js';
 import { esc, sheet, showFull, toast, mapLink, telHref, shareText, fmt, onClick, fitText } from '../ui.js';
 import { allFiles, putFile, getFile, delFile, shrink } from '../idb.js';
@@ -98,19 +99,10 @@ export function findPhrase(id) {
   for (const c of TRIP.phrases) { const p = c.items.find((x) => x.id === id); if (p) return p; }
   return null;
 }
-let viVoice;
-function voice() {
-  if (!('speechSynthesis' in window)) return null;
-  if (viVoice !== undefined && viVoice) return viVoice;
-  viVoice = speechSynthesis.getVoices().find((v) => /^vi/i.test(v.lang)) || null;
-  return viVoice;
-}
-if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { viVoice = undefined; voice(); };
 export function showPhrase(p) {
-  const v = voice();
-  const f = showBig(p.vi, `${esc(p.ko)}<br><span class="sub">${esc(p.pr)}</span>`, v ? `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>` : '');
-  const b = f.el.querySelector('[data-say]');
-  if (b) b.onclick = () => { const u = new SpeechSynthesisUtterance(p.vi); u.voice = v; u.lang = v.lang; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+  const f = showBig(p.vi, `${esc(p.ko)}<br><span class="sub">${esc(p.pr)}</span>`, `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>`);
+  voiceButton(f.el.querySelector('[data-say]'), { id: p.id, text: p.vi });
+  return f;
 }
 // 상대에게 내미는 화면: 베트남어를 화면 폭·높이에 맞춰 가능한 한 크게, 뜻은 아래 작게.
 export function showBig(vi, sub, btns = '') {
@@ -222,8 +214,14 @@ export const photoCredit = (key) => (credits || []).find((c) => c.key === key);
 export function photo(place) {
   const cr = place.photo && photoCredit(place.photo);
   const city = place.city || 'sea';
-  if (cr) return `<figure class="photo city-${city}"><img src="assets/photos/${cr.file || place.photo + '.jpg'}" alt="${esc(place.name)}" loading="lazy"><figcaption class="cap">${esc(cr.author)} · ${esc(cr.license)}</figcaption></figure>`;
+  if (cr) return `<figure class="photo zoomable city-${city}">${zimg(`assets/photos/${cr.file || place.photo + '.jpg'}`, place.name, cr)}<figcaption class="cap">${esc(cr.author)} · ${esc(cr.license)}</figcaption></figure>`;
   return `<figure class="photo city-${city}"><div class="tile">${tilePattern()}<span class="latin" style="opacity:.8">${esc(place.kind || '')}</span><b lang="vi">${esc(place.vi || place.name)}</b></div></figure>`;
+}
+// 누르면 크게 보는 사진. cr: 출처(credits.json 한 줄). 크게 볼 때는 위키미디어에서 긴 변 1600px 사진을 받아요(인터넷 있을 때만).
+export function zimg(src, cap, cr, cls = '') {
+  const big = cr?.title && /commons\.wikimedia\.org/.test(cr.source || '') ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(cr.title.replace(/ /g, '_'))}?width=1600` : '';
+  const credit = cr ? `${cr.author || ''} · ${cr.license || ''}${cr.source ? ' · ' + (cr.source.includes('wikimedia') ? '위키미디어 공용' : cr.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) : ''}` : '';
+  return `<img src="${src}" alt="${esc(cap)}" loading="lazy" data-zoom data-cap="${esc(cap)}" data-credit="${esc(credit)}"${big ? ` data-big="${big}"` : ''}${cls ? ` class="${cls}"` : ''}><span class="zhint" aria-hidden="true">${icon('zoom')}</span>`;
 }
 function tilePattern() {
   let p = '';

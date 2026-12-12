@@ -6,6 +6,7 @@ import { esc, toast, sheet, closeOverlays, overlayOpen } from './ui.js';
 import { stopMaps } from './map.js';
 import { contour } from './art.js';
 import { renderNow } from './views/now.js';
+import { initZoom } from './zoom.js';
 import { renderDays, renderPlace } from './views/days.js';
 import { renderTools } from './views/tools.js';
 import { renderBook } from './views/book.js';
@@ -35,7 +36,7 @@ function shell() {
   const kakao = /KAKAOTALK/i.test(navigator.userAgent);
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   document.getElementById('root').innerHTML = `
-    ${kakao ? `<div class="banner" role="note"><b>카카오톡 안에서 열렸어요. 다른 브라우저로 열어 주세요</b>${ios ? TRIP.kakao.ios : TRIP.kakao.android}<br>그래야 홈 화면에 추가하고 인터넷 없이도 쓸 수 있어요.</div>` : ''}
+    ${kakao ? `<div class="banner" role="note"><b>카카오톡 안에서 열렸어요. 다른 브라우저로 열어 주세요</b><a class="btn primary block kakaobtn" href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href.split('#')[0])}">${icon('ext')} ${ios ? '사파리로 열기' : '크롬으로 열기'}</a>${ios ? TRIP.kakao.ios : TRIP.kakao.android}<br>그래야 마이크·내 위치·홈 화면 추가가 되고 인터넷 없이도 쓸 수 있어요.</div>` : ''}
     <header class="topbar">
       <a class="title" href="#/" style="text-decoration:none;color:inherit">나트랑·달랏 가족여행<small id="greet">12.13 – 12.17</small></a>
       <button class="iconbtn" id="bigbtn" aria-pressed="${store.get('big', false)}" aria-label="큰 글씨">${store.get('big', false) ? '가+' : '가'}</button>
@@ -96,12 +97,20 @@ async function loadBundle() {
   const r = await fetch('data/private.enc.json', { cache: 'no-cache' });
   return r.json();
 }
+// 카카오톡 안 브라우저면 크롬(사파리)으로 여는 큰 버튼
+function kakaoOut() {
+  if (!/KAKAOTALK/i.test(navigator.userAgent)) return '';
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  return `<a class="btn primary block kakaobtn" href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href.split('#')[0])}">${icon('ext')} ${ios ? '사파리로 열기' : '크롬으로 열기'}</a>
+    <p class="sub" style="color:#fff;opacity:.85;margin:0 0 14px">카카오톡 안에서는 마이크·내 위치·홈 화면 추가가 잘 안 돼요.</p>`;
+}
 function lockScreen(bundle) {
   return new Promise((resolve) => {
     const el = document.createElement('div');
     el.className = 'lock';
     el.innerHTML = `${contour()}
       <div class="inner">
+        ${kakaoOut()}
         <div class="latin" style="opacity:.7">CJJ ${icon('plane')} CXR · TW045</div>
         <h1 style="margin-top:14px">우리 가족 나트랑·달랏</h1>
         <div class="when">12.13 – 12.17</div>
@@ -204,6 +213,7 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); wind
 // ---------- 시작 ----------
 async function boot() {
   shell();
+  initZoom();
   let bundle = null;
   try { bundle = await loadBundle(); } catch { /* 오프라인이고 캐시도 없을 때 */ }
   const saved = store.get('pin', null);
