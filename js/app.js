@@ -2,7 +2,7 @@ import { TRIP } from '../data/trip.js';
 import { icon } from './icons.js';
 import * as store from './store.js';
 import { openBundle } from './crypto.js';
-import { esc, toast, sheet } from './ui.js';
+import { esc, toast, sheet, closeOverlays } from './ui.js';
 import { contour } from './art.js';
 import { renderNow } from './views/now.js';
 import { renderDays, renderPlace } from './views/days.js';
@@ -62,6 +62,7 @@ export function greet() {
 
 // ---------- 라우터 ----------
 function route() {
+  closeOverlays();
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [tab = '', a, b] = parts;
   document.querySelectorAll('.tabs a').forEach((el) => {

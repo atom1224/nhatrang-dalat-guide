@@ -70,22 +70,23 @@ export function dayArt(n, label = '') {
 // 경로 지도(개략도): 청주 → 깜란 → 나트랑 ↔ 달랏
 export function routeMap(active = 0) {
   const on = (n) => (active === n ? 1 : .35);
-  return `<svg viewBox="0 0 340 210" class="section-svg" role="img" aria-label="경로: 청주에서 깜란 공항, 나트랑, 달랏을 거쳐 다시 깜란에서 청주로">
-    <rect width="340" height="210" rx="14" fill="var(--surface)"/>
-    <path d="M300 168 Q 286 120 262 96 Q 250 70 266 40" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <path d="M70 26 C 140 10, 230 30, 248 128" stroke="var(--lantern-400)" stroke-width="2" stroke-dasharray="5 6" fill="none" opacity="${active <= 1 || active === 5 ? 1 : .5}"/>
-    <path d="M248 128 L 238 102" stroke="var(--sea-500)" stroke-width="4" stroke-linecap="round" opacity="${on(2) > .5 || active === 1 ? 1 : .5}"/>
-    <path d="M238 102 C 200 120, 150 96, 112 118" stroke="var(--lantern-400)" stroke-width="4" stroke-linecap="round" fill="none" opacity="${active === 3 || active === 4 ? 1 : .5}"/>
+  // 청주는 나트랑의 북동쪽: 오른쪽 위. 비행선은 바다 쪽(해안선 동쪽)으로만 지나가요.
+  return `<svg viewBox="0 0 340 220" class="section-svg" role="img" aria-label="경로: 북동쪽 청주에서 깜란 공항으로 날아가, 나트랑과 달랏을 거쳐 다시 깜란에서 청주로">
+    <rect width="340" height="220" rx="14" fill="var(--surface)"/>
+    <path d="M246 214 Q 240 178 230 150 Q 214 122 220 96 Q 228 62 210 22" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M304 30 C 318 84, 300 140, 236 150" stroke="var(--lantern-400)" stroke-width="2" stroke-dasharray="5 6" fill="none" opacity="${active <= 1 || active === 5 ? 1 : .5}"/>
+    <path d="M232 150 L 222 118" stroke="var(--sea-500)" stroke-width="4" stroke-linecap="round" opacity="${on(2) > .5 || active === 1 ? 1 : .5}"/>
+    <path d="M222 118 C 184 142, 140 118, 96 148" stroke="var(--lantern-400)" stroke-width="4" stroke-linecap="round" fill="none" opacity="${active === 3 || active === 4 ? 1 : .5}"/>
     <g font-family="inherit">
-      <circle cx="70" cy="26" r="7" fill="var(--lantern-400)"/><text x="82" y="30" font-size="12" font-weight="700" fill="var(--ink)">청주 CJJ</text>
-      <circle cx="248" cy="128" r="6" fill="var(--surface)" stroke="var(--lantern-700)" stroke-width="3"/><text x="226" y="152" font-size="11" fill="var(--ink-2)">깜란 CXR</text>
-      <circle cx="238" cy="102" r="9" fill="var(--sea-500)" opacity="${active === 2 || active === 4 ? 1 : .75}"/><text x="196" y="88" font-size="13" font-weight="800" fill="var(--ink)">나트랑</text>
-      <circle cx="112" cy="118" r="9" fill="var(--pine-500)" opacity="${active === 3 ? 1 : .75}"/><text x="88" y="146" font-size="13" font-weight="800" fill="var(--ink)">달랏</text>
-      <text x="112" y="160" font-size="10" fill="var(--ink-2)">해발 약 1,500m</text>
-      <text x="160" y="124" font-size="10" fill="var(--ink-2)">버스 약 3시간 30분</text>
-      <text x="168" y="52" font-size="10" fill="var(--ink-2)">비행 약 5시간 20분</text>
+      <circle cx="304" cy="30" r="7" fill="var(--lantern-400)"/><text x="292" y="34" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">청주 CJJ</text>
+      <text x="296" y="74" text-anchor="end" font-size="10" fill="var(--ink-2)">비행 약</text><text x="296" y="87" text-anchor="end" font-size="10" fill="var(--ink-2)">5시간 20분</text>
+      <circle cx="232" cy="150" r="6" fill="var(--surface)" stroke="var(--lantern-700)" stroke-width="3"/><text x="244" y="176" font-size="11" fill="var(--ink-2)">깜란 CXR</text>
+      <circle cx="222" cy="118" r="9" fill="var(--sea-500)" opacity="${active === 2 || active === 4 ? 1 : .75}"/><text x="206" y="100" text-anchor="end" font-size="13" font-weight="800" fill="var(--ink)">나트랑</text>
+      <circle cx="96" cy="148" r="9" fill="var(--pine-500)" opacity="${active === 3 ? 1 : .75}"/><text x="72" y="176" font-size="13" font-weight="800" fill="var(--ink)">달랏</text>
+      <text x="72" y="190" font-size="10" fill="var(--ink-2)">해발 약 1,500m</text>
+      <text x="112" y="158" font-size="10" fill="var(--ink-2)">버스 약 3시간 30분</text>
     </g>
-    <text x="16" y="198" font-size="9" fill="var(--ink-3)">개략도 · 축척과 방향은 대략이에요</text>
+    <text x="16" y="208" font-size="9" fill="var(--ink-3)">개략도 · 축척과 방향은 대략이에요</text>
   </svg>`;
 }
 

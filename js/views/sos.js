@@ -4,7 +4,7 @@ import { icon } from '../icons.js';
 import * as store from '../store.js';
 import { esc, telHref, mapLink, toast } from '../ui.js';
 import { app, roleInfo } from '../app.js';
-import { memo, wireTools } from './common.js';
+import { memo, wireTools, showBig } from './common.js';
 
 function guide() {
   const g = app.priv?.guide || {};
@@ -81,6 +81,10 @@ function taxi(v) {
   const h = hotelNow();
   const ht = app.priv?.hotels || {};
   v.innerHTML = `<a class="back" href="#/sos">${icon('left')} 비상</a><h1>택시 기사에게 보여 주기</h1><p class="lead">화면을 그대로 보여 주세요.</p>
-    ${['nhatrang', 'dalat'].map((k) => { const x = ht[k] || {}; return `<section class="taxi" style="margin-bottom:12px"><span class="latin muted">${k === 'nhatrang' ? 'NHA TRANG' : 'ĐÀ LẠT'}</span><p lang="vi" style="margin:4px 0 0">Cho tôi đến khách sạn này.</p><div class="vi">${x.name ? esc(x.nameVi || x.name) : '<span class="pending">확정서를 받으면 채워져요</span>'}</div>${x.address ? `<div class="addr" lang="vi">${esc(x.address)}</div>` : ''}${x.phone ? `<p class="sub tnum" style="margin-top:8px">${esc(x.phone)}</p>` : ''}${x.address ? `<a class="btn small" href="${mapLink((x.nameVi || x.name) + ' ' + x.address)}" target="_blank" rel="noopener" style="margin-top:8px">${icon('pin')} 지도</a>` : ''}</section>`; }).join('')}
+    ${['nhatrang', 'dalat'].map((k) => { const x = ht[k] || {}; return `<section class="taxi" style="margin-bottom:12px"><span class="latin muted">${k === 'nhatrang' ? 'NHA TRANG' : 'ĐÀ LẠT'}</span><p lang="vi" style="margin:4px 0 0">Cho tôi đến khách sạn này.</p><div class="vi">${x.name ? esc(x.nameVi || x.name) : '<span class="pending">확정서를 받으면 채워져요</span>'}</div>${x.address ? `<div class="addr" lang="vi">${esc(x.address)}</div>` : ''}${x.phone ? `<p class="sub tnum" style="margin-top:8px">${esc(x.phone)}</p>` : ''}<div class="btns">${x.name ? `<button class="btn small primary" data-big="${k}">${icon('ext')} 화면 가득 보기</button>` : ''}${x.address ? `<a class="btn small" href="${mapLink((x.nameVi || x.name) + ' ' + x.address)}" target="_blank" rel="noopener">${icon('pin')} 지도</a>` : ''}</div></section>`; }).join('')}
     <p class="sub">이 호텔로 가 주세요 = Cho tôi đến khách sạn này (쪼 또이 덴 칵 싼 나이)</p>`;
+  v.querySelectorAll('[data-big]').forEach((b) => b.onclick = () => {
+    const x = ht[b.dataset.big];
+    showBig(`${x.nameVi || x.name}\n${x.address || ''}`, `이 호텔로 가 주세요 · Cho tôi đến khách sạn này${x.phone ? `<br><span class="sub">${esc(x.phone)}</span>` : ''}`);
+  });
 }

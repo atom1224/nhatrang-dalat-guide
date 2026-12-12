@@ -1,7 +1,7 @@
 import { TRIP } from '../../data/trip.js';
 import { icon } from '../icons.js';
 import * as store from '../store.js';
-import { esc, fmt, toast, sheet, onClick } from '../ui.js';
+import { esc, fmt, toast, sheet, onClick, showFull } from '../ui.js';
 import { now, dayIndex } from '../time.js';
 import { allFiles, putFile, delFile, shrink } from '../idb.js';
 import { MEMO, memoCard, wireTools, phraseRow, showPhrase, findPhrase, stampFx, showQR } from './common.js';
@@ -133,10 +133,7 @@ async function docs(v) {
     const w = e.target.closest('[data-view]');
     if (w) {
       const f = byId[w.dataset.view];
-      const el = document.createElement('div'); el.className = 'show qrshow fade';
-      el.innerHTML = `<div class="row"><b class="grow">${esc(f.name)}</b><button class="iconbtn" data-x>${icon('x')} 닫기</button></div><div class="qrwrap"><img src="${URL.createObjectURL(f.blob)}" alt="${esc(f.name)}"></div>`;
-      el.querySelector('[data-x]').onclick = () => el.remove();
-      document.body.appendChild(el);
+      showFull(`<b>${esc(f.name)}</b><div class="qrwrap"><img src="${URL.createObjectURL(f.blob)}" alt="${esc(f.name)}"></div>`, { cls: 'qrshow' });
     }
   });
 }

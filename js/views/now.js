@@ -1,7 +1,7 @@
 import { TRIP } from '../../data/trip.js';
 import { icon } from '../icons.js';
 import * as store from '../store.js';
-import { esc, pad } from '../ui.js';
+import { esc, pad, sheet } from '../ui.js';
 import { now, dayIndex, clockKR, clockVN, left, dday, hhmm, testing } from '../time.js';
 import { dayArt, routeMap } from '../art.js';
 import { app, roleInfo, askRole } from '../app.js';
@@ -10,15 +10,47 @@ import { boardingPass } from './book.js';
 
 const tzOf = (iso) => (iso.endsWith('+07:00') ? 'Asia/Ho_Chi_Minh' : 'Asia/Seoul');
 // ---------- 순간 엔진 ----------
+// 관광일엔 시각이 없어서, 일정 순서와 식사를 닻으로 붙인 대략의 때(band)를 따라가요.
+export const BANDS = ['아침', '오전', '점심', '오후', '저녁', '밤'];
+export function bandRank(t = now()) {
+  const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(t).split(':').map(Number);
+  const x = (h % 24) * 60 + m;
+  if (x < 180) return 5;      // 00:00–03:00 전날 밤
+  if (x < 540) return 0;      // ~09:00 아침
+  if (x < 690) return 1;      // ~11:30 오전
+  if (x < 810) return 2;      // ~13:30 점심
+  if (x < 1050) return 3;     // ~17:30 오후
+  if (x < 1230) return 4;     // ~20:30 저녁
+  return 5;                   // 밤
+}
 export function momentIndex(day, t = now()) {
   const list = TRIP.moments[day] || [];
-  let auto = 0;
-  list.forEach((m, i) => { if (m.at && new Date(m.at) <= t) auto = i; });
-  const prog = store.get('prog', {});
-  const mi = list.findIndex((m) => m.id === prog[day]);
-  return { idx: Math.min(Math.max(auto, mi), list.length - 1), auto, list };
+  let atIdx = 0;
+  list.forEach((m, i) => { if (m.at && new Date(m.at) <= t) atIdx = i; });
+  const nowR = bandRank(t);
+  let bandIdx = 0, bestR = -1;
+  list.forEach((m, i) => { const r = BANDS.indexOf(m.band); if (r >= 0 && r <= nowR && r > bestR) { bestR = r; bandIdx = i; } });
+  const auto = Math.max(atIdx, bandIdx);
+  let p = store.get('prog', {})[day];
+  if (typeof p === 'string') p = { id: p, r: -1 };
+  const mi = p ? list.findIndex((m) => m.id === p.id) : -1;
+  // 같은 때에 손으로 고른 건 존중하고, 때가 지나면 그 때의 첫 순간으로 옮겨요.
+  let idx = mi >= 0 && p.r >= nowR ? mi : Math.max(auto, mi);
+  idx = Math.min(Math.max(idx, 0), list.length - 1);
+  const byBand = idx === bandIdx && bandIdx > 0 && bandIdx > atIdx && mi < bandIdx;
+  return { idx, auto, list, byBand };
 }
-function setProg(day, id) { const p = store.get('prog', {}); p[day] = id; store.set('prog', p); }
+function setProg(day, id) { const p = store.get('prog', {}); p[day] = { id, r: bandRank() }; store.set('prog', p); }
+
+// 오늘의 순간 목록: 어떤 순간이든 두 번 안에
+function openMomentList(day, idx, list, v) {
+  const s = sheet(`<h1>오늘의 순간</h1><p class="lead">고르면 바로 그 순간으로 가요.</p>
+    <div class="memolist">${list.map((x, i) => `<button class="memo-row ${i === idx ? 'curpick' : ''}" data-pick="${i}"><span class="latin muted tnum" style="width:2.2em">${i + 1}</span><span class="grow"><b>${esc(x.title)}</b><span class="sub">${x.at ? hhmm(x.at, tzOf(x.at)) : x.band ? x.band + ' 무렵' : ''}${i === idx ? ' · 지금' : i < idx ? ' · 지남' : ''}</span></span>${i === idx ? icon('check') : ''}</button>`).join('')}</div>`, { label: '오늘의 순간' });
+  s.el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pick]'); if (!b) return;
+    setProg(day, list[Number(b.dataset.pick)].id); s.close(); renderNow(v); window.scrollTo({ top: 0 });
+  });
+}
 
 // ---------- 날씨 ----------
 const WX_TTL = 3 * 3600 * 1000;
@@ -49,7 +81,7 @@ export function wxCard(key, el, dateISO) {
 export function renderNow(v) {
   const t = now();
   const day = dayIndex(t);
-  const { idx, auto, list } = momentIndex(day, t);
+  const { idx, auto, list, byBand } = momentIndex(day, t);
   const m = list[idx];
   const next = list[idx + 1];
   const dInfo = TRIP.days.find((d) => d.n === day);
@@ -80,8 +112,9 @@ export function renderNow(v) {
 
   const card = `
     <section class="nowcard city-${city}" aria-live="polite">
-      <div class="row"><span class="latin grow">지금 · ${idx + 1} / ${list.length}${m.at ? ` · ${hhmm(m.at, tzOf(m.at))}` : ''}</span></div>
+      <div class="row"><span class="latin grow">지금 · ${idx + 1} / ${list.length}${m.at ? ` · ${hhmm(m.at, tzOf(m.at))}` : m.band ? ` · ${m.band} 무렵` : ''}</span></div>
       <h2>${esc(m.title)}</h2>
+      ${byBand ? `<p class="bandnote">${esc(m.band)} 무렵이라 이 순간을 보여 드려요 · 순서는 가이드 일정에 따라 다를 수 있어요</p>` : ''}
       <p class="line">${esc(m.line)}</p>
       ${personal ? `<p class="personal">${esc(personalPrefix(r))}${esc(personal)}</p>` : ''}
       ${m.flight ? flightLine(TRIP.flights.find((f) => f.id === m.flight), t) : ''}
@@ -89,17 +122,17 @@ export function renderNow(v) {
       ${memoInline}
       ${timeLine}
       ${tools[0] ? `<div class="primary-tool">${toolBtn(tools[0], 'incard')}</div>` : ''}
-      <div class="prog" aria-hidden="true">${list.map((_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}"></i>`).join('')}</div>
+      <button class="prog" id="progBtn" aria-label="오늘의 순간 목록 열기">${list.map((_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}"></i>`).join('')}<span class="proglabel">전체 ${icon('down')}</span></button>
       <div class="btns">
         ${idx < list.length - 1 ? `<button class="btn" id="nextBtn">${icon('check')} ${day === 0 ? '했어요 · 다음' : '다음으로'}</button>` : ''}
-        ${idx > auto && idx > 0 ? `<button class="btn ghost" id="prevBtn">${icon('left')} 이전</button>` : ''}
+        ${idx > 0 ? `<button class="btn ghost" id="prevBtn">${icon('left')} 이전</button>` : ''}
       </div>
     </section>`;
 
   const toolRow = tools.length > 1 ? `<div class="toolrow">${tools.slice(1).map((x) => toolBtn(x)).join('')}</div>` : '';
   const tips = m.tips?.length ? `<details class="acc"><summary>${icon('info')} 알아 두면 좋은 것 ${m.tips.length}가지 ${icon('down', 'chev')}</summary><div class="in"><ul class="dots">${m.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : '';
   const nextCard = next ? `<button class="nextcard" id="peek"><span class="latin muted">다음</span><span class="grow"><b>${esc(next.title)}</b>${next.at ? `<span class="sub">${hhmm(next.at, tzOf(next.at))} · ${left(new Date(next.at) - t)}</span>` : `<span class="sub">${esc(next.line.slice(0, 40))}…</span>`}</span>${icon('right')}</button>` : '';
-  const past = idx > 0 ? `<details class="acc"><summary>지난 순간 ${idx}개 ${icon('down', 'chev')}</summary><div class="in"><ol>${list.slice(0, idx).map((x) => `<li class="muted">${esc(x.title)}</li>`).join('')}</ol></div></details>` : '';
+  const past = idx > 0 ? `<details class="acc"><summary>지난 순간 ${idx}개 ${icon('down', 'chev')}</summary><div class="in"><div class="memolist">${list.slice(0, idx).map((x, i) => `<button class="memo-row" data-back="${i}"><span class="grow"><b class="muted">${esc(x.title)}</b></span><span class="sub">돌아가기</span></button>`).join('')}</div></div></details>` : '';
 
   let extra = '';
   if (day === 0) extra = preTrip();
@@ -117,6 +150,8 @@ export function renderNow(v) {
     setProg(day, list[idx + 1].id);
     setTimeout(() => { renderNow(v); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 380);
   };
+  const pg = v.querySelector('#progBtn'); if (pg) pg.onclick = () => openMomentList(day, idx, list, v);
+  v.querySelectorAll('[data-back]').forEach((b) => b.onclick = () => { setProg(day, list[Number(b.dataset.back)].id); renderNow(v); window.scrollTo({ top: 0 }); });
   const pb = v.querySelector('#prevBtn');
   if (pb) pb.onclick = () => { setProg(day, list[idx - 1].id); renderNow(v); };
   const pk = v.querySelector('#peek');

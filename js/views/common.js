@@ -2,7 +2,7 @@
 import { TRIP } from '../../data/trip.js';
 import { icon } from '../icons.js';
 import * as store from '../store.js';
-import { esc, sheet, showFull, toast, mapLink, telHref, shareText, fmt, onClick } from '../ui.js';
+import { esc, sheet, showFull, toast, mapLink, telHref, shareText, fmt, onClick, fitText } from '../ui.js';
 import { allFiles, putFile, getFile, delFile, shrink } from '../idb.js';
 
 // ---------- 메모 ----------
@@ -107,10 +107,20 @@ function voice() {
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { viVoice = undefined; voice(); };
 export function showPhrase(p) {
   const v = voice();
-  const f = showFull(`<div class="big"><div class="vi" lang="vi">${esc(p.vi)}</div><div class="ko">${esc(p.ko)}<br><span class="sub">${esc(p.pr)}</span></div></div>
-    <div class="btns">${v ? `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>` : ''}<button class="btn" data-close>닫기</button></div>`);
+  const f = showBig(p.vi, `${esc(p.ko)}<br><span class="sub">${esc(p.pr)}</span>`, v ? `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>` : '');
   const b = f.el.querySelector('[data-say]');
   if (b) b.onclick = () => { const u = new SpeechSynthesisUtterance(p.vi); u.voice = v; u.lang = v.lang; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+}
+// 상대에게 내미는 화면: 베트남어를 화면 폭·높이에 맞춰 가능한 한 크게, 뜻은 아래 작게.
+export function showBig(vi, sub, btns = '') {
+  const f = showFull(`<div class="big"><div class="vibox"><div class="vi" lang="vi">${esc(vi)}</div></div><div class="ko">${sub}</div></div>
+    ${btns ? `<div class="btns">${btns}</div>` : ''}`, { cls: 'showbig' });
+  const box = f.el.querySelector('.vibox'), t = f.el.querySelector('.vi');
+  const fit = () => { if (!document.body.contains(f.el)) { removeEventListener('resize', fit); return; } fitText(t, box, { max: 200, min: 24 }); };
+  requestAnimationFrame(fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+  return f;
 }
 // 한 묶음을 시트로(마사지 세기 카드 등)
 export function openPhraseSet(key) {
