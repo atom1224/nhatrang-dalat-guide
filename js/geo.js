@@ -2,6 +2,7 @@
 import { TRIP } from '../data/trip.js';
 import { app } from './app.js';
 import * as store from './store.js';
+import { legMin } from './map.js';
 
 let gp = null;
 export function loadGeo() {
@@ -41,7 +42,8 @@ export function dayPlan(g, n) {
     const road = id === 'bus-up' || id === 'bus-down';
     const n2 = hotel || win ? 0 : ++num;
     const name = hotel ? (app.priv?.hotels?.[id === 'hotel-nt' ? 'nhatrang' : 'dalat']?.name || p.name) : p.name;
-    return { id, p, pt, n: n2, name, hotel, win, road, city: p.city || d.city, icon: hotel ? 'bed' : id.startsWith('cxr') || id === 'cjj' ? 'plane' : ICON[p.kind] || null, done: !!stamps[id] };
+    const short = hotel ? '호텔' : id.startsWith('cxr') ? '깜란 공항' : p.name.replace(/^(점심|저녁) · /, '').split(' · ')[0].replace(/\s*\(.*?\)/g, '').replace(/ → /, '→');
+    return { id, p, pt, n: n2, name, short, hotel, win, road, city: p.city || d.city, icon: hotel ? 'bed' : id.startsWith('cxr') || id === 'cjj' ? 'plane' : ICON[p.kind] || null, done: !!stamps[id] };
   }).filter(Boolean);
   // 구간: 좌표가 있는 정차끼리(차창·길 자체는 빼고) 이어요.
   const seq = stops.filter((s) => s.pt && !s.win && !s.road);
@@ -53,8 +55,8 @@ export function dayPlan(g, n) {
     if (!L) continue;
     a.next = { to: b, ...L };
     b.prev = { from: a, ...L };
-    if (!L.agency) total += L.s;
-    lines.push({ coords: L.g, mid: L.g[Math.floor(L.g.length * (L.agency ? 0.22 : 0.5))], s: L.s, d: L.d, from: a.id, to: b.id, agency: L.agency });
+    if (!L.agency) total += legMin(L);
+    lines.push({ coords: L.g, mid: L.g[Math.floor(L.g.length * (L.agency ? 0.22 : 0.5))], s: L.s, d: L.d, m: legMin(L), from: a.id, to: b.id, agency: L.agency });
   }
   const next = stops.find((s) => !s.done && !s.hotel && !s.win && !s.road && s.n);
   return { d, stops, lines, total, next };

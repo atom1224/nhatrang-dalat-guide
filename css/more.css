@@ -218,7 +218,7 @@ a.linkcard.rowlink{flex-direction:row;align-items:center;gap:12px}
 .mapbar .chip,.mapbar .btn{pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .mapbar .chip{background:#fff;color:#14201B;border:1px solid #DDE4E0;min-height:36px;font-weight:700;cursor:pointer}
 .mebtn{background:#fff;color:#14201B}
-.pin{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--city);color:#fff;display:grid;place-items:center;font:800 14px/1 inherit;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer;padding:0}
+.pin{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--city);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer;padding:0}
 .pin svg{width:16px;height:16px}
 .pin.hotel{background:#14201B}
 .pin.win{width:16px;height:16px;border-width:2px;background:#fff;border-color:var(--city)}
@@ -228,7 +228,7 @@ a.linkcard.rowlink{flex-direction:row;align-items:center;gap:12px}
 .pin.next::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--city);animation:ring 1.8s ease-out infinite}
 @keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pin.next::after{animation:none}}
-.legtag{background:#fff;color:#7A4A05;border:1.5px solid #F0A83A;border-radius:999px;padding:2px 7px;font:700 11px/1.3 inherit;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.legtag{background:#fff;color:#7A4A05;border:1.5px solid #F0A83A;border-radius:999px;padding:2px 7px;font-weight:700;font-size:11px;line-height:1.3;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .me{width:18px;height:18px;border-radius:50%;background:#2F6FED;border:3px solid #fff;box-shadow:0 0 0 2px rgba(47,111,237,.35);position:relative}
 .me .hd{display:none;position:absolute;left:50%;top:50%;width:0;height:0;margin:-22px 0 0 -6px;border:6px solid transparent;border-bottom:12px solid #2F6FED;transform-origin:6px 22px}
 .daysum{margin:8px 0;font-size:1rem}
@@ -304,3 +304,23 @@ a.linkcard.rowlink{flex-direction:row;align-items:center;gap:12px}
 .words dt:first-child{margin-top:0}
 .words dd{margin:2px 0 0}
 .ptabs[hidden]{display:none}
+.pin{position:relative}
+.pin .pl{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);background:rgba(255,255,255,.94);color:#18241F;font-weight:700;font-size:12px;line-height:1.25;padding:2px 6px;border-radius:7px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.18);pointer-events:none;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}
+.pin .pl.left{left:auto;right:calc(100% + 5px)}
+.pin.win .pl{font-weight:600;color:#4A5A53}
+.wlbl{font-style:italic;font-weight:600;font-size:12px;line-height:1;color:#3F7FA0;text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none;letter-spacing:.04em}
+/* 장소 화면 머리: 사진은 화면의 4분의 1쯤, 탭을 누르면 탭 줄 아래에 첫 카드 */
+.pl-photo .photo{aspect-ratio:auto;height:clamp(110px,24vh,210px);margin:0 0 8px}
+.pl-photo .photo .tile b{font-size:1.3rem}
+.pl-name{margin:2px 0 0}
+#ptA + .ptabs{margin-top:2px}
+.hook{margin:4px 0 8px}
+.ptabs + .ptab{min-height:calc(100vh - var(--top-h,64px) - var(--tab-h) - 72px)}
+.ptab > :first-child{margin-top:0}
+.pl-photo{position:relative}
+.pl-photo .photo{height:clamp(100px,18vh,170px)}
+.pl-kind{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.glance .dress{min-width:0;max-width:100%}
+.glance .dress em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pl-photo + .pl-name{margin-top:0}
+html.big .pl-photo .photo{height:clamp(90px,15vh,150px)}

@@ -7,7 +7,7 @@ import { app, homeLabel } from '../app.js';
 import { photo, loadCredits, toolBtn, wireTools, showBig } from './common.js';
 import * as store from '../store.js';
 import { loadGeo, loadGuide, dayPlan } from '../geo.js';
-import { makeMap, sketchSvg, BOX, carTime, km, dist } from '../map.js';
+import { makeMap, sketchSvg, BOX, legMin, LEG_NOTE, minText, km, dist } from '../map.js';
 
 const KIND = { 관광: 'sea', 체험: 'pine', 식사: 'move', 이동: 'move', 쇼핑: '', 차창: '' };
 const pname = (p) => (p.name === '집 출발' && app.priv ? `${homeLabel()} 출발` : p.name);
@@ -66,7 +66,7 @@ function dayList(v, sel) {
     </ol>`;
 }
 
-const legText = (L) => L ? (L.agency ? `버스 ${L.agency}(확정서)` : `차로 ${carTime(L.s)} · ${km(L.d)}`) : '';
+const legText = (L) => L ? (L.agency ? `버스 ${L.agency}(확정서)` : `차로 약 ${minText(legMin(L))} · ${km(L.d)}`) : '';
 
 // ---------- 오늘 지도 ----------
 async function dayMap(v, sel) {
@@ -75,14 +75,14 @@ async function dayMap(v, sel) {
     <p class="sub" id="geoLine" aria-live="polite"></p>
     <div id="sumLine"></div>
     <div class="rail" id="rail"></div>
-    <p class="sub">구간 시간은 지도 계산값이에요(OSRM · OpenStreetMap, 12/12 계산). 버스와 교통 상황에 따라 더 걸려요. 순서는 가이드 안내에 따라 바뀔 수 있어요.</p>`;
+    <p class="sub">${LEG_NOTE} 순서는 가이드 안내에 따라 바뀔 수 있어요.</p>`;
   let g, guide;
   try { [g, guide] = await Promise.all([loadGeo(), loadGuide()]); } catch { v.querySelector('#dmap').innerHTML = '<p class="sub" style="padding:16px">지도 정보를 불러오지 못했어요. 인터넷이 될 때 한 번 열어 두세요.</p>'; return; }
   if (!document.body.contains(v)) return;
   const plan = dayPlan(g, sel);
   const located = plan.stops.filter((s) => s.pt);
   const tourStops = plan.stops.filter((s) => !s.hotel && !s.win && !s.road && s.n);
-  v.querySelector('#sumLine').innerHTML = `<p class="daysum"><b>오늘 ${tourStops.length}곳</b>${plan.total ? ` · 시내 버스 이동 합계 ${carTime(plan.total)}(지도 계산)` : ''}${sel === 3 || sel === 4 ? ' · 나트랑↔달랏은 따로 약 3시간 30분(확정서)' : ''}</p>`;
+  v.querySelector('#sumLine').innerHTML = `<p class="daysum"><b>오늘 ${tourStops.length}곳</b>${plan.total ? ` · 정차 사이 이동 합계 약 ${minText(plan.total)}` : ''}${sel === 3 || sel === 4 ? ' · 나트랑↔달랏은 따로 약 3시간 30분(확정서)' : ''}</p>`;
   // 레일
   const rail = v.querySelector('#rail');
   rail.innerHTML = plan.stops.map((s) => {
@@ -102,13 +102,13 @@ async function dayMap(v, sel) {
   const chips = [['all', '전체'], ...(located.some((s) => s.city === 'sea' && !s.hotel) || sel === 2 ? [['nt', '나트랑 시내']] : []), ...(sel >= 3 ? [['dl', '달랏 시내']] : []), ...(hotels.length ? [['hotel', '우리 호텔']] : [])];
   v.querySelector('#mchips').innerHTML = chips.map(([k, t]) => `<button class="chip" data-box="${k}">${t}</button>`).join('');
   const allB = boundsOf(located.map((s) => s.pt).concat(plan.lines.flatMap((l) => [l.coords[0], l.coords[l.coords.length - 1]].map((c) => ({ lon: c[0], lat: c[1] })))));
-  const pins = located.map((s) => ({ id: s.id, lat: s.pt.lat, lon: s.pt.lon, n: s.n, city: s.city, icon: s.icon, kind: s.hotel ? 'hotel' : s.win ? 'win' : '', label: s.name, state: s.done ? 'done' : plan.next && plan.next.id === s.id && dayIndex() === sel ? 'next' : '' }));
-  const lines = plan.lines.map((l) => ({ coords: l.coords, mid: l.mid, label: l.agency ? l.agency : carTime(l.s).replace('약 ', '') }));
+  const pins = located.filter((s, i) => located.findIndex((x) => x.id === s.id) === i).map((s) => ({ id: s.id, lat: s.pt.lat, lon: s.pt.lon, n: s.n, city: s.city, icon: s.icon, kind: s.hotel ? 'hotel' : s.win ? 'win' : '', label: s.name, short: s.short, state: s.done ? 'done' : plan.next && plan.next.id === s.id && dayIndex() === sel ? 'next' : '' }));
+  const lines = plan.lines.map((l) => ({ coords: l.coords, mid: l.mid, label: l.agency ? l.agency : minText(l.m) }));
   let ctl = null;
   const el = v.querySelector('#dmap');
   try {
     el.innerHTML = '';
-    ctl = await makeMap({ el, pins, lines, fit: allB, onPin: (id) => { const c = rail.querySelector(`[data-id="${id}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); sel1(id); } } });
+    ctl = await makeMap({ el, pins, lines, fit: sel === 2 ? BOX.nt : sel === 3 || sel === 4 ? BOX.dl : allB, onPin: (id) => { const c = rail.querySelector(`[data-id="${id}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); sel1(id); } } });
   } catch (e) {
     el.innerHTML = sketchSvg(pins, lines);
   }
@@ -174,6 +174,17 @@ export function whereText(c, plan) {
   let best = null, bd = 1e12;
   cand.forEach((s) => { const dd = dist(here, s.pt); if (dd < bd) { bd = dd; best = s; } });
   if (best && bd <= (best.pt.r || 300) + Math.min(c.accuracy || 0, 200)) return `${best.name} 근처예요(${km(bd)}).`;
+  // 나트랑↔달랏 긴 길 위(선에서 3km 안)면 남은 거리로 알려 줘요.
+  for (const l of plan.lines.filter((x) => x.agency)) {
+    let bi = -1, bdd = 1e12;
+    l.coords.forEach((q, i) => { const dd = dist(here, { lon: q[0], lat: q[1] }); if (dd < bdd) { bdd = dd; bi = i; } });
+    if (bdd < 3000) {
+      let left = 0;
+      for (let i = bi + 1; i < l.coords.length; i++) left += dist({ lon: l.coords[i - 1][0], lat: l.coords[i - 1][1] }, { lon: l.coords[i][0], lat: l.coords[i][1] });
+      const to = plan.stops.find((x) => x.id === l.to);
+      return `나트랑↔달랏 산길 위예요. ${to ? `${to.short || to.name}까지 ` : ''}남은 길 약 ${km(left)}.${c.altitude != null ? ` 지금 해발 약 ${Math.round(c.altitude / 10) * 10}m(대략).` : ''}`;
+    }
+  }
   const nx = plan.next && plan.next.pt ? plan.next : null;
   if (nx) return `다음 장소 ${nx.name}까지 직선 ${km(dist(here, nx.pt))}.${best ? ` 가장 가까운 곳은 ${best.name}(${km(bd)})예요.` : ''}`;
   return best ? `가장 가까운 정차: ${best.name}(${km(bd)}).` : '';
@@ -212,17 +223,16 @@ export async function renderPlace(v, id) {
   let cur = store.get('ptab', 'glance'); if (!tabs.find(([k]) => k === cur)) cur = 'glance';
   v.innerHTML = `
     <a class="back" href="#/days/${day?.n || ''}/${day && day.n >= 2 && day.n <= 4 ? 'map' : 'list'}">${icon('left')} DAY ${day?.n || ''} 일정</a>
-    ${photo({ ...p, city: p.city || day?.city })}
-    <span class="latin muted">${esc(p.kind)}${day ? ` · DAY ${day.n}` : ''}${me?.n ? ` · ${me.n}번째` : ''}</span>
+    <div class="pl-photo">${photo({ ...p, city: p.city || day?.city })}<span class="pl-kind">${esc(p.kind)}${day ? ` · DAY ${day.n}` : ''}${me?.n ? ` · ${me.n}번째` : ''}</span></div>
     <h1 class="pl-name">${esc(pname(p))}</h1>
     ${(G.vi || p.vi) ? `<p class="sub" lang="vi" style="margin-top:-2px">${esc(G.vi || p.vi)}</p>` : ''}
     <p class="hook">${esc(G.hook || p.one)}</p>
     <div class="glance">
       ${stay ? `<span>${icon('clock')} ${esc(stay)}</span>` : ''}
       ${walk ? `<span>${icon('walk')} 걷기 ${walkDots(walk)}</span>` : ''}
-      ${dress ? `<span>${icon('shirt')} ${esc(dress)}</span>` : ''}
+      ${dress ? `<span class="dress">${icon('shirt')} <em>${esc(dress.split(/[.(]/)[0].trim())}</em></span>` : ''}
     </div>
-    <div class="ptabs" role="tablist"${tabs.length < 2 ? ' hidden' : ''}>${tabs.map(([k, t]) => `<button role="tab" data-pt="${k}" aria-selected="${k === cur}">${t}</button>`).join('')}</div>
+    <div id="ptA"></div><div class="ptabs" role="tablist"${tabs.length < 2 ? ' hidden' : ''}>${tabs.map(([k, t]) => `<button role="tab" data-pt="${k}" aria-selected="${k === cur}">${t}</button>`).join('')}</div>
     <div id="ptab" class="ptab"></div>`;
   const box = v.querySelector('#ptab');
   let mapCtl = null;
@@ -233,8 +243,12 @@ export async function renderPlace(v, id) {
     box.innerHTML = k === 'glance' ? tabGlance(p, G) + (has.walk ? '' : walkExtras(p, G)) + (has.story ? '' : srcList(G)) : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
     wireTools(box);
     if (k === 'map') mountPlaceMap(box, id, g, plan, me, p, G).then((c) => { mapCtl = c; });
-    const tb = v.querySelector('.ptabs'); if (tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' });
+    // 탭을 누르면 탭 줄이 위에 붙은 채 그 탭의 첫 카드가 바로 아래에 오게
+    if (!first) { const st = parseFloat(getComputedStyle(v.querySelector('.ptabs')).top) || 0; window.scrollTo({ top: v.querySelector('#ptA').getBoundingClientRect().top + scrollY - st, behavior: 'instant' }); }
+    first = false;
   };
+  let first = true;
+  const tbH = document.querySelector('.topbar')?.offsetHeight; if (tbH) document.documentElement.style.setProperty('--top-h', tbH + 'px');
   v.querySelectorAll('[data-pt]').forEach((b) => b.onclick = () => show(b.dataset.pt));
   // 좌우로 밀어 탭 넘기기
   let x0 = null, y0 = null;
@@ -318,8 +332,8 @@ async function mountPlaceMap(box, id, g, plan, me, p, G) {
   const pt = g.pts[id];
   if (!pt) { el.innerHTML = `<p class="sub" style="padding:16px">위치는 가이드 안내예요. 지도에 찍지 않았어요.</p>`; el.classList.add('empty'); box.querySelector('#meBtn').hidden = true; return null; }
   const near = [me?.prev?.from, me, me?.next?.to].filter((s) => s && s.pt);
-  const pins = (near.length ? near : [{ id, pt, n: 0, city: p.city, name: p.name }]).map((s) => ({ id: s.id, lat: s.pt.lat, lon: s.pt.lon, n: s.n, city: s.city, icon: s.icon, kind: s.id === id ? 'here' : 'ghost', label: s.name }));
-  const lines = [me?.prev, me?.next].filter(Boolean).map((L) => ({ coords: L.g, mid: L.g[Math.floor(L.g.length / 2)], label: L.agency || carTime(L.s).replace('약 ', '') }));
+  const pins = (near.length ? near : [{ id, pt, n: 0, city: p.city, name: p.name }]).map((s) => ({ id: s.id, lat: s.pt.lat, lon: s.pt.lon, n: s.n, city: s.city, icon: s.icon, kind: s.id === id ? 'here' : 'ghost', label: s.name, short: s.short || s.name }));
+  const lines = [me?.prev, me?.next].filter(Boolean).map((L) => ({ coords: L.g, mid: L.g[Math.floor(L.g.length / 2)], label: L.agency || minText(legMin(L)) }));
   try {
     const ctl = await makeMap({ el, pins, lines, fit: [[pt.lon - 0.006, pt.lat - 0.006], [pt.lon + 0.006, pt.lat + 0.006]] });
     if (plan) geoButton(box, ctl, plan);

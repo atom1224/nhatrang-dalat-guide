@@ -8,7 +8,7 @@ import { app, roleInfo, askRole } from '../app.js';
 import { toolBtn, wireTools, memo, memoText, stampFx, checkProgress } from './common.js';
 import { boardingPass, seatsHtml } from './book.js';
 import { loadGeo, dayPlan } from '../geo.js';
-import { sketchSvg, dist, km, carTime } from '../map.js';
+import { sketchSvg, dist, km, legMin, minText } from '../map.js';
 
 // ---------- 위치: 정차 근처면 그 순간으로, 버스에선 다음까지 ----------
 const GEO = { fix: null, at: 0, busy: false, geo: null };
@@ -58,7 +58,7 @@ function geoState(day, list) {
     const dd = dist(f, nx.pt);
     const L = nx.prev;
     let eta = '';
-    if (L && !L.agency) { const full = dist(L.from.pt, nx.pt) || 1; eta = ` · 차로 ${carTime(Math.min(1, dd / full) * L.s)}쯤`; }
+    if (L && !L.agency) { const full = dist(L.from.pt, nx.pt) || 1; eta = ` · 차로 약 ${minText(Math.max(5, Math.round(Math.min(1, dd / full) * legMin(L) / 5) * 5))}쯤`; }
     out.nextLine = `다음: ${nx.name} · 직선 ${km(dd)}${eta}`;
   }
   return out;

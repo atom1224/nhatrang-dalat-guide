@@ -51,14 +51,18 @@ def dp(pts, tol):
     if dm > tol: return dp(pts[:i + 1], tol)[:-1] + dp(pts[i:], tol)
     return [a, b]
 
+# 구글 지도 자동차 기준 구간 시간(분). 대장이 조회해 준 표: {"a>b": 분}
+gm_f = root / 'tools/leg-minutes.json'
+GM = json.loads(gm_f.read_text(encoding='utf-8')) if gm_f.exists() else {}
 pub, prv = {}, {}
 for n in (2, 3, 4):
     s = seq(n)
     for a, b in zip(s, s[1:]):
         r = osrm(allp[a], allp[b], VIA.get((a, b), ()))
-        tol = 0.0006 if r['d'] > 30000 else 0.00012
+        tol = 0.0012 if r['d'] > 30000 else 0.00018
         g = [[round(x, 5), round(y, 5)] for x, y in dp(r['g'], tol)]
         leg = {'d': r['d'], 's': r['s'], 'g': g}
+        if f'{a}>{b}' in GM: leg['gm'] = GM[f'{a}>{b}']
         if r['d'] > 60000: leg['agency'] = '나트랑까지 약 3시간 30분' if b == 'cxr-back' else '약 3시간 30분'
         (prv if a.startswith('hotel') or b.startswith('hotel') else pub)[f'{a}>{b}'] = leg
         print(n, a, '>', b, r['d'], 'm', round(r['s'] / 60), 'min', len(g), 'pts')

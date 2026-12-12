@@ -42,6 +42,14 @@ const transformRequest = (url, type) => {
   return { url };
 };
 
+// 시내 보기에서 보이는 물 이름(좌표는 지도에서 물 위인지 눈으로 확인한 자리)
+const WATER = [
+  { t: '바다', lon: 109.2175, lat: 12.236, z: 10.5 },
+  { t: '까이강', lon: 109.1836, lat: 12.2625, z: 11 },
+  { t: '쑤언흐엉 호수', lon: 108.4455, lat: 11.9425, z: 11.8 },
+  { t: '뚜옌럼 호수', lon: 108.428, lat: 11.888, z: 11 },
+];
+
 export const BOX = {
   all: null,
   nt: [[109.17, 12.19], [109.235, 12.29]],
@@ -61,13 +69,13 @@ export async function makeMap(opts) {
   const map = new gl.Map({ container: opts.el, style, attributionControl: false, transformRequest, maxZoom: 17.5, minZoom: 7, dragRotate: false, pitchWithRotate: false, cooperativeGestures: false });
   map.touchZoomRotate.disableRotation();
   map.addControl(new gl.AttributionControl({ compact: true, customAttribution: '© OpenStreetMap contributors · Protomaps' }), 'bottom-left');
-  const markers = [];
+  const markers = [], waters = [];
   let me = null, watch = null, dead = false;
   const ctl = {
     map,
     destroy() { dead = true; if (watch != null) navigator.geolocation.clearWatch(watch); watch = null; try { map.remove(); } catch {} },
     fit(b) { if (b) map.fitBounds(b, { padding: { top: 100, bottom: 40, left: 44, right: 52 }, duration: 600, maxZoom: 15.5 }); },
-    focus(id) { const p = opts.pins.find((x) => x.id === id); if (p) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 14.5), duration: 600 }); markers.forEach((m) => m.getElement().classList.toggle('sel', m._pid === id)); },
+    focus(id) { const p = opts.pins.find((x) => x.id === id); if (p) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 14.5), duration: 600 }); markers.forEach((m) => m.getElement().classList.toggle('sel', m._pid === id)); setTimeout(ctl.tidy, 650); },
     locate,
     stopLocate() { if (watch != null) navigator.geolocation.clearWatch(watch); watch = null; },
   };
@@ -80,22 +88,73 @@ export async function makeMap(opts) {
   map.addLayer({ id: 'legs', type: 'line', source: 'legs', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#C9852A', 'line-width': 4 } });
   map.addSource('acc', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'acc', type: 'fill', source: 'acc', paint: { 'fill-color': '#2F6FED', 'fill-opacity': 0.12 } });
+  // 바다·강·호수 이름(바탕 지도 글꼴에 한글이 없어서 따로 얹어요)
+  WATER.forEach((w) => {
+    const e = document.createElement('div'); e.className = 'wlbl'; e.textContent = w.t; e.setAttribute('aria-hidden', 'true');
+    new gl.Marker({ element: e }).setLngLat([w.lon, w.lat]).addTo(map); waters.push([e, w.z || 11.5]);
+  });
   // 구간 시간 표지
+  const tags = [];
   (opts.lines || []).forEach((l) => {
     if (!l.label || !l.mid) return;
     const e = document.createElement('div'); e.className = 'legtag'; e.textContent = l.label;
-    new gl.Marker({ element: e }).setLngLat(l.mid).addTo(map);
+    tags.push({ l, m: new gl.Marker({ element: e }).setLngLat(l.mid).addTo(map) });
   });
-  // 핀
+  // 핀(+ 우리 장소 이름)
   opts.pins.forEach((p) => {
     const e = document.createElement('button');
     e.className = `pin city-${p.city || 'move'} ${p.kind || ''} ${p.state || ''}`;
-    e.setAttribute('aria-label', p.label);
-    e.innerHTML = p.state === 'done' ? icon('check') : p.icon ? icon(p.icon) : p.n ? `<b>${p.n}</b>` : '';
+    e.innerHTML = (p.state === 'done' ? icon('check') : p.icon ? icon(p.icon) : p.n ? `<b>${p.n}</b>` : '') + (p.short ? `<span class="pl">${esc(p.short)}</span>` : '');
     e.onclick = (ev) => { ev.stopPropagation(); opts.onPin && opts.onPin(p.id); };
-    const m = new gl.Marker({ element: e }).setLngLat([p.lon, p.lat]).addTo(map); m._pid = p.id; markers.push(m); e.setAttribute('aria-label', p.label);
+    const m = new gl.Marker({ element: e }).setLngLat([p.lon, p.lat]).addTo(map); m._pid = p.id; m._p = p; markers.push(m); e.setAttribute('aria-label', p.label);
   });
-  if (opts.fit) ctl.fit(opts.fit);
+  // 겹치지 않게: 구간 표지는 핀을 피해 선 위 다른 자리로, 이름표는 앞 순서가 이겨요.
+  const tidy = () => {
+    if (dead) return;
+    const z = map.getZoom();
+    waters.forEach(([e, mz]) => { e.style.visibility = z >= mz ? '' : 'hidden'; });
+    const pts = markers.map((m) => map.project(m.getLngLat()));
+    const placed = [];
+    const W = opts.el.clientWidth, H = opts.el.clientHeight;
+    tags.forEach(({ l, m }) => {
+      const c = l.coords, n = c.length, el = m.getElement();
+      const a = map.project(c[0]), b = map.project(c[n - 1]);
+      // 두 정차가 화면에서 거의 붙어 있으면 숨겨요(가까이 확대하면 보여요).
+      if (!l.agency && Math.hypot(a.x - b.x, a.y - b.y) < 44) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = '';
+      const hw = (el.offsetWidth || 50) / 2 + 2, hh = 12;
+      const cand = [l.mid, ...[0.5, 0.38, 0.62, 0.28, 0.72, 0.18, 0.82, 0.1, 0.9].map((f) => c[Math.round(f * (n - 1))])];
+      let best = null, bs = -1e9;
+      for (const ll of cand) {
+        const q = map.project(ll);
+        if (q.x < hw || q.x > W - hw || q.y < hh || q.y > H - hh) continue;
+        const sc = Math.min(999, ...pts.map((p) => Math.max(Math.abs(p.x - q.x) - hw - 17, Math.abs(p.y - q.y) - hh - 17)),
+          ...placed.map((p) => Math.max(Math.abs(p.x - q.x) - hw - p.hw, Math.abs(p.y - q.y) - 2 * hh)));
+        if (sc > bs) { bs = sc; best = { ll, q }; }
+        if (sc > 3) break;
+      }
+      if (best) { m.setLngLat(best.ll); best.q.hw = hw; placed.push(best.q); } else el.style.visibility = 'hidden';
+    });
+    // 이름표: 다음 장소·선택한 장소 먼저, 그다음 번호 순
+    const order = markers.slice().sort((a, b) => rank(a) - rank(b));
+    const boxes = pts.map((p) => ({ x0: p.x - 15, x1: p.x + 15, y0: p.y - 15, y1: p.y + 15 }));
+    placed.forEach((q) => boxes.push({ x0: q.x - q.hw, x1: q.x + q.hw, y0: q.y - 12, y1: q.y + 12 }));
+    order.forEach((m) => {
+      const lb = m.getElement().querySelector('.pl'); if (!lb) return;
+      lb.style.visibility = 'hidden'; lb.classList.remove('left');
+      const p = map.project(m.getLngLat()), w = lb.offsetWidth || 60, h = 20;
+      const R = { x0: p.x + 18, x1: p.x + 20 + w, y0: p.y - h / 2, y1: p.y + h / 2 };
+      const L = { x0: p.x - 20 - w, x1: p.x - 18, y0: p.y - h / 2, y1: p.y + h / 2 };
+      const own = () => boxes.filter((b) => !(Math.abs((b.x0 + b.x1) / 2 - p.x) < 1 && Math.abs((b.y0 + b.y1) / 2 - p.y) < 1));
+      const free = (r) => r.x0 >= 2 && r.x1 <= W - 2 && !own().some((b) => r.x0 < b.x1 && r.x1 > b.x0 && r.y0 < b.y1 && r.y1 > b.y0);
+      if (free(R)) { lb.style.visibility = ''; boxes.push(R); } else if (free(L)) { lb.style.visibility = ''; lb.classList.add('left'); boxes.push(L); }
+    });
+  };
+  const rank = (m) => (m.getElement().classList.contains('sel') ? -2 : m._p.state === 'next' ? -1 : m._p.n || (m._p.kind === 'hotel' ? 50 : 40));
+  map.on('moveend', tidy);
+  ctl.tidy = tidy;
+  if (opts.fit) ctl.fit(opts.fit); else tidy();
+  setTimeout(tidy, 50);
   return ctl;
 
   // 내 위치: 파란 점 + 정확도 원 (+ 방향). 지도가 보일 때만 켜요.
@@ -138,6 +197,10 @@ export function dist(a, b) {
   const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(s));
 }
+// 구간 시간(분): 구글 지도 자동차 기준 값(gm)이 있으면 그것, 없으면 OSRM 값. 5분 단위 반올림, 최소 5분.
+export function legMin(L) { const m = L.gm != null ? L.gm : L.s / 60; return Math.max(5, Math.round(m / 5) * 5); }
+export const LEG_NOTE = '구간 시간은 지도 계산값이에요(OSRM · OpenStreetMap, 12/12 계산). 버스와 교통 상황에 따라 더 걸려요.';
+export function minText(m) { const h = Math.floor(m / 60), r = m % 60; return h ? `${h}시간${r ? ` ${r}분` : ''}` : `${m}분`; }
 // "차로 약 N분": 5분 단위, 30분 넘으면 시간
 export function carTime(sec) {
   const m = Math.max(5, Math.round(sec / 60 / 5) * 5);

@@ -92,7 +92,7 @@ export const TRIP = {
       shot: '입구 모자이크 용 · 와불 앞 · 꼭대기 백불상과 시내 풍경',
     },
     ponagar: {
-      kind: '관광', name: '포나가르 사원', vi: 'Tháp Bà Ponagar', city: 'sea', photo: 'ponagar', walk: 2, dress: '어깨·무릎 가리기 · 탑 안은 신발 벗기', incl: '포함(차창일 수도 있어요)', q: 'Tháp Bà Ponagar Nha Trang',
+      kind: '관광', name: '포나가르 사원', vi: 'Tháp Bà Ponagar', city: 'sea', photo: 'ponagar', walk: 2, dress: '어깨·무릎 가리기 · 탑 안은 신발 벗기', incl: '포함', q: 'Tháp Bà Ponagar Nha Trang',
       one: '7~13세기 참파 왕국이 쌓은 붉은 벽돌 탑이에요.',
       body: ['참파 왕국이 여신 포나가르에게 바친 힌두 사원이에요. 회반죽 없이 벽돌을 쌓은 탑이 지금도 서 있고, 지금도 사람들이 기도하러 와요.',
         '입구에서 본당 마당까지 가파른 벽돌 계단이 있어요. 둘러보는 데 30분~1시간이면 돼요. 참족 전통 공연이 자주 열려요.'],
