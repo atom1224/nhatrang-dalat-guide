@@ -8,6 +8,7 @@ import { MEMO, memoCard, wireTools, phraseRow, showPhrase, findPhrase, stampFx, 
 import { wxCard } from './now.js';
 import { openBundle } from '../crypto.js';
 import { renderAsk, aiReady } from './ask.js';
+import { foodGuide } from './food.js';
 
 // 가족 e-ticket: 비밀번호로 잠긴 별도 파일(data/eticket.enc.json)을 필요할 때만 풀어요.
 let etCache = null;
@@ -23,6 +24,7 @@ async function etickets() {
 
 const TILES = [
   ['fx', '환산', '천 단위로 눌러 원·달러로', 'wallet'],
+  ['food', '음식 도감', '우리 식사 · 조심할 것', 'food'],
   ['talk', '보여 주기 회화', '베트남어를 화면 가득', 'chat'],
   ['memo', '여행 메모지', '집합·주차·방 번호', 'clipboard'],
   ['docs', '내 서류함', '입국 QR·e-ticket', 'ticket'],
@@ -32,6 +34,7 @@ const TILES = [
 ];
 
 export function renderTools(v, sub, sub2) {
+  if (sub === 'food') { v.innerHTML = `<a class="back" href="#/tools">${icon('left')} 도구</a>`; const box = document.createElement('div'); v.appendChild(box); foodGuide(box); return; }
   if (sub === 'ask') { v.innerHTML = `<a class="back" href="#/tools">${icon('left')} 도구</a>`; const box = document.createElement('div'); v.appendChild(box); renderAsk(box, sub2 || ''); return; }
   const fn = { fx, talk, memo: memoView, docs, wear, spend, stamps }[sub];
   if (fn) { v.innerHTML = `<a class="back" href="#/tools">${icon('left')} 도구</a>`; const box = document.createElement('div'); v.appendChild(box); fn(box); return; }

@@ -8,6 +8,7 @@ import { contour } from './art.js';
 import { renderNow } from './views/now.js';
 import { initZoom } from './zoom.js';
 import { renderDays, renderPlace } from './views/days.js';
+import { renderFood } from './views/food.js';
 import { renderTools } from './views/tools.js';
 import { renderBook } from './views/book.js';
 import { renderSos } from './views/sos.js';
@@ -81,6 +82,7 @@ function route() {
     else if (tab === 'tools') renderTools(v, a, b);
     else if (tab === 'book') renderBook(v, a, b);
     else if (tab === 'sos') renderSos(v, a);
+    else if (tab === 'food') renderFood(v, a);
     else renderNow(v);
   } catch (err) {
     console.error(err);
@@ -191,6 +193,8 @@ function sw() {
   const offer = (w) => {
     if (!touched && Date.now() - t0 < FRESH && apply(w)) return;
     if (upd && document.body.contains(upd)) return;
+    // 직원에게 보여 주는 화면(큰 문구·주문서·사진 크게 보기)이 열려 있으면 닫힌 뒤에 알려요
+    if (document.querySelector('.show, .zoomer')) { clearTimeout(offer.wait); offer.wait = setTimeout(() => offer(w), 1000); return; }
     upd = toast('새 내용이 있어요 · 눌러서 새로고침', () => { try { sessionStorage.removeItem(GUARD); } catch {} w.postMessage('skip'); }, 0, true);
   };
   navigator.serviceWorker.register('sw.js').then((reg) => {

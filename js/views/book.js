@@ -7,6 +7,7 @@ import { twoWeather } from '../art.js';
 import { app, askRole, roleInfo } from '../app.js';
 import { wireTools, loadCredits } from './common.js';
 import { rates } from './tools.js';
+import { FOOD_PHOTOS } from '../../data/food.js';
 
 // 우리 좌석(봉인 정보). 가는 편만 웹체크인으로 정해졌어요.
 export function seatsHtml(f) {
@@ -111,6 +112,7 @@ function weather(v) {
 
 function food(v) {
   v.innerHTML = `<h1>음식</h1>
+    <a class="askbig" href="#/tools/food"><span class="ic">${icon('food')}</span><span class="grow"><b>음식 도감</b><span>사진 · 재료 · 먹는 법 · 이렇게 말해요</span></span>${icon('right')}</a>
     <div class="card" style="padding:4px 18px"><table class="t"><tr><th>날</th><th>아침</th><th>점심</th><th>저녁</th></tr>${TRIP.days.map((d) => `<tr><td class="tnum"><b>${d.n}</b></td>${d.meals.map((m) => `<td>${esc(m)}</td>`).join('')}</tr>`).join('')}</table></div>
     ${SAFETY.food.map((f) => `<h2>${esc(f.t)}</h2>${f.p.map((x) => `<p>${esc(x)}</p>`).join('')}${f.talk ? `<button class="btn small" data-tool="talk:${f.talk}">${icon('chat')} 보여 주기</button>` : ''}`).join('')}
     <h2>조심할 것</h2><ul class="dots">${SAFETY.foodCare.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -226,6 +228,8 @@ async function credits(v) {
   v.innerHTML = `<h1>사진 · 출처</h1>
     <h2>사진 (Wikimedia Commons)</h2>
     <div class="card" style="padding:4px 18px">${cr.map((c) => `<div class="spendrow" style="padding:10px 0;border-top:1px solid var(--line)"><b>${esc(c.title)}</b><div class="sub">${esc(c.author)} · <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a> · <a href="${esc(c.source)}" target="_blank" rel="noopener">원본</a></div></div>`).join('')}</div>
+    <h2>음식 사진 (Wikimedia Commons · 예시 사진)</h2>
+    <div class="card" style="padding:4px 18px">${Object.values(FOOD_PHOTOS).map((c) => `<div class="spendrow" style="padding:10px 0;border-top:1px solid var(--line)"><b>${esc(c.title)}</b><div class="sub">${esc(c.author)} · ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)} · <a href="${esc(c.source)}" target="_blank" rel="noopener">원본</a></div></div>`).join('')}</div>
     <h2>아이콘 · 글꼴</h2><p>아이콘: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC 라이선스). 글꼴: <a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> (SIL OFL 1.1). 날씨: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). 환율: open.er-api.com.</p>
     <h2>지도</h2><p>지도 데이터: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), 타일 <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a> 기본 지도에서 필요한 범위만 잘라 실었어요. 그리기: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3), PMTiles (BSD-3), 글꼴 Noto Sans (OFL). 도로 선: <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> 공개 서버로 12/12에 그렸어요. 구간 시간: Google 지도 길찾기(자동차), 2026-12-12 조회.</p>
     <h2>내용 출처</h2><p>여행 일정은 참좋은여행 상품 페이지와 여행사 확정 안내를 기준으로 했어요. 항목별 출처는 저장소의 SOURCES.md에 있어요.</p>

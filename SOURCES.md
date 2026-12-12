@@ -289,3 +289,36 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - 바탕 지도: Protomaps 기본 지도(build 2026-12-11, © OpenStreetMap contributors, ODbL)에서 나트랑·달랏·27C 도로 범위만 잘라 vendor/map/trip.pmtiles 에 실었어요.
 - 구간 거리·시간·경로 선: OSRM 공개 서버(router.project-osrm.org), 2026-12-12 계산. `python tools/build-geo.py`
 - 좌표: OpenStreetMap(Nominatim)·위키데이터·공식 주소를 맞춰 봤어요. 장소별 메모는 tools/geo-points.json 과 조사 기록에.
+
+## 음식 안내 (2026-12-13 조사)
+
+- 메뉴: 일정 확정 안내의 식사 칸(`data/trip.js` meals·places)만 "확정서에 적힌 메뉴"로 표시. 나머지는 "보통 이래요".
+- 엇히엠: 나트랑에 베트남 가정식 식당 "Ớt Hiểm"이 있다는 공개 목록 — https://wanderlog.com/place/details/3745182 , https://mia.vn/cam-nang-du-lich/nha-hang-ot-hiem-nha-trang-19979 . 확정서의 식당과 같은 곳인지, 무엇이 나오는지는 확인하지 못해 앱에 그렇게 적음.
+- 값: 반짱느엉 "보통 1만 5천~2만 5천 동"은 기존 장소 가이드(`market` howTo) 값. 새 값은 넣지 않음.
+- 새 회화 13개: AI 되번역으로 뜻 확인(어색하다는 의견이 나온 문장은 제안 문장으로 바꿈). 소리는 edge-tts vi-VN-HoaiMyNeural(일부 NamMinh·Google 번역 TTS).
+
+### 음식 사진 (Wikimedia Commons, 하나씩 열어 확인. 앱에는 "예시 사진 · 실제와 다를 수 있어요"로 표시)
+
+- `assets/food/pho.jpg` — Tô phở bò tái ở Q1 (phở 24) ng27th4n2024 (1).jpg · Phương Huy · CC0 · https://commons.wikimedia.org/wiki/File:T%C3%B4_ph%E1%BB%9F_b%C3%B2_t%C3%A1i_%E1%BB%9F_Q1_(ph%E1%BB%9F_24)_ng27th4n2024_(1).jpg
+- `assets/food/pho2.jpg` — Tô phở bò tái chín, ng14th7n2019 (1).jpg · Phương Huy · CC0 · https://commons.wikimedia.org/wiki/File:T%C3%B4_ph%E1%BB%9F_b%C3%B2_t%C3%A1i_ch%C3%ADn,_ng14th7n2019_(1).jpg
+- `assets/food/pho-herbs.jpg` — Pho 79 rau thom.jpg · RightCowLeftCoast · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Pho_79_rau_thom.jpg
+- `assets/food/quay.jpg` — Youtiao.jpg · Popo le Chien · CC0 · https://commons.wikimedia.org/wiki/File:Youtiao.jpg
+- `assets/food/banhxeo.jpg` — Bánh xèo with pork sausage and shrimp served with various garnishes.jpg · Ser Amantio di Nicolao · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_pork_sausage_and_shrimp_served_with_various_garnishes.jpg
+- `assets/food/banhxeo2.jpg` — Bánh xèo nhân Mực, Nha Trang.jpg · ASM~viwiki · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_nh%C3%A2n_M%E1%BB%B1c,_Nha_Trang.jpg
+- `assets/food/nuoccham.jpg` — Nước mắm ớt 20201127.jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_%E1%BB%9Bt_20201127.jpg
+- `assets/food/btn.jpg` — Banh trang nuong dalat.jpg · Blueconcorde · CC0 · https://commons.wikimedia.org/wiki/File:Banh_trang_nuong_dalat.jpg
+- `assets/food/btn2.jpg` — Bánh tráng nướng TP. Hồ Chí Minh - street food in Ho Chi Minh City, Vietnam.jpg · Light Write · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_tr%C3%A1ng_n%C6%B0%E1%BB%9Bng_TP._H%E1%BB%93_Ch%C3%AD_Minh_-_street_food_in_Ho_Chi_Minh_City,_Vietnam.jpg
+- `assets/food/jeyuk.jpg` — Jeyuk-bokkeum 1.jpg · Charles Haynes · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Jeyuk-bokkeum_1.jpg
+- `assets/food/nakji.jpg` — Nakji-bokkeum.jpg · 박家상민 · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Nakji-bokkeum.jpg
+- `assets/food/tomchien.jpg` — Deep fried prawns with shells, garlic sauce, ground black pepper.jpg · T.Tseng · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Deep_fried_prawns_with_shells,_garlic_sauce,_ground_black_pepper.jpg
+- `assets/food/tombo.jpg` — Grilled Garlic butter prawns with spicy prawn heads.jpg · Dixitkedar · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Grilled_Garlic_butter_prawns_with_spicy_prawn_heads.jpg
+- `assets/food/chagio.jpg` — Chả giò SG (nem rán giòn) ở quán bún riêu Bà Ti ng26th7n2023 (1).jpg · Phương Huy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_gi%C3%B2_SG_(nem_r%C3%A1n_gi%C3%B2n)_%E1%BB%9F_qu%C3%A1n_b%C3%BAn_ri%C3%AAu_B%C3%A0_Ti_ng26th7n2023_(1).jpg
+- `assets/food/raumuong.jpg` — Nghêu hấp sn 2012 (3).JPG · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:Ngh%C3%AAu_h%E1%BA%A5p_sn_2012_(3).JPG
+- `assets/food/raumuong2.jpg` — Rau muống xào tỏi, tháng 4 năm 2018.jpg · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:Rau_mu%E1%BB%91ng_x%C3%A0o_t%E1%BB%8Fi,_th%C3%A1ng_4_n%C4%83m_2018.jpg
+- `assets/food/sodiep.jpg` — Sò điệp nướng với đậu phộng (1).jpg · Phương Huy · Public domain · https://commons.wikimedia.org/wiki/File:S%C3%B2_%C4%91i%E1%BB%87p_n%C6%B0%E1%BB%9Bng_v%E1%BB%9Bi_%C4%91%E1%BA%ADu_ph%E1%BB%99ng_(1).jpg
+- `assets/food/comchien.jpg` — Seafood Fried Rice.jpg · ProjectManhattan · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Seafood_Fried_Rice.jpg
+- `assets/food/caphe.jpg` — Cà phê sữa đá.jpg · 하나두리 · CC BY 2.0 kr · https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1.jpg
+- `assets/food/caphe2.jpg` — Cà phê sữa đá preparation.jpg · 하나두리 · CC BY 2.0 kr · https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_preparation.jpg
+- `assets/food/banhcan.jpg` — Bánh căn in phan rang, vietnam.jpg · Saigon Time · CC0 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_in_phan_rang,_vietnam.jpg
+- `assets/food/dau.jpg` — Dâu tây trồng tại Đà Lạt (Việt Nam).jpg · Goodmorninghpvn · Public domain · https://commons.wikimedia.org/wiki/File:D%C3%A2u_t%C3%A2y_tr%E1%BB%93ng_t%E1%BA%A1i_%C4%90%C3%A0_L%E1%BA%A1t_(Vi%E1%BB%87t_Nam).jpg
+- `assets/food/kalguksu.jpg` — Korean.noodle-Kalguksu-01.jpg · jslander · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Korean.noodle-Kalguksu-01.jpg

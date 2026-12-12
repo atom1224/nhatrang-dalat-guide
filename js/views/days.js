@@ -9,6 +9,7 @@ import * as store from '../store.js';
 import { loadGeo, loadGuide, dayPlan } from '../geo.js';
 import { makeMap, sketchSvg, BOX, legMin, LEG_NOTE, minText, km, dist } from '../map.js';
 import { aiReady } from './ask.js';
+import { mealOf, mealBlock } from './food.js';
 
 const KIND = { 관광: 'sea', 체험: 'pine', 식사: 'move', 이동: 'move', 쇼핑: '', 차창: '' };
 const pname = (p) => (p.name === '집 출발' && app.priv ? `${homeLabel()} 출발` : p.name);
@@ -46,7 +47,7 @@ function dayList(v, sel) {
       <span class="latin">DAY ${d.n} · ${esc(d.date)} (${esc(d.wd)})</span>
       <h2 style="margin:4px 0 2px">${esc(d.title)}</h2>
       <div class="sub">${esc(d.route)}</div>
-      <div class="meals">${['아침', '점심', '저녁'].map((k, i) => `<div><span class="k">${k}</span><span class="v">${esc(d.meals[i])}</span></div>`).join('')}</div>
+      <div class="meals">${['아침', '점심', '저녁'].map((k, i) => { const href = mealHref(d, d.meals[i]); return href ? `<a href="${href}"><span class="k">${k}</span><span class="v">${esc(d.meals[i])} ${icon('right')}</span></a>` : `<div><span class="k">${k}</span><span class="v">${esc(d.meals[i])}</span></div>`; }).join('')}</div>
       <hr class="divider">
       <div class="row top">${icon('bed')}<div class="grow"><b>${esc(ph?.name || st.name)}</b><div class="sub">${esc(ph?.name ? ph.address || '' : st.cand)}</div></div></div>
       ${wear ? `<hr class="divider"><div class="row top">${icon('shirt')}<div class="grow"><b>${esc(wear.wear)}</b><div class="sub">챙길 것: ${esc(wear.bag.join(', '))}</div></div></div>` : ''}
@@ -65,6 +66,14 @@ function dayList(v, sel) {
               ${icon('right', 'chev')}</a></div></li>`;
       }).join('')}
     </ol>`;
+}
+
+// 식사 칸 → 음식 안내(호텔 조식은 음식 한 장, 나머지는 식당 화면의 메뉴 탭)
+function mealHref(d, meal) {
+  if (/호텔 조식/.test(meal)) return '#/food/buffet';
+  const key = String(meal || '').split('(')[0].trim(); if (!key || key === '–' || key === '불포함') return '';
+  const id = d.stops.find((s) => TRIP.places[s]?.kind === '식사' && TRIP.places[s].name.includes(key));
+  return id && mealOf(id) ? `#/place/${id}` : '';
 }
 
 // 지도·레일: 표시 값만. 장소 화면: 구글 '보통' 범위도 함께.
@@ -205,14 +214,14 @@ async function dayPlaces(v, sel) {
   v.innerHTML = `<div class="plist">${plan.stops.filter((s) => !s.hotel).map((s) => {
     const G = guide[s.id] || {};
     return `<a class="pcardv city-${s.city}" href="#/place/${s.id}">
-      ${photo({ ...s.p, city: s.city })}
+      ${photo({ ...s.p, city: s.city }).replace(' role="button" tabindex="0" aria-label="사진 크게 보기"', '')}
       <div class="pc-b"><span class="latin muted">${s.win ? '차창' : s.n ? `${s.n}번째` : esc(s.p.kind)}${s.done ? ' · 다녀옴' : ''}</span><b>${esc(s.name)}</b><span class="sub">${esc(G.hook || s.p.one || '')}</span></div>
     </a>${s.next ? `<div class="pflow">${icon('bus')} ${legText(s.next)}</div>` : ''}`;
   }).join('')}</div>`;
 }
 
 // ---------- 장소 화면 (4탭) ----------
-const TABS = [['glance', '한눈에'], ['story', '이야기'], ['walk', '둘러보기'], ['map', '지도']];
+const TABS = [['menu', '메뉴'], ['glance', '한눈에'], ['story', '이야기'], ['walk', '둘러보기'], ['map', '지도']];
 export async function renderPlace(v, id) {
   const p = TRIP.places[id];
   if (!p) { v.innerHTML = '<p>장소를 찾지 못했어요.</p>'; return; }
@@ -224,9 +233,9 @@ export async function renderPlace(v, id) {
   const me = plan?.stops.find((s) => s.id === id);
   const walkDots = (n) => `<span class="walk" aria-label="걷기 난이도 ${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   const walk = G.walk || p.walk, dress = G.dress || p.dress, stay = G.stay;
-  const has = { glance: true, story: !!(G.stories?.length || G.words?.length), walk: !!(G.route?.length || G.mustSee?.length || G.howTo?.length), map: !!(g.pts[id]) || !!p.q };
+  const has = { menu: !!mealOf(id), glance: true, story: !!(G.stories?.length || G.words?.length), walk: !!(G.route?.length || G.mustSee?.length || G.howTo?.length), map: !!(g.pts[id]) || !!p.q };
   const tabs = TABS.filter(([k]) => has[k]);
-  let cur = store.get('ptab', 'glance'); if (!tabs.find(([k]) => k === cur)) cur = 'glance';
+  let cur = has.menu ? 'menu' : store.get('ptab', 'glance'); if (!tabs.find(([k]) => k === cur)) cur = 'glance';
   v.innerHTML = `
     <a class="back" href="#/days/${day?.n || ''}/${day && day.n >= 2 && day.n <= 4 ? 'map' : 'list'}">${icon('left')} DAY ${day?.n || ''} 일정</a>
     <div class="pl-photo">${photo({ ...p, city: p.city || day?.city })}<span class="pl-kind">${esc(p.kind)}${day ? ` · DAY ${day.n}` : ''}${me?.n ? ` · ${me.n}번째` : ''}</span></div>
@@ -243,10 +252,10 @@ export async function renderPlace(v, id) {
   const box = v.querySelector('#ptab');
   let mapCtl = null;
   const show = (k) => {
-    cur = k; store.set('ptab', k);
+    cur = k; if (k !== 'menu') store.set('ptab', k);
     v.querySelectorAll('[data-pt]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === k)));
     if (mapCtl) { mapCtl.destroy(); mapCtl = null; }
-    box.innerHTML = k === 'glance' ? tabGlance(p, G) + (has.walk ? '' : walkExtras(p, G)) + (has.story ? '' : srcList(G)) + (aiReady() && !id.startsWith('cxr') && !id.startsWith('cjj') ? `<a class="btn block askplace" href="#/tools/ask/p-${id}">${icon('chat')} 이 장소에 대해 물어보기</a>` : '') : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
+    box.innerHTML = k === 'menu' ? mealBlock(id, { hero: false }) : k === 'glance' ? tabGlance(p, G) + (has.walk ? '' : walkExtras(p, G)) + (has.story ? '' : srcList(G)) + (aiReady() && !id.startsWith('cxr') && !id.startsWith('cjj') ? `<a class="btn block askplace" href="#/tools/ask/p-${id}">${icon('chat')} 이 장소에 대해 물어보기</a>` : '') : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
     wireTools(box);
     if (k === 'map') mountPlaceMap(box, id, g, plan, me, p, G).then((c) => { mapCtl = c; });
     // 탭을 누르면 탭 줄이 위에 붙은 채 그 탭의 첫 카드가 바로 아래에 오게

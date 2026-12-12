@@ -10,6 +10,7 @@ import { boardingPass, seatsHtml } from './book.js';
 import { loadGeo, dayPlan } from '../geo.js';
 import { sketchSvg, dist, km, legMin, minText } from '../map.js';
 import { aiToolFor } from './ask.js';
+import { mealOf, mealBlock } from './food.js';
 
 // ---------- 위치: 정차 근처면 그 순간으로, 버스에선 다음까지 ----------
 const GEO = { fix: null, at: 0, busy: false, geo: null };
@@ -139,6 +140,12 @@ export function wxCard(key, el, dateISO) {
 }
 
 // ---------- 화면 ----------
+// 식사 순간이면 "오늘 나오는 음식", 같은 때의 다음 순간이 식사면 "곧 먹을 음식"
+function mealNow(m, next) {
+  if (m.place && mealOf(m.place)) return mealBlock(m.place);
+  if (next?.place && mealOf(next.place) && next.band && next.band === m.band) return mealBlock(next.place, { label: '곧 먹을 음식' });
+  return '';
+}
 export function renderNow(v) {
   const t = now();
   const day = dayIndex(t);
@@ -207,7 +214,7 @@ export function renderNow(v) {
   else extra = today(dInfo);
 
   v.innerHTML = `${testing ? `<div class="note sea">시험 모드 · ${esc(new URLSearchParams(location.search).get('now'))}</div>` : ''}
-    ${head}${hello}${meet}${card}${toolRow}${tips}${nextCard}${past}${extra}`;
+    ${head}${hello}${meet}${card}${mealNow(m, next)}${toolRow}${tips}${nextCard}${past}${extra}`;
 
   wireTools(v, () => renderNow(v));
   const nb = v.querySelector('#nextBtn');

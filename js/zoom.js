@@ -7,16 +7,24 @@ import { icon } from './icons.js';
 let box = null, items = [], at = 0, pushed = false;
 const S = { scale: 1, x: 0, y: 0 };
 
+let lastFocus = null;
 export function initZoom() {
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('img[data-zoom]');
+    const img = e.target.closest('img[data-zoom]') || e.target.closest('.zoomable')?.querySelector('img[data-zoom]');
     if (!img || box) return;
+    lastFocus = img.closest('[tabindex]');
     e.preventDefault(); e.stopPropagation();
     const g = img.closest('[data-zgroup]') || img.closest('#view');
     const list = g ? [...g.querySelectorAll('img[data-zoom]')] : [img];
     open(list.map((x) => ({ src: x.currentSrc || x.src, big: x.dataset.big || '', cap: x.dataset.cap || x.alt || '', credit: x.dataset.credit || '' })), Math.max(0, list.indexOf(img)));
   }, true);
-  addEventListener('popstate', () => { if (box) close(true); });
+  addEventListener('popstate', () => { if (box) { close(true); if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); } });
+  // 키보드: 사진(role=button)에서 Enter·Space로 크게 보기
+  document.addEventListener('keydown', (e) => {
+    if (box || (e.key !== 'Enter' && e.key !== ' ')) return;
+    const z = e.target.closest?.('.zoomable[role=button]'); if (!z || e.target !== z) return;
+    e.preventDefault(); z.querySelector('img[data-zoom]')?.click();
+  });
 }
 
 function open(list, i) {

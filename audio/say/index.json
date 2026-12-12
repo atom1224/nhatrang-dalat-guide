@@ -23,6 +23,10 @@
 "h": "be298e1d34e6",
 "v": "edge"
 },
+"beer": {
+"h": "496c976165b8",
+"v": "edge"
+},
 "bigger": {
 "h": "ddcaead4e4a5",
 "v": "edge"
@@ -33,6 +37,10 @@
 },
 "blanket": {
 "h": "0734ab79e28e",
+"v": "edge"
+},
+"bochin": {
+"h": "5490b081667f",
 "v": "edge"
 },
 "breakfast": {
@@ -69,7 +77,7 @@
 },
 "cilantro": {
 "h": "0656737b3f68",
-"v": "edge2"
+"v": "edge"
 },
 "clean": {
 "h": "fc3aeeccc576",
@@ -89,7 +97,7 @@
 },
 "diarrhea": {
 "h": "a99cb69b555d",
-"v": "edge2"
+"v": "edge"
 },
 "discount": {
 "h": "b99d762ba12f",
@@ -125,7 +133,15 @@
 },
 "hard": {
 "h": "1cc3e5ce2ebf",
-"v": "edge2"
+"v": "edge"
+},
+"haspeanut": {
+"h": "d338d1b1dd3e",
+"v": "edge"
+},
+"hasshrimp": {
+"h": "004458930e76",
+"v": "edge"
 },
 "havemed": {
 "h": "69060142c627",
@@ -145,6 +161,14 @@
 },
 "hospital": {
 "h": "e5f8aa57f491",
+"v": "edge"
+},
+"hottea": {
+"h": "30a33b4bfb70",
+"v": "edge"
+},
+"howeat": {
+"h": "eb2878d4ad5b",
 "v": "edge"
 },
 "howlong": {
@@ -169,7 +193,7 @@
 },
 "lesssweet": {
 "h": "843d045630f5",
-"v": "google"
+"v": "edge"
 },
 "look": {
 "h": "451c21e0ddd7",
@@ -189,11 +213,27 @@
 },
 "meter": {
 "h": "ec952687271c",
-"v": "edge2"
+"v": "edge"
+},
+"morepaper": {
+"h": "ed3192cf4062",
+"v": "google"
+},
+"morequay": {
+"h": "6db9b8b38fe8",
+"v": "edge"
+},
+"morerau": {
+"h": "f89b2b5eea10",
+"v": "edge"
+},
+"moresauce": {
+"h": "3c0289b1243c",
+"v": "edge"
 },
 "napkin": {
 "h": "09d1fe615f98",
-"v": "edge2"
+"v": "edge"
 },
 "no": {
 "h": "62a13b410973",
@@ -243,6 +283,10 @@
 "h": "2e7e1d1b3c5f",
 "v": "edge"
 },
+"phochin": {
+"h": "a0d3f79456c6",
+"v": "edge2"
+},
 "phonelost": {
 "h": "22169f4e2a38",
 "v": "edge"
@@ -265,7 +309,7 @@
 },
 "receipt": {
 "h": "c9e285c4ce96",
-"v": "edge2"
+"v": "edge"
 },
 "recommend": {
 "h": "ead4d230e77e",
@@ -275,9 +319,13 @@
 "h": "2498940a4b12",
 "v": "edge2"
 },
+"scissors": {
+"h": "2c76201ceac5",
+"v": "edge"
+},
 "shoulder": {
 "h": "7c610171ae9d",
-"v": "edge2"
+"v": "edge"
 },
 "sim": {
 "h": "f40acee1e7c7",
@@ -365,6 +413,10 @@
 },
 "water2": {
 "h": "59dec03418eb",
+"v": "edge"
+},
+"whatin": {
+"h": "4af783780d98",
 "v": "edge"
 },
 "where": {

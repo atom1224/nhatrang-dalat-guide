@@ -1,5 +1,6 @@
 // 여러 화면이 같이 쓰는 도구: 도구 버튼, 30초 점검, 메모 칸, 보여 주기, QR.
 import { TRIP } from '../../data/trip.js';
+import { FOOD_SAY } from '../../data/food.js';
 import { icon } from '../icons.js';
 import { voiceButton } from '../audio.js';
 import * as store from '../store.js';
@@ -97,7 +98,7 @@ export function stampFx(parent, text = '완료') {
 // ---------- 보여 주기 회화 ----------
 export function findPhrase(id) {
   for (const c of TRIP.phrases) { const p = c.items.find((x) => x.id === id); if (p) return p; }
-  return null;
+  return FOOD_SAY.find((x) => x.id === id) || null;
 }
 export function showPhrase(p) {
   const f = showBig(p.vi, `${esc(p.ko)}<br><span class="sub">${esc(p.pr)}</span>`, `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>`);
@@ -214,7 +215,7 @@ export const photoCredit = (key) => (credits || []).find((c) => c.key === key);
 export function photo(place) {
   const cr = place.photo && photoCredit(place.photo);
   const city = place.city || 'sea';
-  if (cr) return `<figure class="photo zoomable city-${city}">${zimg(`assets/photos/${cr.file || place.photo + '.jpg'}`, place.name, cr)}<figcaption class="cap">${esc(cr.author)} · ${esc(cr.license)}</figcaption></figure>`;
+  if (cr) return `<figure class="photo zoomable city-${city}" role="button" tabindex="0" aria-label="사진 크게 보기">${zimg(`assets/photos/${cr.file || place.photo + '.jpg'}`, place.name, cr)}<figcaption class="cap">${esc(cr.author)} · ${esc(cr.license)}</figcaption></figure>`;
   return `<figure class="photo city-${city}"><div class="tile">${tilePattern()}<span class="latin" style="opacity:.8">${esc(place.kind || '')}</span><b lang="vi">${esc(place.vi || place.name)}</b></div></figure>`;
 }
 // 누르면 크게 보는 사진. cr: 출처(credits.json 한 줄). 크게 볼 때는 위키미디어에서 긴 변 1600px 사진을 받아요(인터넷 있을 때만).

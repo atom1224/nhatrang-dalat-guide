@@ -15,6 +15,7 @@ import { rates } from './tools.js';
 import { momentIndex } from './now.js';
 import { loadGuide } from '../geo.js';
 import { voiceButton, viNum } from '../audio.js';
+import { foodLines } from './food.js';
 
 export const aiReady = () => !!(app.priv?.ai?.relay && app.priv?.ai?.token);
 const SID = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
@@ -228,7 +229,7 @@ async function askContext(pids) {
     const d = TRIP.days.find((x) => x.n === sit.day);
     lines.push(`[오늘] DAY ${sit.day} ${d?.title || ''}${sit.m ? ` · 지금 순간: ${sit.m.title} — ${short(sit.m.line, 120)}` : ''}`);
   } else lines.push(`[오늘] 여행 ${sit.day < 1 ? '전' : '뒤'}`);
-  (pids && pids.length ? pids : sit.place ? [sit.place] : []).forEach((id) => { const l = placeLines(id, G); if (l) lines.push(l); });
+  (pids && pids.length ? pids : sit.place ? [sit.place] : []).forEach((id) => { const l = placeLines(id, G); if (l) lines.push(l); const f = foodLines(id); if (f) lines.push(f); });
   lines.push(`[일정] ${TRIP.days.map((d) => `DAY ${d.n} ${d.title}`).join(' / ')}`);
   lines.push(`[돈과 팁] 가이드·기사 경비 1인 $50(상품 불포함), 마사지 팁 1인 $4. ${(SAFETY.tips || []).map(([a, b]) => `${a}: ${b}`).join(', ')}`);
   lines.push(`[환율] 1만 동 ≈ ${fmt(Math.round(10000 / r.vndKrw / 10) * 10)}원, 1달러 ≈ ${fmt(r.usdVnd)}동`);
@@ -352,7 +353,7 @@ function sayCard(q, r, fromCard) {
   return `<section class="card askres"><span class="latin">${fromCard ? '준비된 카드 · 인터넷 없이' : '베트남어로'}</span>
     <div class="vi big" lang="vi">${esc(r.vi)}</div><p class="pr">${esc(r.pron || r.pr || '')}</p>
     <p class="sub">뜻 확인: ${esc(r.back || r.ko || q)}</p>
-    <div class="btns"><button class="btn primary showit">${icon('chat')} 직원에게 보여 주기</button><button class="btn sayit">${icon('speaker')} 읽어 주기</button></div></section>`;
+    <div class="btns stack"><button class="btn primary showit">${icon('chat')} 직원에게 보여 주기</button><button class="btn sayit">${icon('speaker')} 읽어 주기</button></div></section>`;
 }
 function showSay(q, r) {
   const f = showBig(r.vi, `${esc(r.back || q)}<br><span class="sub">${esc(r.pron || '')}</span>`, `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>`);
