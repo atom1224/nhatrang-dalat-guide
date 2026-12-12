@@ -387,3 +387,21 @@ html.big .askres .vi.big{font-size:1.5rem}
 .sosbtn{background:#B4282E;color:#fff;border-color:#B4282E;min-height:56px;margin:10px 0 0}
 .show.order .vi{white-space:pre-line}
 .askplace{margin-top:14px}
+/* 대장 점검 2차: 묻기 답 자리, 주문서 버튼, 앨범 고르기 */
+#askout.on{min-height:calc(100vh - var(--top-h,64px) - var(--tab-h,64px) - 24px);scroll-margin-top:calc(var(--top-h,64px) + 8px)}
+.askq{margin:4px 0 0;font-size:1.05rem;display:flex;gap:8px;align-items:flex-start;color:var(--ink-2)}
+.askq b{color:var(--ink);font-weight:700;word-break:keep-all}
+.askres .ans{font-size:1.25rem;line-height:1.6;word-break:keep-all}
+html.big .askres .ans{font-size:1.2rem}
+.askmore{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.askmore .askchips{margin-top:4px}
+.askmore-say{flex-direction:column;gap:2px;min-height:64px}
+.askmore-say .sub{display:block;font-weight:500;font-size:.9em;opacity:.85;color:inherit}
+.obtn{display:flex;align-items:center;justify-content:center;gap:10px}
+.obtn .ot{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left}
+.obtn .ot b{font-size:1.1rem;white-space:nowrap}
+.obtn #ocount{font-size:.85rem;font-weight:600;opacity:.9;white-space:nowrap}
+.orderbar .btn.obtn{font-size:1rem}
+.linkbtn.album{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:10px 4px;color:var(--ink-2);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.linkbtn.album svg{width:18px;height:18px}
+.photoprev{background:color-mix(in srgb,var(--ink) 6%,var(--surface))}

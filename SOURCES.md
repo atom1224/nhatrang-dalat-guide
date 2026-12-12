@@ -56,7 +56,7 @@
 - 음식·회화(고수 빼기 등): https://localvietnam.com/culture/cuisine/banh-xeo/ , https://vietnamcoracle.com/fresh-herbs-spices-in-vietnamese-food-a-guide
 - 침향 구매 요령: https://dulichso.khanhhoa.gov.vn/en/article/how-to-buy-bird-s-nest-agarwood-and-dried-seafood-without-being-scammed-4f0
 - 지폐 2만/50만 혼동: 여행 안내 다수(지폐 색은 단순화한 표기)
-- 호텔: bestwestern.com (Best Western Premier Marvella Nha Trang · Imperial Dalat Hotel, BW Premier Collection)
+- 호텔: bestwestern.com (호텔 이름은 잠금 안쪽에만)
 - 카카오톡 외부 브라우저 메뉴: 사용 안내 글(공식 도움말 없음)
 
 ## 사진

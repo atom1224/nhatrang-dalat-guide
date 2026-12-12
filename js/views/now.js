@@ -166,7 +166,7 @@ export function renderNow(v) {
 
   const hello = r.role ? helloLine(r, day) : '';
   const meet = meetBand(t, day);
-  const aiT = aiToolFor(m);
+  const aiT = aiToolFor(m, day);
   const tools = aiT ? [(m.tools || [])[0], aiT, ...(m.tools || []).slice(1)].filter(Boolean).slice(0, 5) : (m.tools || []).slice(0, 4);
   const personal = (r.parent && m.parent) ? m.parent : (r.kid && m.kid) ? m.kid : null;
   const memoInline = (m.tools || []).filter((x) => x.startsWith('memo:')).map((x) => x.slice(5)).filter((k) => memoText(k)).map((k) => `<div class="memo-inline">${icon('clipboard')} ${esc(memoText(k))}</div>`).join('');

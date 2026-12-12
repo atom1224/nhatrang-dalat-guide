@@ -54,6 +54,8 @@ export const BOX = {
   all: null,
   nt: [[109.17, 12.19], [109.235, 12.29]],
   dl: [[108.40, 11.90], [108.50, 12.06]],
+  // 달랏 시내만(기차역·대성당·야시장·호텔·크레이지 하우스·바오다이)
+  dlc: [[108.426, 11.926], [108.472, 11.955]],
 };
 
 function circle(lon, lat, r) {
@@ -91,7 +93,7 @@ export async function makeMap(opts) {
   // 바다·강·호수 이름(바탕 지도 글꼴에 한글이 없어서 따로 얹어요)
   WATER.forEach((w) => {
     const e = document.createElement('div'); e.className = 'wlbl'; e.textContent = w.t; e.setAttribute('aria-hidden', 'true');
-    new gl.Marker({ element: e }).setLngLat([w.lon, w.lat]).addTo(map); waters.push([e, w.z || 11.5]);
+    new gl.Marker({ element: e }).setLngLat([w.lon, w.lat]).addTo(map); waters.push([e, w.z || 11.5, [w.lon, w.lat]]);
   });
   // 구간 시간 표지
   const tags = [];
@@ -112,10 +114,20 @@ export async function makeMap(opts) {
   const tidy = () => {
     if (dead) return;
     const z = map.getZoom();
-    waters.forEach(([e, mz]) => { e.style.visibility = z >= mz ? '' : 'hidden'; });
     const pts = markers.map((m) => map.project(m.getLngLat()));
     const placed = [];
     const W = opts.el.clientWidth, H = opts.el.clientHeight;
+    // 지도 위에 떠 있는 칩·버튼 자리(표지·이름표가 그 밑에 숨지 않게)
+    const mr = opts.el.getBoundingClientRect();
+    const over = [...(opts.el.parentElement?.querySelectorAll('.mapbar .chip, .mapbar .btn') || [])].map((e) => e.getBoundingClientRect())
+      .filter((r) => r.width).map((r) => ({ x0: r.left - mr.left - 4, x1: r.right - mr.left + 4, y0: r.top - mr.top - 4, y1: r.bottom - mr.top + 4 }));
+    const hitOver = (x0, x1, y0, y1) => over.some((b) => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0);
+    waters.forEach(([e, mz, ll]) => {
+      if (z < mz) { e.style.visibility = 'hidden'; return; }
+      const q = map.project(ll), hw = (e.offsetWidth || 60) / 2, hh = 9;
+      const hit = pts.some((p) => Math.abs(p.x - q.x) < hw + 16 && Math.abs(p.y - q.y) < hh + 16) || hitOver(q.x - hw, q.x + hw, q.y - hh, q.y + hh);
+      e.style.visibility = hit ? 'hidden' : '';
+    });
     tags.forEach(({ l, m }) => {
       const c = l.coords, n = c.length, el = m.getElement();
       const a = map.project(c[0]), b = map.project(c[n - 1]);
@@ -123,17 +135,19 @@ export async function makeMap(opts) {
       if (!l.agency && Math.hypot(a.x - b.x, a.y - b.y) < 44) { el.style.visibility = 'hidden'; return; }
       el.style.visibility = '';
       const hw = (el.offsetWidth || 50) / 2 + 2, hh = 12;
-      const cand = [l.mid, ...[0.5, 0.38, 0.62, 0.28, 0.72, 0.18, 0.82, 0.1, 0.9].map((f) => c[Math.round(f * (n - 1))])];
+      const fs = [0.5]; for (let k = 1; k <= 9; k++) fs.push(0.5 - k * 0.05, 0.5 + k * 0.05);
+      const cand = [l.mid, ...fs.map((f) => c[Math.round(f * (n - 1))]), ...c]; // 마지막엔 선의 모든 점(수백 개 안쪽)
       let best = null, bs = -1e9;
       for (const ll of cand) {
         const q = map.project(ll);
-        if (q.x < hw || q.x > W - hw || q.y < hh || q.y > H - hh) continue;
+        if (q.x < hw || q.x > W - hw || q.y < hh || q.y > H - hh || hitOver(q.x - hw, q.x + hw, q.y - hh, q.y + hh)) continue;
         const sc = Math.min(999, ...pts.map((p) => Math.max(Math.abs(p.x - q.x) - hw - 17, Math.abs(p.y - q.y) - hh - 17)),
           ...placed.map((p) => Math.max(Math.abs(p.x - q.x) - hw - p.hw, Math.abs(p.y - q.y) - 2 * hh)));
         if (sc > bs) { bs = sc; best = { ll, q }; }
         if (sc > 3) break;
       }
-      if (best) { m.setLngLat(best.ll); best.q.hw = hw; placed.push(best.q); } else el.style.visibility = 'hidden';
+      // 빈자리가 없으면 겹쳐 놓지 않고 숨겨요(확대하면 다시 보여요). 버스 구간 표지는 늘 보여요.
+      if (best && (bs >= -3 || l.agency)) { m.setLngLat(best.ll); best.q.hw = hw; placed.push(best.q); } else el.style.visibility = 'hidden';
     });
     // 이름표: 다음 장소·선택한 장소 먼저, 그다음 번호 순
     const order = markers.slice().sort((a, b) => rank(a) - rank(b));
@@ -146,7 +160,7 @@ export async function makeMap(opts) {
       const R = { x0: p.x + 18, x1: p.x + 20 + w, y0: p.y - h / 2, y1: p.y + h / 2 };
       const L = { x0: p.x - 20 - w, x1: p.x - 18, y0: p.y - h / 2, y1: p.y + h / 2 };
       const own = () => boxes.filter((b) => !(Math.abs((b.x0 + b.x1) / 2 - p.x) < 1 && Math.abs((b.y0 + b.y1) / 2 - p.y) < 1));
-      const free = (r) => r.x0 >= 2 && r.x1 <= W - 2 && !own().some((b) => r.x0 < b.x1 && r.x1 > b.x0 && r.y0 < b.y1 && r.y1 > b.y0);
+      const free = (r) => r.x0 >= 2 && r.x1 <= W - 2 && !hitOver(r.x0, r.x1, r.y0, r.y1) && !own().some((b) => r.x0 < b.x1 && r.x1 > b.x0 && r.y0 < b.y1 && r.y1 > b.y0);
       if (free(R)) { lb.style.visibility = ''; boxes.push(R); } else if (free(L)) { lb.style.visibility = ''; lb.classList.add('left'); boxes.push(L); }
     });
   };

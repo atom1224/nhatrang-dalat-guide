@@ -108,11 +108,13 @@ async function dayMap(v, sel) {
   const pins = located.filter((s, i) => located.findIndex((x) => x.id === s.id) === i).map((s) => ({ id: s.id, lat: s.pt.lat, lon: s.pt.lon, n: s.n, city: s.city, icon: s.icon, kind: s.hotel ? 'hotel' : s.win ? 'win' : '', label: s.name, short: s.short, state: s.done ? 'done' : plan.next && plan.next.id === s.id && dayIndex() === sel ? 'next' : '' }));
   const lines = plan.lines.map((l) => ({ coords: l.coords, mid: l.mid, label: l.agency ? l.agency : minText(l.m) }));
   plan.lines.filter((l) => l.tail).forEach((l) => { const c = l.coords.slice(Math.floor(l.coords.length * 0.82)); lines.push({ coords: c, mid: c[Math.floor(c.length / 2)], label: `공항까지 ${minText(l.tail.gm)}`, noLine: true }); });
+  // 3·4일차 기본 보기: 그날 달랏 정차 전체(나트랑 호텔·공항은 빼고)
+  const dayB = boundsOf(located.filter((s) => s.pt && s.pt.lon < 108.7).map((s) => s.pt), 0.006) || BOX.dl;
   let ctl = null;
   const el = v.querySelector('#dmap');
   try {
     el.innerHTML = '';
-    ctl = await makeMap({ el, pins, lines, fit: sel === 2 ? BOX.nt : sel === 3 || sel === 4 ? BOX.dl : allB, onPin: (id) => { const c = rail.querySelector(`[data-id="${id}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); sel1(id); } } });
+    ctl = await makeMap({ el, pins, lines, fit: sel === 2 ? BOX.nt : sel === 3 || sel === 4 ? dayB : allB, onPin: (id) => { const c = rail.querySelector(`[data-id="${id}"]`); if (c) { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); sel1(id); } } });
   } catch (e) {
     el.innerHTML = sketchSvg(pins, lines);
   }
@@ -122,7 +124,7 @@ async function dayMap(v, sel) {
     const k = b.dataset.box;
     if (k === 'all') ctl.fit(allB);
     else if (k === 'hotel') ctl.fit(boundsOf(hotels.map((s) => s.pt), 0.01));
-    else ctl.fit(BOX[k]);
+    else ctl.fit(k === 'dl' ? BOX.dlc : BOX[k]);
   });
   // 레일을 넘기면 지도가 따라가요
   let t;

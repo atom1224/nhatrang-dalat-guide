@@ -397,7 +397,7 @@ export const TRIP = {
       { id: 'korean', vi: 'Tôi là người Hàn Quốc', pr: '또이 라 응어이 한 꾸옥', ko: '저는 한국 사람이에요' },
     ] },
     { cat: '식당', key: 'eat', items: [
-      { id: 'cilantro', vi: 'Không cho rau mùi', pr: '콩 쪼 자우 무이', ko: '고수 빼 주세요' },
+      { id: 'cilantro', vi: 'Không cho ngò (rau mùi)', pr: '콩 쪼 응오 (자우 무이)', ko: '고수 빼 주세요' },
       { id: 'noice', vi: 'Không đá', pr: '콩 다', ko: '얼음 빼 주세요' },
       { id: 'nospicy', vi: 'Không cay', pr: '콩 까이', ko: '맵지 않게 해 주세요' },
       { id: 'water', vi: 'Cho tôi nước suối', pr: '쪼 또이 느억 쑤오이', ko: '생수 주세요' },
@@ -444,6 +444,7 @@ export const TRIP = {
       { id: 'breakfast', vi: 'Ăn sáng ở đâu?', pr: '안 쌍 어 더우', ko: '아침은 어디서 먹어요?' },
       { id: 'luggage', vi: 'Tôi gửi hành lý được không?', pr: '또이 그이 하인 리 드억 콩', ko: '짐을 맡길 수 있어요?' },
       { id: 'clean', vi: 'Dọn phòng giúp tôi', pr: '존 퐁 줍 또이', ko: '방 청소해 주세요' },
+      { id: 'wake', vi: 'Sáng mai gọi điện báo thức cho tôi nhé', pr: '쌍 마이 고이 디엔 바오 툭 쪼 또이 녜', ko: '모닝콜 해 주세요(내일 아침)' },
       { id: 'roomcard', vi: 'Tôi bị mất thẻ phòng', pr: '또이 비 멋 테 퐁', ko: '방 카드를 잃어버렸어요' },
       { id: 'taxi', vi: 'Gọi taxi giúp tôi', pr: '고이 딱씨 줍 또이', ko: '택시 불러 주세요' },
     ] },

@@ -43,7 +43,7 @@ export function matchPhrase(q) {
 const CHIPS = {
   eat: { t: '식당', a: [['photo', '메뉴판 찍어 읽기']], p: ['cilantro', 'nospicy', 'water', 'recommend', 'bill', 'toilet'] },
   shop: { t: '시장·쇼핑', a: [['photo', '이거 뭐예요? 사진으로']], p: ['howmuch', 'writeprice', 'discount', 'look', 'card'] },
-  room: { t: '호텔', a: [['say', '프런트에 부탁하기']], p: ['towel', 'water2', 'aircon', 'wifi', 'checkout', 'luggage'] },
+  room: { t: '호텔', a: [['say', '프런트에 부탁하기']], p: ['towel', 'aircon', 'wifi', 'water2', 'wake', 'clean'] },
   massage: { t: '마사지', a: [], p: ['soft', 'hard', 'hurt', 'shoulder', 'cold', 'tip'] },
   temple: { t: '관광지', a: [['ask', '여기는 뭐가 유명해요?']], p: ['photo', 'canphoto', 'toilet', 'howmuch'] },
   bus: { t: '버스·이동', a: [], p: ['carsick', 'toilet', 'stop', 'slow'] },
@@ -53,16 +53,22 @@ export function situation(t = now()) {
   const day = dayIndex(t);
   if (day < 1 || day > 5) return { key: 'air', m: null, day };
   const { idx, list } = momentIndex(day, t);
-  const m = list[idx]; const p = m && TRIP.places[m.place];
-  let key = 'temple';
-  if (!m) key = 'temple';
-  else if (p?.kind === '식사' || /점심|저녁|아침 식사|식사/.test(m.title)) key = 'eat';
-  else if (p?.kind === '쇼핑' || m.place === 'market' || /쇼핑|시장|마트/.test(m.title)) key = 'shop';
-  else if (m.place === 'massage') key = 'massage';
-  else if (m.hotel || /호텔|체크인|체크아웃|숙소|잠자리|쉬어요/.test(m.title)) key = 'room';
-  else if (/공항|탑승|출국|입국|수속/.test(m.title)) key = 'air';
-  else if (m.id === 'd3-bus' || m.id === 'd4-busdown' || /버스|이동/.test(m.title)) key = 'bus';
-  return { key, m, day, place: m?.place && TRIP.places[m.place] ? m.place : null };
+  const m = list[idx];
+  return { key: momentKey(m, day), m, day, place: m?.place && TRIP.places[m.place] ? m.place : null };
+}
+// 순간 하나가 어떤 묶음인지(물어보기 칩과 지금 화면 버튼이 같이 써요)
+const HOTEL_RE = /호텔|체크인|체크아웃|숙소|잠자리|쉬어요|자기 전|방 나서|조식|자유시간|오늘 뭐 입지|돌아오지 않아요/;
+export function momentKey(m, day) {
+  if (!m) return 'temple';
+  if (day >= 5 || /\+09:00$/.test(m.at || '')) return 'air'; // 한국·귀국 날
+  const p = TRIP.places[m.place];
+  if (p?.kind === '식사' || /점심 ·|저녁 ·|아침 식사/.test(m.title)) return 'eat';
+  if (p?.kind === '쇼핑' || m.place === 'market' || /쇼핑|시장|마트/.test(m.title)) return 'shop';
+  if (m.place === 'massage') return 'massage';
+  if (/공항|탑승|출국|입국|수속|기내|깜란 도착|피켓/.test(m.title)) return 'air';
+  if (m.hotel || (!m.place && HOTEL_RE.test(m.title) && !/웹체크인/.test(m.title))) return 'room';
+  if (m.id === 'd3-bus' || m.id === 'd4-busdown' || m.id === 'd1-bus' || /버스|이동/.test(m.title)) return 'bus';
+  return 'temple';
 }
 
 // ---------------- 중계 호출 ----------------
@@ -134,6 +140,7 @@ const SYS_SAY = `${BASE}
 할 일: 한국어 부탁을 베트남 남부(나트랑·호찌민)에서 바로 통하는 자연스럽고 공손한 베트남어 한 문장으로 바꿔. 직원·기사·상인에게 화면을 내밀어 보여 주는 용도야.
 - 호칭(anh/chị/em)은 고르지 말고 생략하거나 문장 끝에 공손한 "ạ"·"giúp tôi"를 써.
 - 숫자·시간·개수는 그대로 옮겨.
+- 고수는 남부에서 쓰는 ngò로 쓰고 뒤에 (rau mùi)를 붙여(예: Không cho ngò (rau mùi)).
 - pron: 베트남어를 한글로 읽는 소리. 음절마다 띄어 쓰고 성조 표시는 하지 않아. ch·tr→ㅉ, gi·d·r→ㅈ, x·s→ㅆ, ph→ㅍ, th→ㅌ, kh→ㅋ, đ→ㄷ, ng·ngh→응, nh 받침→인, ư→으, ơ·â→어, ă→아.
 - back: 네 베트남어 문장을 한국어로 그대로 되번역(뜻이 맞는지 가족이 확인하는 용도). 원래 부탁과 뜻이 다르면 문장을 고쳐.
 예시
@@ -163,19 +170,56 @@ const SCH_PHOTO = { type: 'object', additionalProperties: false, required: ['kin
   picks: { type: 'array', items: { type: 'integer' } }, meaning: { type: 'string' }, todo: { type: 'string' }, note: { type: 'string' } } };
 
 const SYS_ASK = `${BASE}
-할 일: 가족의 질문에 답해. 아래 [우리 자료]와 [일정]에 있는 것을 먼저 써.
-- answer는 해요체 다섯 문장 이내, 가장 중요한 것부터.
-- [우리 자료]에 없고 확실하지 않으면 answer를 "확실하지 않아요. 가이드에게 물어보세요."로 시작하고, 널리 알려진 일반적인 것만 짧게 덧붙여. 값·시간·규정 숫자는 지어내지 않아.
+할 일: 가족의 질문에 답해. 아래 [우리 자료]와 [일정]에 있는 것을 먼저, 자신 있게 써.
+- answer는 해요체 네 문장 이내, 가장 중요한 것부터. 출처 이름(신문·사이트)은 빼.
+- 우리 여행에만 해당하는 사실(모이는 시간·장소, 일정 순서, 포함 여부, 우리가 내는 값)이 자료에 없을 때만 answer를 "확실하지 않아요. 가이드에게 물어보세요."로 시작해.
+- 흥정 요령, 팁 문화, 음식, 날씨 같은 일반 지식은 "보통은 …"으로 시작해 답해.
+- 값·요금·시간·개수 같은 숫자는 [우리 자료]·[돈과 팁]·[환율]에 그대로 있는 것만 써. 없으면 숫자 없이 "조금", "작은 돈"처럼 말해.
+- answer에는 베트남어 문장·단어, 베트남어를 한글로 적은 발음, 따옴표 속 현지 말을 절대 쓰지 마. 음식·장소는 한국어 이름으로(예: 반짠느엉, 린프억 사원).
+- 현지 직원·기사·상인에게 직접 할 말이 필요한 답이면 say에 그 말을 한국어 한 문장으로 적어(예: "이거 얼마예요?"). 필요 없으면 빈 문자열. 가이드는 한국어를 하니 가이드에게 물을 말은 say에 넣지 않아.
 - 아프거나 다쳤거나 사고·분실·도난이면 emergency를 true로 하고 answer 첫 문장은 "비상 화면에서 가이드에게 먼저 연락해요."로 해.
-- 베트남어로 말할 문장이 도움이 되면 "Cho tôi …(쪼 또이 …)"처럼 한 개만 넣어.
 예시
-질문: 여기 화장실 어디 있어요? → {"answer":"확실하지 않아요. 가이드에게 물어보세요. 직원에게 '냐 베 씽 어 더우?'라고 물으면 알려 줘요.","emergency":false}
-질문: 엄마가 넘어져서 무릎에서 피가 나요 → {"answer":"비상 화면에서 가이드에게 먼저 연락해요. 깨끗한 물로 씻고 깨끗한 천으로 눌러 피를 멈춰요. 많이 붓거나 걷기 힘들면 병원에 가요.","emergency":true}
-질문: 마사지 팁은 얼마 줘요? (우리 자료: 마사지 팁 1인 $4) → {"answer":"한 사람에 4달러예요. 끝나고 담당 마사지사에게 직접 드려요. 1달러 지폐로 미리 챙겨 두면 편해요.","emergency":false}`;
-const SCH_ASK = { type: 'object', additionalProperties: false, required: ['answer', 'emergency'], properties: { answer: { type: 'string' }, emergency: { type: 'boolean' } } };
+질문: 여기 화장실 어디 있어요? (자료 없음) → {"answer":"확실하지 않아요. 가이드에게 물어보세요. 보통은 식당이나 카페 화장실을 빌려 쓰고, 작은 돈을 내는 곳도 있어요.","say":"화장실이 어디예요?","emergency":false}
+질문: 엄마가 넘어져서 무릎에서 피가 나요 → {"answer":"비상 화면에서 가이드에게 먼저 연락해요. 깨끗한 물로 씻고 깨끗한 천으로 눌러 피를 멈춰요. 많이 붓거나 걷기 힘들면 병원에 가요.","say":"","emergency":true}
+질문: 마사지 팁은 얼마 줘요? (우리 자료: 마사지 팁 1인 $4) → {"answer":"한 사람에 4달러예요. 끝나고 담당 마사지사에게 직접 드려요. 1달러 지폐로 미리 챙겨 두면 편해요.","say":"","emergency":false}
+질문: 시장에서 깎아도 돼요? → {"answer":"보통은 값을 먼저 묻고, 조금 깎아 달라고 웃으며 말하면 돼요. 값이 붙어 있는 가게는 잘 안 깎아 줘요. 마음에 안 들면 웃으며 돌아서도 괜찮아요.","say":"조금 깎아 주세요","emergency":false}`;
+const SCH_ASK = { type: 'object', additionalProperties: false, required: ['answer', 'say', 'emergency'], properties: { answer: { type: 'string' }, say: { type: 'string' }, emergency: { type: 'boolean' } } };
 
 const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
-async function askContext(placeId) {
+// 질문에 나온 우리 장소(제목·흔한 다른 이름)
+const ALIAS = {
+  longson: ['롱선'], ponagar: ['포나가르'], 'cathedral-nt': ['나트랑 대성당', '핑크 성당', '핑크성당'], pho: ['퍼 틴', '퍼틴'], massage: ['마사지'],
+  mud: ['머드', '아이리조트', '온천', '워터파크'], 'dinner-nt': ['엇히엠'], xuanhuong: ['쑤언흐엉'], banhxeo: ['푸동', '반쎄오'],
+  datanla: ['다딴라', '코스터'], langbiang: ['랑비앙', '짚차'], stairs: ['천국의 계단', '천국의계단', '쓰어다'], station: ['기차역'],
+  linhphuoc: ['린프억', '린푸억', '병 조각 절'], 'cathedral-dl': ['달랏 대성당', '닭 성당', '수탉 성당'], jeyuk: ['코레아나'],
+  market: ['야시장', '나이트마켓', '밤 시장'], shop: ['침향', '쇼핑센터'], truclam: ['죽림', '케이블카'], baodai: ['바오다이'],
+  crazy: ['크레이지'], nakji: ['맘스키친'], moc: ['MOC', '씨푸드', '해산물 식당'],
+};
+export function placesIn(q) {
+  const t = String(q || ''); const hits = [];
+  for (const [id, names] of Object.entries(ALIAS)) {
+    const P = TRIP.places[id]; const all = [...names, ...(P ? [String(P.name).replace(/^(점심|저녁) · /, '').split(' · ')[0]] : [])];
+    let at = -1; all.forEach((n) => { const i = n ? t.indexOf(n) : -1; if (i >= 0 && (at < 0 || i < at)) at = i; });
+    if (at >= 0) hits.push([at, id]);
+  }
+  return hits.sort((a, b) => a[0] - b[0]).map(([, id]) => id).filter((id, i, a) => a.indexOf(id) === i).slice(0, 2);
+}
+function placeLines(pid, G) {
+  const P = TRIP.places[pid], g = G[pid];
+  if (!P && !g) return '';
+  const o = g?.ours || {};
+  const bits = [`[우리 자료: ${g?.name || P?.name}]`, g?.hook, short(g?.why || g?.knownFor || P?.one || '', 420)];
+  if (g?.stay) bits.push(`머무는 시간 ${g.stay}.`);
+  const incl = [...(o.incl || []), ...(P?.incl ? [`일정: ${P.incl}`] : [])]; if (incl.length) bits.push(`우리 일정: ${incl.join(' / ')}.`);
+  if (o.extra?.length) bits.push(`따로 드는 돈: ${o.extra.join(', ')}.`);
+  if (o.good) bits.push(`좋은 점: ${o.good}`); if (o.low) bits.push(`아쉬운 점: ${o.low}`);
+  if (g?.nums?.length) bits.push(`숫자: ${g.nums.slice(0, 6).map((x) => `${x.k} ${x.v}`).join(', ')}.`);
+  (g?.stories || []).slice(0, 5).forEach((x) => bits.push(`(${x.t}) ${short(x.p, 220)}`));
+  if (g?.mustSee?.length) bits.push(`꼭 볼 것: ${g.mustSee.join(', ')}.`);
+  const cau = g?.caution || P?.tips || []; if (cau.length) bits.push(`조심: ${cau.slice(0, 3).map((x) => short(x, 110)).join(' / ')}`);
+  return bits.filter(Boolean).join(' ').slice(0, 2600);
+}
+async function askContext(pids) {
   const t = now(), sit = situation(t), r = rates();
   const G = await loadGuide();
   const lines = [];
@@ -183,15 +227,7 @@ async function askContext(placeId) {
     const d = TRIP.days.find((x) => x.n === sit.day);
     lines.push(`[오늘] DAY ${sit.day} ${d?.title || ''}${sit.m ? ` · 지금 순간: ${sit.m.title} — ${short(sit.m.line, 120)}` : ''}`);
   } else lines.push(`[오늘] 여행 ${sit.day < 1 ? '전' : '뒤'}`);
-  const pid = placeId || sit.place;
-  const P = pid && TRIP.places[pid], g = pid && G[pid];
-  if (P || g) {
-    const o = g?.ours || {};
-    lines.push(`[우리 자료: ${P?.name || g?.name}] ${short(g?.why || g?.knownFor || P?.one || '', 420)}`
-      + `${g?.stay ? ` 머무는 시간: ${g.stay}.` : ''}${P?.incl ? ` 일정: ${P.incl}.` : ''}${o.extra?.length ? ` 따로 드는 돈: ${o.extra.join(', ')}.` : ''}`
-      + `${(g?.caution || P?.tips || []).length ? ` 조심: ${(g?.caution || P?.tips).slice(0, 3).join(' / ')}` : ''}`
-      + `${g?.nums?.length ? ` 숫자: ${g.nums.slice(0, 4).map((x) => `${x.k} ${x.v}`).join(', ')}` : ''}`);
-  }
+  (pids && pids.length ? pids : sit.place ? [sit.place] : []).forEach((id) => { const l = placeLines(id, G); if (l) lines.push(l); });
   lines.push(`[일정] ${TRIP.days.map((d) => `DAY ${d.n} ${d.title}`).join(' / ')}`);
   lines.push(`[돈과 팁] 가이드·기사 경비 1인 $50(상품 불포함), 마사지 팁 1인 $4. ${(SAFETY.tips || []).map(([a, b]) => `${a}: ${b}`).join(', ')}`);
   lines.push(`[환율] 1만 동 ≈ ${fmt(Math.round(10000 / r.vndKrw / 10) * 10)}원, 1달러 ≈ ${fmt(r.usdVnd)}동`);
@@ -244,6 +280,7 @@ function home(v) {
     <p class="lead">버튼을 누르면 바로 해 드려요.</p>
     <div class="askbtns">
       <button class="askbig" data-pick="photo"><span class="ic">${icon('camera')}</span><span class="grow"><b>사진 찍어 물어보기</b><span>메뉴판 · 간판 · 약 상자</span></span>${icon('right')}</button>
+      <button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>
       <p class="sub askwarn">${icon('lock')} 여권·탑승권·신분증 사진은 보내지 마세요.</p>
       ${bigBtn('#/tools/ask/say', 'mic', '말로 부탁하기', '"수건 더 주세요"처럼 말하면 베트남어로 보여 줘요')}
       ${bigBtn('#/tools/ask/ask', 'chat', '궁금한 것 묻기', '여기는 뭐가 유명해? 팁은 얼마?')}
@@ -267,7 +304,7 @@ function introCard() {
 }
 
 function wire(v) {
-  v.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => pickPhoto());
+  v.querySelectorAll('[data-pick]').forEach((b) => b.onclick = () => pickPhoto(b.dataset.pick === 'album'));
   v.querySelectorAll('[data-phr]').forEach((b) => b.onclick = () => { const p = findPhrase(b.dataset.phr); if (p) showPhrase(p); });
 }
 
@@ -343,46 +380,68 @@ async function runSay(q, out) {
 }
 
 // ---------- 궁금한 것 묻기 ----------
+// 답에 베트남어 문장·한글로 적은 현지 말이 섞이면 그 문장을 빼요(현지 말은 "베트남어로 보여 주기"로).
+const VI_CH = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+export function cleanAnswer(a) {
+  let t = String(a || '').replace(/\s*\([^()]*\)/g, (m) => (VI_CH.test(m) ? '' : m));
+  const ss = t.split(/(?<=[.!?])\s+/);
+  const keep = ss.filter((x) => !VI_CH.test(x) && !/['"‘’“”][^'"‘’“”]{1,40}['"‘’“”]\s*(이)?라고/.test(x));
+  return (keep.length ? keep : ss).join(' ').trim();
+}
 const EMERG = /(아파|아프|다쳤|다치|피가|피 나|넘어|쓰러|사고|잃어|분실|도난|훔쳐|숨이|응급|구급|병원)/;
 function askView(v, placeId) {
   const sit = situation();
   const pid = placeId || null, P = pid && TRIP.places[pid];
   const sugg = P ? [`${P.name}은 왜 유명해요?`, '여기서 꼭 볼 것 세 가지는요?', '부모님이 걷기 힘들면 어떻게 해요?', '사진은 어디서 찍어요?']
     : ['여기는 뭐가 유명해요?', '팁은 얼마 주면 돼요?', '다음 일정은 뭐예요?', '달러로 내도 돼요?'];
+  const chips = () => `<div class="askchips">${sugg.map((s) => `<button class="askchip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
   v.insertAdjacentHTML('beforeend', `
     <h1>${P ? `${esc(P.name)}에 대해 물어보기` : '궁금한 것 묻기'}</h1>
     <p class="lead">우리 여행 자료를 보고 답해요. 확실하지 않으면 그렇다고 말해요.</p>
-    <div class="askchips">${sugg.map((s) => `<button class="askchip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <div id="asktop">${chips()}</div>
     <form id="askf" class="askform"><label class="field"><span>질문</span><textarea name="q" rows="2" placeholder="예: 여기 입장료 따로 내요?" enterkeyhint="go"></textarea></label>
       <div class="row" style="gap:8px">${SR ? `<button type="button" class="btn" id="mic2">${icon('mic')} 말로</button>` : ''}<button class="btn primary grow">${icon('chat')} 묻기</button></div></form>
     <div id="askout"></div>`);
   const f = v.querySelector('#askf'), out = v.querySelector('#askout');
-  const go = (q) => { f.q.value = q; runAsk(q, out, pid || sit.place); };
+  const go = (q) => { if (!q) return; f.q.value = q; f.q.blur(); runAsk(q, out, pid, { chips, again }); };
+  const again = () => { f.q.value = ''; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => f.q.focus(), 350); };
   f.onsubmit = (e) => { e.preventDefault(); go(f.q.value.trim()); };
-  v.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => go(b.dataset.q));
+  v.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) go(b.dataset.q); });
   const m2 = v.querySelector('#mic2'); if (m2) m2.onclick = () => listen(m2, (t, fin) => { f.q.value = t; if (fin) go(t); });
 }
-async function runAsk(q, out, pid) {
+async function runAsk(q, out, pagePid, ui = {}) {
   if (!q) return;
   const sos = EMERG.test(q);
   const head = sos ? `<a class="btn sosbtn block" href="#/sos">${icon('siren')} 비상 화면 열기</a>` : '';
-  out.innerHTML = `${head}<section class="card askres"><span class="latin">답</span><p class="ans" aria-live="polite"><span class="asking">${icon('chat')} 읽고 있어요…</span></p></section>`;
-  const ans = out.querySelector('.ans');
+  out.classList.add('on');
+  out.innerHTML = `${head}<p class="askq">${icon('chat')} <b>${esc(q)}</b></p><section class="card askres"><span class="latin">답</span><p class="ans" aria-live="polite"><span class="asking">${icon('chat')} 쓰는 중이에요…</span></p></section><div class="askmore"></div>`;
+  // 묻자마자 답 자리를 화면 위쪽으로(부모님이 답이 온 줄 알게)
+  requestAnimationFrame(() => out.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const ans = out.querySelector('.ans'), more = out.querySelector('.askmore');
+  const tail = (say) => {
+    more.innerHTML = `${say ? `<button class="btn primary block askmore-say">${icon('chat')} 이 말을 베트남어로 보여 주기<span class="sub">"${esc(say)}"</span></button><div class="saybox"></div>` : ''}
+      <button class="btn block askagain">${icon('mic')} 다시 묻기</button>${ui.chips ? ui.chips() : ''}`;
+    const sb = more.querySelector('.askmore-say'); if (sb) sb.onclick = () => runSay(say, more.querySelector('.saybox'));
+    const ag = more.querySelector('.askagain'); if (ag) ag.onclick = () => ui.again && ui.again();
+  };
+  const pids = [...(pagePid ? [pagePid] : []), ...placesIn(q)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
   const t0 = Date.now();
   try {
-    const ctx = await askContext(pid);
+    const ctx = await askContext(pids);
     const r = await callAI({ system: SYS_ASK, user: `${ctx}\n\n질문: ${q}`, schema: SCH_ASK, max: 500, timeout: 30000,
       onText: (txt) => { if (Date.now() - t0 > 800) { const a = partial(txt, 'answer'); if (a) ans.textContent = a; } } });
+    r.answer = cleanAnswer(r.answer); r.say = String(r.say || '').trim();
     ans.textContent = r.answer;
     if ((r.emergency || sos) && !out.querySelector('.sosbtn')) out.insertAdjacentHTML('afterbegin', `<a class="btn sosbtn block" href="#/sos">${icon('siren')} 비상 화면 열기</a>`);
+    tail(r.say);
     remember({ key: 'ask:' + norm(q), title: q, sub: short(r.answer, 40), mode: 'ask', r });
-  } catch (e) { fallback(out.querySelector('.askres') || out, e.kind, ''); if (sos) out.insertAdjacentHTML('afterbegin', head); }
+  } catch (e) { fallback(out.querySelector('.askres') || out, e.kind, ''); if (sos && !out.querySelector('.sosbtn')) out.insertAdjacentHTML('afterbegin', head); tail(''); }
 }
 
 // ---------- 사진 ----------
 // 누른 그 순간에 카메라를 열어야(사용자 동작 안에서) 폰이 막지 않아요.
-export function pickPhoto() {
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
+export function pickPhoto(album = false) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; if (!album) inp.setAttribute('capture', 'environment');
   inp.style.display = 'none'; document.body.appendChild(inp);
   inp.onchange = () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) startPhoto(f); };
   inp.click();
@@ -409,12 +468,12 @@ function photoView(v) {
   v.insertAdjacentHTML('beforeend', `<div id="pv"></div>`);
   const box = v.querySelector('#pv');
   const j = job;
-  if (!j) { box.innerHTML = `<h1>사진 찍어 물어보기</h1><button class="askbig" data-pick="photo"><span class="ic">${icon('camera')}</span><span class="grow"><b>사진 찍기</b><span>메뉴판 · 간판 · 약 상자</span></span>${icon('right')}</button><p class="sub askwarn">${icon('lock')} 여권·탑승권·신분증 사진은 보내지 마세요.</p>`; wire(box); return; }
+  if (!j) { box.innerHTML = `<h1>사진 찍어 물어보기</h1><button class="askbig" data-pick="photo"><span class="ic">${icon('camera')}</span><span class="grow"><b>사진 찍기</b><span>메뉴판 · 간판 · 약 상자</span></span>${icon('right')}</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button><p class="sub askwarn">${icon('lock')} 여권·탑승권·신분증 사진은 보내지 마세요.</p>`; wire(box); return; }
   const draw = () => {
     if (!document.body.contains(box)) { j.listeners.delete(draw); return; }
     if (j.state === 'reading') {
       box.innerHTML = `<div class="photoprev"><img src="${j.url}" alt="찍은 사진"></div><div class="asking big">${icon('camera')} 읽고 있어요…${j.n ? ` 음식 ${j.n}개 읽었어요` : ''}</div><div class="bar"><i></i></div>`;
-    } else if (j.state === 'error') { box.innerHTML = `<div class="photoprev small"><img src="${j.url}" alt="찍은 사진"></div><div id="perr"></div><button class="btn block" data-pick="photo">${icon('camera')} 다시 찍기</button>`; fallback(box.querySelector('#perr'), j.err, ''); wire(box); }
+    } else if (j.state === 'error') { box.innerHTML = `<div class="photoprev small"><img src="${j.url}" alt="찍은 사진"></div><div id="perr"></div><button class="btn block" data-pick="photo">${icon('camera')} 다시 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>`; fallback(box.querySelector('#perr'), j.err, ''); wire(box); }
     else renderPhotoResult(box, j.res, j.url);
   };
   j.listeners.add(draw); draw();
@@ -437,7 +496,7 @@ function renderPhotoResult(box, r, url) {
       <section class="card askres"><span class="latin">${esc(r.title || '사진 읽기')}</span><p class="ans">${esc(r.meaning || r.note || '잘 안 보여요. 가까이 다시 찍어 주세요.')}</p>
       ${r.todo ? `<p class="todo">${icon('check')} ${esc(r.todo)}</p>` : ''}
       ${med && !/약사|가이드/.test(r.todo) ? `<p class="todo">${icon('alert')} 약은 약사나 가이드에게 꼭 확인해요.</p>` : ''}</section>
-      <button class="btn block" data-pick="photo">${icon('camera')} 다른 사진 찍기</button>`;
+      <button class="btn block" data-pick="photo">${icon('camera')} 다른 사진 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>`;
     wire(box); return;
   }
   const items = r.items, qty = items.map(() => 0);
@@ -452,15 +511,15 @@ function renderPhotoResult(box, r, url) {
     <h2>전체 메뉴 ${items.length}개</h2><div class="foods">${items.map((it, i) => picks.includes(i) ? '' : food(it, i)).join('')}</div>
     <h2>부탁 덧붙이기</h2><div class="askchips"><button class="askchip tog" data-o="cilantro">고수 빼 주세요</button><button class="askchip tog" data-o="mild">덜 맵게</button><button class="askchip tog" data-o="ice">얼음 빼 주세요</button></div>
     <p class="sub">값은 사진에서 읽은 동을 앱 환율로 바꾼 거예요. 실제 값은 계산할 때 확인해요.</p>
-    <button class="btn block" data-pick="photo">${icon('camera')} 다른 사진 찍기</button>
-    <div class="orderbar" id="obar" hidden><button class="btn primary block" id="order">${icon('chat')} 주문서 보여 주기 <span id="ocount"></span></button></div>`;
+    <button class="btn block" data-pick="photo">${icon('camera')} 다른 사진 찍기</button><button class="linkbtn album" data-pick="album">${icon('image')} 앨범에서 고르기</button>
+    <div class="orderbar" id="obar" hidden><button class="btn primary block obtn" id="order">${icon('chat')}<span class="ot"><b>주문서 보여 주기</b><span id="ocount"></span></span></button></div>`;
   wire(box);
   const upd = () => {
     qty.forEach((q, i) => box.querySelectorAll(`#q${i}`).forEach((e) => { e.textContent = q; }));
     box.querySelectorAll('.food').forEach((e) => e.classList.toggle('on', qty[Number(e.dataset.i)] > 0));
     const n = qty.reduce((a, b) => a + b, 0); const bar = box.querySelector('#obar'); bar.hidden = !n;
     const total = qty.reduce((a, q, i) => a + q * (items[i].price_vnd || 0), 0);
-    box.querySelector('#ocount').textContent = `· ${n}개${total ? ` · ${won(total)}` : ''}`;
+    box.querySelector('#ocount').textContent = `${n}개${total ? ` · ${won(total)}` : ''}`;
   };
   box.addEventListener('click', (e) => {
     const p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]'), o = e.target.closest('[data-o]');
@@ -470,7 +529,7 @@ function renderPhotoResult(box, r, url) {
   });
   box.querySelector('#order').onclick = () => {
     const sel = qty.map((q, i) => [q, items[i]]).filter(([q]) => q > 0);
-    const extra = [opts.cilantro && 'Không cho rau mùi.', opts.mild && 'Ít cay thôi.', opts.ice && 'Không đá.'].filter(Boolean);
+    const extra = [opts.cilantro && 'Không cho ngò (rau mùi).', opts.mild && 'Ít cay thôi.', opts.ice && 'Không đá.'].filter(Boolean);
     const vi = `Cho tôi:\n${sel.map(([q, it]) => `${it.vi} × ${q}`).join('\n')}${extra.length ? '\n' + extra.join(' ') : ''}\nCảm ơn!`;
     const ko = `${sel.map(([q, it]) => `${it.ko} ${q}`).join(', ')}${opts.cilantro ? ' · 고수 빼기' : ''}${opts.mild ? ' · 덜 맵게' : ''}${opts.ice ? ' · 얼음 빼기' : ''}`;
     const f = showBig(vi, esc(ko), 'speechSynthesis' in window ? `<button class="btn primary" data-say>${icon('speaker')} 읽어 주기</button>` : '');
@@ -481,12 +540,8 @@ function renderPhotoResult(box, r, url) {
 }
 
 // 지금 화면의 그 순간 도구: 식당 → 메뉴판, 시장·쇼핑 → 사진, 호텔 → 프런트
-export function aiToolFor(m) {
-  if (!aiReady() || !m) return null;
-  if (/\+09:00$/.test(m.at || '')) return null; // 한국에 있을 때(청주 저녁 등)는 안 띄워요
-  const p = TRIP.places[m.place];
-  if (p?.kind === '식사') return 'ask:menu';
-  if (p?.kind === '쇼핑' || m.place === 'market' || /쇼핑|시장|마트/.test(m.title)) return 'ask:photo';
-  if (m.hotel || /호텔|체크인|숙소/.test(m.title)) return 'ask:front';
-  return null;
+export function aiToolFor(m, day) {
+  if (!aiReady() || !m || !(day >= 1 && day <= 4)) return null; // 여행 전·귀국 날·한국에서는 안 띄워요
+  const k = momentKey(m, day);
+  return k === 'eat' ? 'ask:menu' : k === 'shop' ? 'ask:photo' : k === 'room' ? 'ask:front' : null;
 }
