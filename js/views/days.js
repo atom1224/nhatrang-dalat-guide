@@ -207,7 +207,7 @@ export async function renderPlace(v, id) {
   const me = plan?.stops.find((s) => s.id === id);
   const walkDots = (n) => `<span class="walk" aria-label="걷기 난이도 ${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   const walk = G.walk || p.walk, dress = G.dress || p.dress, stay = G.stay;
-  const has = { glance: true, story: !!(G.stories?.length || G.words?.length), walk: !!(G.route?.length || G.mustSee?.length || p.tips?.length || p.parent || G.howTo?.length), map: !!(g.pts[id]) || !!p.q };
+  const has = { glance: true, story: !!(G.stories?.length || G.words?.length), walk: !!(G.route?.length || G.mustSee?.length || G.howTo?.length), map: !!(g.pts[id]) || !!p.q };
   const tabs = TABS.filter(([k]) => has[k]);
   let cur = store.get('ptab', 'glance'); if (!tabs.find(([k]) => k === cur)) cur = 'glance';
   v.innerHTML = `
@@ -222,7 +222,7 @@ export async function renderPlace(v, id) {
       ${walk ? `<span>${icon('walk')} 걷기 ${walkDots(walk)}</span>` : ''}
       ${dress ? `<span>${icon('shirt')} ${esc(dress)}</span>` : ''}
     </div>
-    <div class="ptabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" data-pt="${k}" aria-selected="${k === cur}">${t}</button>`).join('')}</div>
+    <div class="ptabs" role="tablist"${tabs.length < 2 ? ' hidden' : ''}>${tabs.map(([k, t]) => `<button role="tab" data-pt="${k}" aria-selected="${k === cur}">${t}</button>`).join('')}</div>
     <div id="ptab" class="ptab"></div>`;
   const box = v.querySelector('#ptab');
   let mapCtl = null;
@@ -230,7 +230,7 @@ export async function renderPlace(v, id) {
     cur = k; store.set('ptab', k);
     v.querySelectorAll('[data-pt]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === k)));
     if (mapCtl) { mapCtl.destroy(); mapCtl = null; }
-    box.innerHTML = k === 'glance' ? tabGlance(p, G) : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
+    box.innerHTML = k === 'glance' ? tabGlance(p, G) + (has.walk ? '' : walkExtras(p, G)) + (has.story ? '' : srcList(G)) : k === 'story' ? tabStory(G) : k === 'walk' ? tabWalk(p, G) : tabMap(p, G, me);
     wireTools(box);
     if (k === 'map') mountPlaceMap(box, id, g, plan, me, p, G).then((c) => { mapCtl = c; });
     const tb = v.querySelector('.ptabs'); if (tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' });
@@ -275,15 +275,22 @@ function tabStory(G) {
     ${G.oneLiner?.length ? `<div class="oneliner"><span class="latin">아는 척 한마디</span>${G.oneLiner.map((x) => `<p>“${esc(x)}”</p>`).join('')}</div>` : ''}
     ${st.map((s, i) => `<details class="acc story" ${i < 1 ? 'open' : ''}><summary>${esc(s.t)} ${icon('down', 'chev')}</summary><div class="in"><p>${esc(s.p)}</p></div></details>`).join('')}
     ${G.words?.length ? `<section class="card"><h3>가이드 설명을 알아들으려면</h3><dl class="words">${G.words.map((w) => `<dt>${esc(w.w)}</dt><dd>${esc(w.d)}</dd>`).join('')}</dl><a class="btn small" href="#/book/history">${icon('book')} 3분 역사로 이어 보기</a></section>` : ''}
-    ${G.sources?.length ? `<details class="acc"><summary>출처 ${G.sources.length}곳 ${icon('down', 'chev')}</summary><div class="in"><ol class="srcs">${G.sources.map((s) => `<li>${s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</li>`).join('')}</ol></div></details>` : ''}`;
+    ${srcList(G)}`;
 }
+const srcList = (G) => G.sources?.length ? `<details class="acc"><summary>출처 ${G.sources.length}곳 ${icon('down', 'chev')}</summary><div class="in"><ol class="srcs">${G.sources.map((s) => `<li>${s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</li>`).join('')}</ol></div></details>` : '';
 
 function tabWalk(p, G) {
-  const parent = [...(p.parent ? [p.parent] : []), ...(G.parent || [])];
   return `
     ${G.route?.length ? `<section class="card"><h3>이 순서로 보면 돼요</h3><ol class="vroute">${G.route.map((r) => `<li><b>${esc(r.t)}</b><span>${esc(r.d || '')}</span></li>`).join('')}</ol></section>` : ''}
     ${G.mustSee?.length ? `<section class="card"><h3>놓치면 아까운 ${G.mustSee.length}가지</h3>${list(G.mustSee, 'nums3')}</section>` : ''}
     ${(G.howTo || []).map((h, i) => `<details class="acc" ${i === 0 ? 'open' : ''}><summary>${esc(h.t)} ${icon('down', 'chev')}</summary><div class="in"><ol class="steps">${h.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div></details>`).join('')}
+    ${walkExtras(p, G)}`;
+}
+
+// 부모님 메모·조심·사진 자리·회화. 둘러보기 탭이 없으면 한눈에 아래에 붙는다.
+function walkExtras(p, G) {
+  const parent = [...(p.parent ? [p.parent] : []), ...(G.parent || [])];
+  return `
     ${parent.length ? `<div class="parent"><b>부모님 메모</b>${parent.map((x) => `<p style="margin:4px 0 0">${esc(x)}</p>`).join('')}</div>` : ''}
     ${(G.caution?.length || p.tips?.length) ? `<details class="acc"><summary>${icon('alert')} 조심 · 꿀팁 ${[...(G.caution || []), ...(p.tips || [])].length}가지 ${icon('down', 'chev')}</summary><div class="in">${list([...(G.caution || []), ...(p.tips || [])])}${p.dress ? `<p class="sub">복장: ${esc(p.dress)}</p>` : ''}</div></details>` : ''}
     ${(G.photo?.length || p.shot) ? `<details class="acc"><summary>${icon('camera')} 사진 자리 ${icon('down', 'chev')}</summary><div class="in">${list(G.photo?.length ? G.photo : [p.shot])}</div></details>` : ''}

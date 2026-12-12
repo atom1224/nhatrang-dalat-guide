@@ -303,3 +303,4 @@ a.linkcard.rowlink{flex-direction:row;align-items:center;gap:12px}
 .words dt{margin-top:10px}
 .words dt:first-child{margin-top:0}
 .words dd{margin:2px 0 0}
+.ptabs[hidden]{display:none}
