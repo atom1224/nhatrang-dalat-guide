@@ -336,6 +336,7 @@ async function runSay(q, out) {
   try {
     const r = await callAI({ system: SYS_SAY, user: `부탁: ${q}`, schema: SCH_SAY, max: 300, timeout: 25000 });
     if (!r.vi) throw new AskError('parse');
+    r.pron = String(r.pron || '').replace(/[\u3131-\u318E]/g, '').replace(/\s{2,}/g, ' ').trim(); // 홀로 남은 자모(ㅋ 등) 빼기
     cacheSay(q, r); draw(r); showSay(q, r);
     remember({ key: 'say:' + norm(q), title: q, sub: r.vi, mode: 'say', r });
   } catch (e) { fallback(out, e.kind, q); }
