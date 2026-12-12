@@ -63,19 +63,21 @@ export function memoCard(k) {
 export function openCheck(id) {
   const c = TRIP.checks[id]; if (!c) return;
   const draw = () => `
-    <h1>${esc(c.title)}</h1><p class="lead">하나씩 눌러 확인해요. 다 끝나면 도장!</p>
+    <h1>${esc(c.title)}</h1><p class="lead">하나씩 눌러 확인해요. 다 끝나면 도장! <b class="tnum" id="ckn"></b></p>
     <div class="checks">${c.items.map((t, i) => { const k = `ck-${id}-${i}`; return `<div class="check ${store.isOn(k) ? 'on' : ''}"><button class="check-tap" data-ck="${k}"><span class="box">${icon('check')}</span><span class="ct"><b>${esc(t)}</b></span></button></div>`; }).join('')}</div>
     <button class="btn block" data-reset>다시 처음부터</button>`;
   const s = sheet(draw(), { label: c.title });
   const wire = () => {
     s.el.querySelectorAll('[data-ck]').forEach((b) => b.onclick = () => {
       store.toggle(b.dataset.ck); b.parentElement.classList.toggle('on');
+      s.el.querySelector('#ckn').textContent = `${checkProgress(id).join(' / ')}`;
       const done = c.items.every((_, i) => store.isOn(`ck-${id}-${i}`));
       if (done) stampFx(s.el, '확인 끝');
     });
     s.el.querySelector('[data-reset]').onclick = () => { c.items.forEach((_, i) => { if (store.isOn(`ck-${id}-${i}`)) store.toggle(`ck-${id}-${i}`); }); s.el.querySelectorAll('.check').forEach((x) => x.classList.remove('on')); };
   };
   wire();
+  s.el.querySelector('#ckn').textContent = `${checkProgress(id).join(' / ')}`;
 }
 export function checkProgress(id) {
   const c = TRIP.checks[id]; const n = c.items.filter((_, i) => store.isOn(`ck-${id}-${i}`)).length;

@@ -3,7 +3,7 @@ import { icon } from '../icons.js';
 import * as store from '../store.js';
 import { esc, pad } from '../ui.js';
 import { now, dayIndex, clockKR, clockVN, left, dday, hhmm, testing } from '../time.js';
-import { dayArt } from '../art.js';
+import { dayArt, routeMap } from '../art.js';
 import { app, roleInfo, askRole } from '../app.js';
 import { toolBtn, wireTools, memo, memoText, stampFx, checkProgress } from './common.js';
 import { boardingPass } from './book.js';
@@ -76,7 +76,7 @@ export function renderNow(v) {
   const memoInline = (m.tools || []).filter((x) => x.startsWith('memo:')).map((x) => x.slice(5)).filter((k) => memoText(k)).map((k) => `<div class="memo-inline">${icon('clipboard')} ${esc(memoText(k))}</div>`).join('');
   let timeLine = '';
   if (m.opens && new Date(m.opens) > t) timeLine = `<div class="left">${hhmm(m.opens, 'Asia/Seoul')}에 열려요 · ${left(new Date(m.opens) - t)}</div>`;
-  else if (next?.at && new Date(next.at) > t) timeLine = `<div class="left">다음 순간까지 ${left(new Date(next.at) - t)}</div>`;
+  else if (!m.flight && next?.at && new Date(next.at) > t) timeLine = `<div class="left">다음 순간까지 ${left(new Date(next.at) - t)}</div>`;
 
   const card = `
     <section class="nowcard city-${city}" aria-live="polite">
@@ -84,6 +84,8 @@ export function renderNow(v) {
       <h2>${esc(m.title)}</h2>
       <p class="line">${esc(m.line)}</p>
       ${personal ? `<p class="personal">${esc(personalPrefix(r))}${esc(personal)}</p>` : ''}
+      ${m.flight ? flightLine(TRIP.flights.find((f) => f.id === m.flight), t) : ''}
+      ${m.hotel ? hotelInline(m.hotel) : ''}
       ${memoInline}
       ${timeLine}
       ${tools[0] ? `<div class="primary-tool">${toolBtn(tools[0], 'incard')}</div>` : ''}
@@ -127,6 +129,24 @@ export function renderNow(v) {
   renderNow.timer = setInterval(() => { if (location.hash.replace(/^#\/?/, '') === '' && !document.querySelector('.sheet,.show')) renderNow(v); }, 60000);
 }
 
+// 비행 진행선: 공항 코드 두 개와 한 줄의 선, 남은 시간만
+function flightLine(f, t) {
+  const dep = new Date(f.dep), arr = new Date(f.arr);
+  const p = Math.max(0, Math.min(1, (t - dep) / (arr - dep)));
+  const state = t < dep ? `출발까지 ${left(dep - t)}` : t < arr ? `도착까지 ${left(arr - t)}` : '도착했어요';
+  return `<div class="fline" role="img" aria-label="${f.no} ${f.from.code}에서 ${f.to.code}, ${state}">
+    <div class="fl-codes"><b>${f.from.code}</b><span class="fl-track"><i style="width:${p * 100}%"></i><span class="fl-plane" style="left:${p * 100}%">${icon('plane')}</span></span><b>${f.to.code}</b></div>
+    <div class="fl-meta"><span>${f.from.time} ${esc(f.from.tz.replace(' 시각', ''))}</span><span class="fl-state">${state}</span><span>${f.to.time} ${esc(f.to.tz.replace(' 시각', ''))}</span></div>
+  </div>`;
+}
+// 숙소 카드: 이름·방 번호·와이파이를 때맞춰
+function hotelInline(k) {
+  const h = app.priv?.hotels?.[k] || {};
+  const room = memo('room')[k === 'dalat' ? 'dl' : 'nt'];
+  const w = memo('wifi');
+  return `<div class="hotelin"><b>${esc(h.name || (k === 'dalat' ? '달랏 호텔' : '나트랑 호텔'))}</b>
+    <div class="hi-row"><span>방</span><b class="tnum">${room ? esc(room) : '–'}</b><span>와이파이</span><b>${w.name ? esc(w.name) + (w.pw ? ` / ${esc(w.pw)}` : '') : '–'}</b></div></div>`;
+}
 function personalPrefix(r) { return r.role === '엄마' ? '엄마, ' : r.role === '아빠' ? '아빠, ' : ''; }
 function helloLine(r, day) {
   const who = r.label;
@@ -194,5 +214,6 @@ function afterTrip() {
   const n = Object.keys(st).length, mm = TRIP.mission.filter((x) => ms[x.id]).length;
   return `
     <div class="grid2"><a class="card linkcard" href="#/tools/stamps">${icon('grid')}<b>도장 ${n}개</b><span class="sub">다녀온 곳</span></a><a class="card linkcard" href="#/tools/stamps">${icon('camera')}<b>미션 ${mm} / 9</b><span class="sub">가족 포토 미션</span></a></div>
-    <div class="note calm"><b>보험 청구</b> — 여행 중 병원에 갔거나 도난을 당했다면 영수증·진단서·경찰 확인서를 모아 보험사에 청구해요. 청구권은 3년이 지나면 소멸돼요.</div>`;
+    <h2>우리가 지나온 길</h2>${routeMap(0)}
+    <div class="note calm" style="margin-top:12px"><b>보험 청구</b> — 여행 중 병원에 갔거나 도난을 당했다면 영수증·진단서·경찰 확인서를 모아 보험사에 청구해요. 청구권은 3년이 지나면 소멸돼요.</div>`;
 }
