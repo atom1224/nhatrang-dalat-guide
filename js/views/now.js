@@ -6,7 +6,7 @@ import { now, dayIndex, clockKR, clockVN, left, dday, hhmm, testing } from '../t
 import { dayArt, routeMap } from '../art.js';
 import { app, roleInfo, askRole } from '../app.js';
 import { toolBtn, wireTools, memo, memoText, stampFx, checkProgress } from './common.js';
-import { boardingPass } from './book.js';
+import { boardingPass, seatsHtml } from './book.js';
 
 const tzOf = (iso) => (iso.endsWith('+07:00') ? 'Asia/Ho_Chi_Minh' : 'Asia/Seoul');
 // ---------- 순간 엔진 ----------
@@ -117,7 +117,7 @@ export function renderNow(v) {
       ${byBand ? `<p class="bandnote">${esc(m.band)} 무렵이라 이 순간을 보여 드려요 · 순서는 가이드 일정에 따라 다를 수 있어요</p>` : ''}
       <p class="line">${esc(m.line)}</p>
       ${personal ? `<p class="personal">${esc(personalPrefix(r))}${esc(personal)}</p>` : ''}
-      ${m.flight ? flightLine(TRIP.flights.find((f) => f.id === m.flight), t) : ''}
+      ${m.flight ? flightLine(TRIP.flights.find((f) => f.id === m.flight), t) + seatsHtml(TRIP.flights.find((f) => f.id === m.flight)) : ''}
       ${m.hotel ? hotelInline(m.hotel) : ''}
       ${memoInline}
       ${timeLine}

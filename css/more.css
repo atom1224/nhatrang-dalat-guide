@@ -195,3 +195,12 @@ a.linkcard.rowlink{flex-direction:row;align-items:center;gap:12px}
 .memo-row.curpick{border:2px solid var(--ink)}
 .toast.keep{z-index:89}
 .toast.keep ~ .toast:not(.keep){bottom:calc(var(--tab-h) + 76px + env(safe-area-inset-bottom))}
+.pass .seats,.nowcard .seats{padding:10px 20px 0}
+.nowcard .seats{padding:10px 0 0}
+.seats .sub{display:block;margin-bottom:6px}
+.seatrow{display:flex;gap:8px;flex-wrap:wrap}
+.seat{display:inline-flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.seat b{font-size:1.15rem}.seat small{font-size:.75rem;color:var(--ink-2)}
+.seat.me{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.etshow .qrwrap{overflow:auto;align-items:flex-start}
+.etshow .qrwrap img{width:100%;height:auto;max-height:none;max-width:none}

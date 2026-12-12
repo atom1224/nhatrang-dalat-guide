@@ -6,6 +6,19 @@ import { now, dayIndex } from '../time.js';
 import { allFiles, putFile, delFile, shrink } from '../idb.js';
 import { MEMO, memoCard, wireTools, phraseRow, showPhrase, findPhrase, stampFx, showQR } from './common.js';
 import { wxCard } from './now.js';
+import { openBundle } from '../crypto.js';
+
+// 가족 e-ticket: 비밀번호로 잠긴 별도 파일(data/eticket.enc.json)을 필요할 때만 풀어요.
+let etCache = null;
+async function etickets() {
+  if (etCache) return etCache;
+  const pin = store.get('pin', null);
+  if (!pin) return null;
+  const b = await fetch('data/eticket.enc.json').then((r) => r.json());
+  const d = await openBundle(b, pin);
+  etCache = d.pages.map((p) => ({ label: p.label, name: p.name, url: 'data:image/jpeg;base64,' + p.jpg }));
+  return etCache;
+}
 
 const TILES = [
   ['fx', '환산', '천 단위로 눌러 원·달러로', 'wallet'],
@@ -109,6 +122,7 @@ async function docs(v) {
   v.innerHTML = `<h1>내 서류함</h1>
     <div class="note calm">${icon('lock')} 여기 넣은 사진은 <b>이 폰에만</b> 저장돼요. 어디에도 올라가지 않아요.</div>
     <button class="btn primary block" id="bigqr" style="min-height:64px;font-size:1.1rem">${icon('ticket')} 입국 QR 크게 보기</button>
+    <section class="card" id="etk"><div class="row"><div class="grow"><h3>가족 e-ticket</h3><div class="sub">트리니티항공 예매 확인증 · 사람별 1장 · 미리 넣어 둔 것</div></div></div><p class="sub" style="margin:10px 0 0">여는 중…</p></section>
     ${DOCCAT.map(([k, t, s]) => {
       const fs = files.filter((f) => f.cat === k);
       return `<section class="card"><div class="row"><div class="grow"><h3>${t}</h3><div class="sub">${s}</div></div><label class="btn small">${icon('camera')} 넣기<input type="file" accept="image/*" multiple hidden data-cat="${k}"></label></div>
@@ -117,6 +131,12 @@ async function docs(v) {
   const byId = Object.fromEntries(files.map((f) => [f.id, f]));
   v.querySelectorAll('[data-blob]').forEach((img) => { img.src = URL.createObjectURL(byId[img.dataset.blob].blob); });
   v.querySelector('#bigqr').onclick = () => showQR();
+  etickets().then((et) => {
+    const box = v.querySelector('#etk'); if (!box) return;
+    if (!et) { box.querySelector('p').textContent = '잠금을 풀면 보여요.'; return; }
+    box.querySelector('p').outerHTML = `<div class="docgrid">${et.map((p, i) => `<figure class="doc"><button data-et="${i}"><img alt="${esc(p.name)}" src="${p.url}"></button><figcaption><span>${esc(p.label)}</span></figcaption></figure>`).join('')}</div>`;
+    box.querySelectorAll('[data-et]').forEach((b) => b.onclick = () => { const p = et[Number(b.dataset.et)]; showFull(`<b>${esc(p.name)}</b><div class="qrwrap"><img src="${p.url}" alt="${esc(p.name)}"></div>`, { cls: 'qrshow etshow' }); });
+  }).catch(() => { const box = v.querySelector('#etk p'); if (box) box.textContent = '지금은 열 수 없어요. 인터넷이 될 때 한 번 열어 두세요.'; });
   v.querySelectorAll('input[type=file]').forEach((inp) => inp.onchange = async (e) => {
     const cat = inp.dataset.cat; const fam = TRIP.roles;
     let i = files.filter((f) => f.cat === cat).length;

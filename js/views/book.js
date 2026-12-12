@@ -8,6 +8,14 @@ import { app, askRole, roleInfo } from '../app.js';
 import { wireTools, loadCredits } from './common.js';
 import { rates } from './tools.js';
 
+// 우리 좌석(봉인 정보). 가는 편만 웹체크인으로 정해졌어요.
+export function seatsHtml(f) {
+  const tk = app.priv?.tickets || [];
+  if (f.id !== 'out') return `<div class="seats"><span class="sub">좌석</span><b>나트랑 공항 카운터에서 정해져요</b></div>`;
+  if (!tk.length) return '';
+  const me = roleInfo().role;
+  return `<div class="seats"><span class="sub">우리 좌석</span><div class="seatrow">${tk.map((x) => `<span class="seat ${x.role === me ? 'me' : ''}"><b class="tnum">${esc(x.out)}</b><small>${esc(x.label)}</small></span>`).join('')}</div></div>`;
+}
 export function boardingPass(f) {
   return `<article class="pass" aria-label="${f.no} 탑승권">
     <div class="band"></div>
@@ -17,6 +25,7 @@ export function boardingPass(f) {
       <div class="route" style="margin-top:4px"><div><div class="time">${f.from.time}</div><div class="tz">${esc(f.from.tz)}</div></div><div></div><div class="to"><div class="time">${f.to.time}</div><div class="tz">${esc(f.to.tz)}</div></div></div>
     </div>
     <div class="tear"></div>
+    ${seatsHtml(f)}
     <div class="bottom"><div><span class="sub">비행</span><b>${esc(f.dur)}</b></div><div><span class="sub">수하물</span><b>${esc(f.bag)}</b></div><div><span class="sub">체크인</span><b style="font-size:.8rem;line-height:1.35">${esc(f.note)}</b></div></div>
   </article>`;
 }
@@ -71,9 +80,9 @@ function flight(v) {
     <ol class="stepper">${[['15:30', '집 출발', '자가용'], ['17:30', '서이령칼국수', '저녁(기내식 없음)'], ['18:30', '청주공항 도착', '주차 · 위치 남기기'], [a.close, '카운터 수속 마감', a.counter], ['20:30', 'TW045 이륙', '한국 시각'], ['23:50', '깜란 도착', '베트남 시각']].map(([t, w, s]) => `<li><span class="t tnum">${t}</span><span class="b"></span><span class="what">${esc(w)}<span class="sub">${esc(s)}</span></span></li>`).join('')}</ol>
     <h2>나트랑 도착하면</h2>
     <div class="flow">${[['입국심사', '여권 + 입국 QR'], ['수하물', '짐 찾기'], ['세관', '그대로 통과'], ['피켓', '"참좋은여행"']].map(([t, s], i) => `<div class="fstep"><span class="fn tnum">${i + 1}</span><b>${t}</b><span class="sub">${s}</span></div>`).join('')}</div>
-    <p class="sub">공항 안에서는 현지인 가이드가 맞이해요. 한국인 가이드는 공항 밖이나 호텔·관광지에서 합류해요(단속 때문에 야외에서도 현지인 가이드와 다닐 수 있어요).</p>
+    <p class="sub">확정서: 베트남 공안 단속으로 한국인 가이드는 공항 미팅·샌딩 때 공항 안에 들어오지 못해요. 피켓은 공항 밖에 있고, 현지인 가이드가 들고 있을 수 있어요.</p>
     <h2>귀국일 흐름 (12/16 밤 → 12/17)</h2>
-    <ol class="stepper">${[['저녁', '목식당 씨푸드', '마지막 일정 장소에서 한국인 가이드와 헤어져요'], ['밤', '깜란 공항', '현지인 가이드와 이동 · 카운터 수속(웹체크인 불가)'], ['01:05', 'TW046 이륙', '베트남 시각 · 기내박'], ['08:20', '청주 도착', '한국 시각 · 입국 · 세관 · 주차 정산']].map(([t, w, s]) => `<li><span class="t tnum">${t}</span><span class="b"></span><span class="what">${esc(w)}<span class="sub">${esc(s)}</span></span></li>`).join('')}</ol>
+    <ol class="stepper">${[['저녁', '목식당 씨푸드', '마지막 일정 장소에서 한국인 가이드와 헤어져요'], ['밤', '깜란 공항', '가이드는 공항 안에 못 들어와요 · 카운터 수속은 우리끼리(웹체크인 불가)'], ['01:05', 'TW046 이륙', '베트남 시각 · 기내박'], ['08:20', '청주 도착', '한국 시각 · 입국 · 세관 · 주차 정산']].map(([t, w, s]) => `<li><span class="t tnum">${t}</span><span class="b"></span><span class="what">${esc(w)}<span class="sub">${esc(s)}</span></span></li>`).join('')}</ol>
     <h2>수하물</h2>
     <div class="grid2 bags"><div class="card"><div class="bagicon small">${icon('bag')}</div><b class="h1 tnum">10kg</b><div class="sub">기내 · 가방 1 + 개인 소지품 1 합산</div></div><div class="card"><div class="bagicon">${icon('luggage')}</div><b class="h1 tnum">15kg</b><div class="sub">위탁 · 1인 1개 · 합산 불가</div></div></div>
     <p class="sub">보조배터리·라이터는 기내로만. 액체는 100ml 이하 용기를 1L 지퍼백에.</p>
@@ -124,6 +133,9 @@ function money(v) {
       <tr><td>마사지 팁 $4 × 4 (2일차)</td><td class="num"><b>$16</b></td></tr>
       <tr><td>그 밖의 팁·음료·간식 여유</td><td class="num"><b>$50~100</b></td></tr>
       <tr><td><b>합계</b></td><td class="num"><b>$266~316</b></td></tr></table></div>
+    <h2>상품에 포함 · 불포함 (확정서)</h2>
+    <div class="grid2"><div class="card"><b>포함</b><ul class="dots"><li>호텔(2인 1실)</li><li>일정표 식사</li><li>한국인 가이드 1명 · 로컬 가이드 1명</li><li>전용 차량 · 차량 내 생수</li></ul></div>
+    <div class="card"><b>불포함</b><ul class="dots"><li>가이드·기사 경비 1인 $50</li><li>개인 경비</li><li>주류</li><li>매너팁</li><li>마사지 팁</li></ul></div></div>
     <p class="sub">권장 지폐: $50 4장(가이드 경비), $1 30장쯤(팁), 나머지는 $10·$20. 가이드 경비를 원화로 내도 되는지는 가이드에게 물어봐야 해요.</p>
     <h2>환율</h2>
     <p class="tnum">1달러 ≈ ${fmt(r.usdVnd)}동 ≈ ${fmt(r.usdKrw)}원 (기준일 ${esc(r.date)}). 100,000동 ≈ ${fmt(Math.round(100000 / r.vndKrw / 10) * 10)}원.</p>
@@ -149,7 +161,9 @@ function info(v) {
     <div class="card" style="padding:4px 18px">${(p?.family || []).map((f) => `<div class="row spendrow"><span class="grow"><b>${esc(f.label || f.role)}</b> <span class="sub">${esc(f.name || '')}</span></span>${f.phone ? `<a class="btn small" href="${telHref(f.phone)}">${icon('phone')} ${esc(f.phone)}</a>` : `<span class="sub">폰 없음</span>`}</div>`).join('')}</div>
     <div class="btns"><button class="btn" id="who">${icon('user')} 이 폰을 쓰는 사람: ${esc(r.label || '고르기')}</button></div>
     <h2>예약</h2>
-    <dl class="kv card"><dt>상품</dt><dd>${esc(TRIP.agency.product)}</dd><dt>상품코드</dt><dd class="tnum">${val(p?.booking?.productCode)}</dd><dt>예약번호</dt><dd>${val(p?.booking?.reservationNo)}</dd><dt>e-ticket</dt><dd>${p?.tickets?.length ? p.tickets.map(esc).join(', ') : pending()}</dd><dt>여행사</dt><dd><a href="${telHref(TRIP.agency.phone)}">${TRIP.agency.phone}</a></dd></dl>
+    <dl class="kv card"><dt>항공 예약번호</dt><dd>${p?.booking?.reservationNo ? `<button class="btn small tnum" id="rsv">${esc(p.booking.reservationNo)} · 복사</button>` : pending()}</dd><dt>상품</dt><dd>${esc(p?.booking?.product || TRIP.agency.product)}</dd><dt>상품코드</dt><dd class="tnum">${val(p?.booking?.productCode)}</dd>${p?.booking?.fare ? `<dt>운임</dt><dd>${esc(p.booking.fare)} · ${esc(p.booking.bag || '')}</dd><dt>상태</dt><dd>${esc(p.booking.status || '')}</dd>` : ''}${p?.booking?.picket ? `<dt>피켓</dt><dd>${esc(p.booking.picket)}</dd>` : ''}${p?.booking?.rooms ? `<dt>객실</dt><dd>${esc(p.booking.rooms)}</dd>` : ''}<dt>여행사</dt><dd><a href="${telHref(TRIP.agency.phone)}">${TRIP.agency.phone}</a></dd></dl>
+    ${(p?.tickets || []).length ? `<h2>탑승객 · 좌석</h2><div class="card" style="padding:4px 18px">${p.tickets.map((x) => `<div class="spendrow" style="padding:10px 0"><div class="row"><b class="grow">${esc(x.label)}</b><span class="chip tnum">TW045 ${esc(x.out)}</span></div><div class="sub tnum">${esc(x.en)} · 항공권 ${esc(x.no)}</div></div>`).join('')}</div><p class="sub">${esc(p.checkin?.outNote || '')}. ${esc(p.checkin?.back || '')}. e-ticket은 서류함 "가족 e-ticket"에 있어요.</p>` : ''}
+    ${p?.local ? `<h2>현지 비상연락처</h2><dl class="kv card"><dt>이름</dt><dd>${esc(p.local.name)}</dd><dt>전화</dt><dd><a href="${telHref(p.local.phone)}">${esc(p.local.phone)}</a> <span class="sub">(현지 ${esc(p.local.phoneLocal)})</span></dd><dt>카카오톡</dt><dd>${esc(p.local.kakao)} <button class="btn small" id="kk2">복사</button></dd></dl>` : ''}
     <h2>가이드</h2>
     <dl class="kv card"><dt>이름</dt><dd>${val(p?.guide?.name)}</dd><dt>전화</dt><dd>${p?.guide?.phone ? `<a href="${telHref(p.guide.phone)}">${esc(p.guide.phone)}</a> <span class="sub">(현지 ${esc(p.guide.phoneLocal || '')})</span>` : pending()}</dd><dt>카카오톡</dt><dd>${p?.guide?.kakao ? `${esc(p.guide.kakao)} <button class="btn small" id="kk">복사</button>` : pending()}</dd></dl>
     ${p?.guide?.kakao ? `<p class="sub">카카오톡 → 친구 탭 → 오른쪽 위 사람+ 아이콘 → ID로 추가 → 붙여 넣기.</p>` : ''}
@@ -158,6 +172,9 @@ function info(v) {
     ${['nhatrang', 'dalat'].map((k) => `<dl class="kv card"><dt>${k === 'nhatrang' ? '나트랑' : '달랏'}</dt><dd>${val(h[k]?.name)}${h[k]?.candidates ? `<div class="sub">${esc(h[k].candidates)}</div>` : ''}</dd><dt>주소</dt><dd lang="vi">${val(h[k]?.address)}</dd><dt>전화</dt><dd>${h[k]?.phone ? `<a href="${telHref(h[k].phone)}">${esc(h[k].phone)}</a>` : pending()}</dd><dt>숙박</dt><dd>${esc(h[k]?.nights || '')}</dd></dl>`).join('')}
     ${(p?.notes || []).length ? `<h2>메모</h2><ul class="dots">${p.notes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
   v.querySelector('#who').onclick = () => askRole(true);
+  const cp = (t) => navigator.clipboard.writeText(t).then(() => toast('복사했어요'), () => prompt('복사하세요', t));
+  const rs = v.querySelector('#rsv'); if (rs) rs.onclick = () => cp(p.booking.reservationNo);
+  const k2 = v.querySelector('#kk2'); if (k2) k2.onclick = () => cp(p.local.kakao);
   const kk = v.querySelector('#kk'); if (kk) kk.onclick = () => navigator.clipboard.writeText(p.guide.kakao).then(() => toast('복사했어요'), () => prompt('복사하세요', p.guide.kakao));
 }
 

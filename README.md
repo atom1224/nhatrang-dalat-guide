@@ -9,7 +9,7 @@
 
 ## 확정서를 받으면 (개인정보 다시 봉인)
 1. `private/private.json`의 빈 칸(null)을 채워요(예약번호, e-ticket, 호텔, 가이드 등).
-2. `node tools/seal.mjs`로 `data/private.enc.json`을 다시 만들고, `python tools/stamp-sw.py`로 캐시 버전을 올려요.
+2. `node tools/seal.mjs`로 `data/private.enc.json`을 다시 만들고, `python tools/stamp-sw.py`로 캐시 버전을 올려요. 서류함의 가족 e-ticket은 `node tools/seal.mjs private/eticket.json data/eticket.enc.json`으로 따로 봉인해요(원본 이미지는 `private/`에만).
 3. 커밋하고 푸시하면 가족 폰에 "새 내용이 있어요" 알림이 떠요.
 
 ## 로컬에서 보기

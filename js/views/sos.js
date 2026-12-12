@@ -31,6 +31,7 @@ export function renderSos(v, sub) {
     <a class="lostbtn" href="#/sos/lost">${icon('alert')}<span class="grow"><b>길을 잃었어요</b><span>베트남어로 도움을 청하는 화면</span></span>${icon('right')}</a>
     <h2>전화</h2>
     ${g.phone ? `<a class="call" href="${telHref(g.phone)}">${icon('phone')}<span class="nm">가이드${g.name ? ` · ${esc(g.name)}` : ''}<small>현지 가이드 · 가장 먼저</small></span><span class="no">${esc(g.phone)}</span></a>` : `<button class="call alt" data-memo="guide">${icon('phone')}<span class="nm">가이드 번호 적기<small>버스에서 받아 적으면 여기 전화 버튼이 생겨요</small></span></button>`}
+    ${app.priv?.local ? `<a class="call" href="${telHref(app.priv.local.phone)}">${icon('phone')}<span class="nm">현지 비상연락처 · ${esc(app.priv.local.name)}<small>가이드가 안 받을 때 · 카톡 ${esc(app.priv.local.kakao)}</small></span><span class="no">${esc(app.priv.local.phone)}</span></a>` : ''}
     ${fam.map((f) => `<a class="call alt" href="${telHref(f.phone)}">${icon('phone')}<span class="nm">${esc(f.label || f.role)}<small>가족 · 로밍</small></span><span class="no">${esc(f.phone)}</span></a>`).join('')}
     ${S.calls.map((c) => `<a class="call alt" href="${telHref(c.no)}">${icon('phone')}<span class="nm">${esc(c.name)}<small>${esc(c.sub)}</small></span><span class="no">${esc(c.show)}</span></a>`).join('')}
     <div class="grid4">${S.local.map(([n, t]) => `<a class="localcall" href="tel:${n}"><b class="tnum">${n}</b><span>${t}</span></a>`).join('')}</div>
@@ -69,6 +70,7 @@ function lost(v) {
     <p class="lostko">${esc(TRIP.lostCard.ko)}</p>
     <div class="lostnums">
       ${g.phone ? `<a href="${telHref(g.phone)}"><span>Hướng dẫn viên · 가이드${g.name ? ` ${esc(g.name)}` : ''}</span><b class="tnum">${esc(g.phone)}</b></a>` : ''}
+      ${app.priv?.local ? `<a href="${telHref(app.priv.local.phone)}"><span>Liên lạc khẩn cấp · 현지 비상연락처 ${esc(app.priv.local.name)}</span><b class="tnum">${esc(app.priv.local.phone)}</b></a>` : ''}
       ${fam.map((f) => `<a href="${telHref(f.phone)}"><span>Gia đình · ${esc(f.label || f.role)}</span><b class="tnum">${esc(f.phone)}</b></a>`).join('')}
     </div>
     <div class="losthotel"><span>Khách sạn · 호텔 (${esc(h.city)})</span><b>${esc(h.nameVi || h.name || 'Best Western')}</b>${h.address ? `<span lang="vi">${esc(h.address)}</span>` : ''}${h.room ? `<span>Phòng · 방 ${esc(h.room)}</span>` : ''}</div>
