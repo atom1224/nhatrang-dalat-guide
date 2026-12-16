@@ -73,7 +73,7 @@ function lost(v) {
       ${app.priv?.local ? `<a href="${telHref(app.priv.local.phone)}"><span>Liên lạc khẩn cấp · 현지 비상연락처 ${esc(app.priv.local.name)}</span><b class="tnum">${esc(app.priv.local.phone)}</b></a>` : ''}
       ${fam.map((f) => `<a href="${telHref(f.phone)}"><span>Gia đình · ${esc(f.label || f.role)}</span><b class="tnum">${esc(f.phone)}</b></a>`).join('')}
     </div>
-    <div class="losthotel"><span>Khách sạn · 호텔 (${esc(h.city)})</span><b>${esc(h.nameVi || h.name || 'Best Western')}</b>${h.address ? `<span lang="vi">${esc(h.address)}</span>` : ''}${h.room ? `<span>Phòng · 방 ${esc(h.room)}</span>` : ''}</div>
+    <div class="losthotel"><span>Khách sạn · 호텔 (${esc(h.city)})</span><b>${esc(h.nameVi || h.name || 'Khách sạn')}</b>${h.address ? `<span lang="vi">${esc(h.address)}</span>` : ''}${h.room ? `<span>Phòng · 방 ${esc(h.room)}</span>` : ''}</div>
     ${missing ? `<div class="note">${!g.phone ? '가이드 번호가 비어 있어요. 메모지에 적으면 여기 나와요. ' : ''}${!h.name ? '호텔은 확정서를 받으면 채워져요.' : ''}</div>` : ''}
     <div class="note calm"><b>가족 약속</b> 그 자리에서 움직이지 말고 기다려요. 우리가 찾으러 가요.</div>
   </div>`;

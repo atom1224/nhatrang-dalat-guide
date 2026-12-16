@@ -3,7 +3,7 @@
 확인하지 못한 것은 사이트에서 빼거나 "확인 필요/추정"으로 적었어요.
 
 ## 상품·항공
-- 상품(일정·항공·수하물·포함/불포함·쇼핑·숙박): https://www.verygoodtour.com/Product/PackageDetail?ProCode=APP4946-261213TW05&PriceSeq=1
+- 상품(일정·항공·수하물·포함/불포함·쇼핑·숙박): 참좋은여행 상품 페이지(verygoodtour.com)
 - 여행사 확정 안내(2026-12-12, 주인 전달): 미팅 피켓, 호텔 브랜드, 환전은 달러, 사원 복장, 면세 $400, 이동시간 지연 가능.
 - 트리니티항공 사명 변경(2026-09-10 운항 시작): https://www.trinityairways.com/app/serviceinfo/beTrinityInfo
 - 국제선 카운터 마감 출발 50분 전: https://www.trinityairways.com/app/customerCenter/faq?paramFaqTitle=%EC%B9%B4%EC%9A%B4%ED%84%B0
@@ -16,7 +16,6 @@
 - 서이령칼국수(주소·전화·일요일 영업·브레이크·라스트오더·메뉴·주차): https://m.place.naver.com/restaurant/2085199945
 - 공항까지 15~20분: 확인 못 함(추정으로 표기).
 - 주차 요금·만차 안내·발레: https://www.airport.co.kr/cheongju/cms/frCon/index.do?MENU_ID=170&CONTENTS_NO=2 , https://www.airport.co.kr/cheongju/cms/frCon/index.do?MENU_ID=170&CONTENTS_NO=4
-- 장애인 주차 감면 조건: airport.co.kr/cheongju 주차 감면 안내
 - 트리니티항공 B구역 34~43번 카운터(2026 동계): https://www.inews365.com/news/article.html?no=943466 (공항 공식 배치도 없음)
 - 보조배터리(1인 2개, 160Wh 이하, 기내 사용·충전 금지, 2026-04-20부터)·라이터 1개: 국토교통부 항공 위험물 안내
 - 12/17 아침 청주 기온 약 5℃: Open-Meteo 예보(12/12 조회)
@@ -148,7 +147,7 @@ Wikimedia Commons. 파일별 저작자·라이선스·원본: `assets/photos/cre
 - 나트랑 달랏 관광여행(9) 달랏의 천국의 계단을 올라보다 · Daum 카페 후기 — https://m.cafe.daum.net/poemforyou/9VSX/6951?listURI=/poemforyou/9VSX
 - Ngắm hoa đèn... tại Coffee Thung Lũng Đèn Đà Lạt · MIA.vn — https://mia.vn/cam-nang-du-lich/ngam-hoa-den-no-vang-uom-lang-man-tai-coffee-thung-lung-den-da-lat-1433
 - Cafe Sunny Farm Đà Lạt (Nấc thang lên thiên đường) · Tatinta — https://tatinta.com/zh/diem-den/cafe-sunny-farm-da-lat/2830
-- [대구출발] 나트랑+달랏 5일 (달랏 야시장+야경+천국의계단) · 참좋은여행 — https://www.verygoodtour.com/Product/PackageDetail?ProCode=APP5567-251226TW
+- [대구출발] 나트랑+달랏 5일 (달랏 야시장+야경+천국의계단) · 참좋은여행 — 참좋은여행 상품 페이지(verygoodtour.com)
 
 ### 달랏 기차역 (`station`)
 - Ga Đà Lạt · Wikipedia 베트남어 — https://vi.wikipedia.org/wiki/Ga_%C4%90%C3%A0_L%E1%BA%A1t

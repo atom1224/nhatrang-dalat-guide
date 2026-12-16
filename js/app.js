@@ -164,7 +164,7 @@ function lockScreen(bundle) {
 // ---------- 누구세요 ----------
 export function askRole(force = false) {
   if (app.role && !force) return;
-  const fam = (app.priv?.family || TRIP.roles.map((role) => ({ role, phone: role !== '누나' }))).filter((f) => f.phone);
+  const fam = (app.priv?.family || TRIP.roles.map((role) => ({ role, phone: true }))).filter((f) => f.phone);
   const s = sheet(`
     <h1>누구세요?</h1>
     <p class="lead">이 폰을 쓰는 사람을 골라요. 인사와 요령이 그 사람에게 맞춰져요. 나중에 '가이드북 › 우리 여행 정보'에서 바꿀 수 있어요.</p>

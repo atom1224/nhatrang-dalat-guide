@@ -91,7 +91,6 @@ function flight(v) {
     <h2>청주공항 주차</h2>
     <div class="card" style="padding:4px 18px"><table class="t"><tr><th>주차장</th><th>요금</th><th style="text-align:right">예상</th></tr>${a.parking.map((p) => `<tr><td><b>${p.name}</b></td><td>${p.rule}</td><td class="num"><b>${p.est}</b></td></tr>`).join('')}</table></div>
     <p class="sub">${esc(a.parkingNote)}</p>
-    ${SAFETY.parkingDisabled ? `<p class="sub">${esc(SAFETY.parkingDisabled)}</p>` : ''}
     <div class="note">${esc(a.parkingFull)}</div>
     <div class="btns"><a class="btn" href="${telHref(a.parkingPhone)}">${icon('phone')} 주차 문의 ${a.parkingPhone}</a><a class="btn" href="${TRIP.airline.checkin}" target="_blank" rel="noopener">${icon('ext')} 웹체크인</a></div>
     ${SAFETY.assist ? `<h2>교통약자 지원</h2><p>${esc(SAFETY.assist)}</p>` : ''}`;
@@ -205,12 +204,12 @@ function card(v) {
     <p lang="en">I am traveling with my family. If I need help, please call:</p>
     <p>가족과 여행 중입니다. 도움이 필요하면 이 번호로 전화해 주세요.</p>
     <ul>${g?.phone ? `<li><b>Guide · ${esc(g.name || '')}</b> ${esc(g.phone)}</li>` : ''}${phones.filter((x) => x !== f).map((x) => `<li><b>${esc(x.label)}</b> ${esc(x.phone)}</li>`).join('')}</ul>
-    <p class="pc-hotel">Hotel: ${esc(ht?.name || 'Best Western (Nha Trang)')}${hd?.name ? ` / ${esc(hd.name)}` : ''}</p>
+    <p class="pc-hotel">Hotel: ${esc(ht?.name || 'Khách sạn (Nha Trang)')}${hd?.name ? ` / ${esc(hd.name)}` : ''}</p>
   </div>`;
   v.innerHTML = `<div class="noprint"><h1>연락처 카드 (선택)</h1>
     <p class="lead">명함 크기 카드예요. 필요하면 인쇄해서 오린 뒤 지갑에 넣어요. 가족 수만큼 들어 있어요.</p>
     <div class="btns"><button class="btn primary" onclick="print()">${icon('download')} 인쇄하기</button></div>
-    <p class="sub">호텔이 정확히 정해지면 이 카드에도 자동으로 들어가요. 그 전에 인쇄하면 "Best Western"만 나와요.</p></div>
+    <p class="sub">호텔이 정확히 정해지면 이 카드에도 자동으로 들어가요. 그 전에 인쇄하면 "호텔"이라고만 나와요.</p></div>
     <div class="pcards">${fam.map(one).join('') || '<p>잠금을 풀면 보여요.</p>'}</div>`;
 }
 

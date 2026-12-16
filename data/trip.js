@@ -216,10 +216,10 @@ export const TRIP = {
   // tools: qr · docs · memo:<칸> · fx · talk[:id] · wear · spend · stamps · lost · check:<id> · place:<id> · map:<검색어> · link:<주소>|<이름> · tel:<번호>|<이름> · book:<쪽>
   moments: {
     0: [
-      { id: 'pre-checkin', title: '웹체크인 완료 · 13E 13F / 14E 14F', opens: '2026-12-12T20:30:00+09:00',
-        line: '가는 편 자리는 앞뒤 두 줄에 둘씩 붙어 앉아요. 남은 일은 모바일 탑승권을 받아 서류함에 넣는 것 하나예요.',
+      { id: 'pre-checkin', title: '웹체크인 완료', opens: '2026-12-12T20:30:00+09:00',
+        line: '남은 일은 모바일 탑승권을 받아 서류함에 넣는 것 하나예요.',
         tools: ['link:https://www.trinityairways.com/app/reservation/searchCheckinItinerary|탑승권 받으러 가기', 'docs', 'book:flight'],
-        tips: ['체크인 완료 화면에서 탑승객마다 "SMS 발송"이나 "이메일 발송"을 누르면 모바일 탑승권이 와요. 받은 화면을 캡처해 서류함에 넣어요.', '예진은 폰이 없으니 가족 폰 번호나 이메일로 받아요.', '"교환증"으로 나오면 내일 카운터에서 탑승권으로 바꿔요.', '오는 편(TW046) 자리는 나트랑 공항 카운터에서 정해져요.', 'e-ticket 4장은 잠금을 풀면 서류함 "가족 e-ticket"에 이미 들어 있어요.'] },
+        tips: ['체크인 완료 화면에서 탑승객마다 "SMS 발송"이나 "이메일 발송"을 누르면 모바일 탑승권이 와요. 받은 화면을 캡처해 서류함에 넣어요.', '폰이 없는 사람은 가족 폰으로 받아요.', '"교환증"으로 나오면 내일 카운터에서 탑승권으로 바꿔요.', '오는 편(TW046) 자리는 나트랑 공항 카운터에서 정해져요.', 'e-ticket 4장은 잠금을 풀면 서류함 "가족 e-ticket"에 이미 들어 있어요.'] },
       { id: 'pre-pack', title: '짐 싸기 · 갈 때 12kg 안팎', line: '위탁은 1인 15kg(합산 불가)인데 돌아올 때 기념품으로 늘어나요. 갈 때는 12kg쯤으로 맞춰요.',
         tools: ['book:prep', 'wear'],
         tips: ['보조배터리는 위탁 금지, 기내로만. 1인 2개까지, 개당 160Wh 이하. 기내에서 쓰거나 충전하면 안 되고 선반이 아니라 몸이나 좌석 주머니에 둬요(2026.4.20부터).', '라이터는 1인 1개, 몸에 지니고. 위탁 가방엔 넣으면 안 돼요.', '액체는 기내에 100ml 이하 용기, 1L 투명 지퍼백 하나.', '전자담배는 베트남에 가져가면 안 돼요.'] },
@@ -354,7 +354,7 @@ export const TRIP = {
 
   // ---------- 준비 ----------
   todo: [
-    { id: 't-checkin', t: '모바일 탑승권 받아 서류함에', sub: '웹체크인은 끝났어요(13E 13F / 14E 14F). 완료 화면에서 탑승객마다 SMS·이메일 발송. 예진 것은 가족 폰으로.', link: 'https://www.trinityairways.com/app/reservation/searchCheckinItinerary', linkT: '탑승권' },
+    { id: 't-checkin', t: '모바일 탑승권 받아 서류함에', sub: '웹체크인은 끝났어요. 완료 화면에서 탑승객마다 SMS·이메일 발송. 폰이 없는 사람은 가족 폰으로 받아요.', link: 'https://www.trinityairways.com/app/reservation/searchCheckinItinerary', linkT: '탑승권' },
     { id: 't-qr', t: '전자입국신고 4명 모두 했는지 확인', sub: 'QR·PDF를 각자 폰 서류함에 넣어 두기.', go: '#/tools/docs', goT: '서류함' },
     { id: 't-ticket', t: 'e-ticket 4장 확인', sub: '이미 서류함 "가족 e-ticket"에 들어 있어요. 한 번 열어 보기만 해요.', go: '#/tools/docs', goT: '서류함' },
     { id: 't-usd', t: '달러 준비 $216 + 여유분', sub: '가이드 경비 $200 + 마사지 팁 $16. 1달러 지폐 넉넉히.' },

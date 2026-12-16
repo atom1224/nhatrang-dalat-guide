@@ -1,5 +1,5 @@
-// 오프라인 사전 캐시. index.html 과 data/* 는 네트워크 우선(실패하면 캐시).
-const VERSION = 'c3b24128d6';
+// 오프라인 사전 캐시(같은 출처의 다른 사이트 캐시는 건드리지 않아요). index.html 과 data/* 는 네트워크 우선(실패하면 캐시).
+const VERSION = '9e350350a7';
 const CACHE = 'ndg-' + VERSION;
 const FONT = 'ndg-font';
 const FILES = [
@@ -247,7 +247,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== FONT).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('ndg-') && k !== CACHE && k !== FONT).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('message', (e) => { if (e.data === 'skip') self.skipWaiting(); });
 

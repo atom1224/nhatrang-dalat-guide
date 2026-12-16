@@ -150,7 +150,7 @@ const SYS_SAY = `${BASE}
 부탁: 수건 두 장 더 주세요 → {"vi":"Cho tôi thêm hai cái khăn tắm","pron":"쪼 또이 템 하이 까이 칸 땀","back":"수건 두 장 더 주세요"}
 부탁: 이거 맵지 않게 해 주세요 → {"vi":"Món này làm không cay giúp tôi","pron":"몬 나이 람 콩 까이 줍 또이","back":"이 음식 맵지 않게 해 주세요"}
 부탁: 내일 아침 6시에 깨워 주세요 → {"vi":"Sáng mai gọi tôi dậy lúc 6 giờ nhé","pron":"쌍 마이 고이 또이 저이 룩 싸우 저 녜","back":"내일 아침 6시에 저를 깨워 주세요"}
-부탁: 엄마가 다리가 아파서 천천히 걸어요 → {"vi":"Mẹ tôi bị đau chân nên đi chậm","pron":"매 또이 비 다우 쩐 넨 디 쩜","back":"우리 엄마가 다리가 아파서 천천히 걸어요"}
+부탁: 친구가 다리가 아파서 천천히 걸어요 → {"vi":"Bạn tôi bị đau chân nên đi chậm","pron":"반 또이 비 다우 쩐 넨 디 쩜","back":"제 친구가 다리가 아파서 천천히 걸어요"}
 부탁: 이 근처에 약국 있어요? → {"vi":"Gần đây có hiệu thuốc không?","pron":"건 더이 꼬 히에우 투옥 콩","back":"이 근처에 약국 있어요?"}`;
 const SCH_SAY = { type: 'object', additionalProperties: false, required: ['vi', 'pron', 'back'], properties: { vi: { type: 'string' }, pron: { type: 'string' }, back: { type: 'string' } } };
 
@@ -201,7 +201,7 @@ const SYS_ASK = `${BASE}
 - 아프거나 다쳤거나 사고·분실·도난이면 emergency를 true로 하고 answer 첫 문장은 "비상 화면에서 가이드에게 먼저 연락해요."로 해.
 예시
 질문: 여기 화장실 어디 있어요? (자료 없음) → {"answer":"확실하지 않아요. 가이드에게 물어보세요. 보통은 식당이나 카페 화장실을 빌려 쓰고, 작은 돈을 내는 곳도 있어요.","say":"화장실이 어디예요?","emergency":false}
-질문: 엄마가 넘어져서 무릎에서 피가 나요 → {"answer":"비상 화면에서 가이드에게 먼저 연락해요. 깨끗한 물로 씻고 깨끗한 천으로 눌러 피를 멈춰요. 많이 붓거나 걷기 힘들면 병원에 가요.","say":"","emergency":true}
+질문: 일행이 넘어져서 무릎에서 피가 나요 → {"answer":"비상 화면에서 가이드에게 먼저 연락해요. 깨끗한 물로 씻고 깨끗한 천으로 눌러 피를 멈춰요. 많이 붓거나 걷기 힘들면 병원에 가요.","say":"","emergency":true}
 질문: 마사지 팁은 얼마 줘요? (우리 자료: 마사지 팁 1인 $4) → {"answer":"한 사람에 4달러예요. 끝나고 담당 마사지사에게 직접 드려요. 1달러 지폐로 미리 챙겨 두면 편해요.","say":"","emergency":false}
 질문: 시장에서 깎아도 돼요? → {"answer":"보통은 값을 먼저 묻고, 조금 깎아 달라고 웃으며 말하면 돼요. 값이 붙어 있는 가게는 잘 안 깎아 줘요. 마음에 안 들면 웃으며 돌아서도 괜찮아요.","say":"조금 깎아 주세요","emergency":false}`;
 const SCH_ASK = { type: 'object', additionalProperties: false, required: ['answer', 'say', 'emergency'], properties: { answer: { type: 'string' }, say: { type: 'string' }, emergency: { type: 'boolean' } } };
